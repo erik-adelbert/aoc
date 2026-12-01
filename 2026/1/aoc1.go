@@ -36,7 +36,6 @@ func solve(in []byte) (uint32, uint32) {
 
 	switch {
 	case insz%16 == 0: // fixed width 3-digit IDs with newline
-
 		for i := 0; i < insz; i += 16 {
 			// unroll 4 IDs per 16-byte block: 0-2, 4-6, 8-10, 12-14
 			blk := in[i : i+16]
@@ -94,12 +93,13 @@ func solve(in []byte) (uint32, uint32) {
 
 	// find top 3 max and min freq IDs
 	for i := range hst {
-		i := uint32(i)
 		n := hst[i]
 
 		if n == 0 {
 			continue
 		}
+
+		i := uint32(i)
 
 		// update top 3 max freq IDs: mx[0] >= mx[1] >= mx[2]
 		switch {
