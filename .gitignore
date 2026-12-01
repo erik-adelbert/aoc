@@ -17,6 +17,9 @@
 # Venvs
 aoc2025
 
+# Local VS Code settings
+.vscode/
+
 # AoC asks to not publish inputs
 input*.txt
 output.txt
