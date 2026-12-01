@@ -27,8 +27,8 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                | Time (μs) | % of Total  |
 | ---------------------------------- | --------: | ----------: |
-| [day 1](#day-1-dusty-shed-)        |       2.7 |     100.00% |
-| **Total**                          |   **2.7** |  **100.00%**|
+| [day 1](#day-1-dusty-shed-)        |       2.3 |     100.00% |
+| **Total**                          |   **2.3** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -54,4 +54,4 @@ The first 2026 challenges are classic "keep it fast, keep it simple" problems: I
 
 That said, today's code exploits the input format to squeeze out an extra μs or two.
 
-This year, I'll be using Go benchmarks to measure average runtimes. With an average overall runtime of 2.7μs, today's solution seems to be the fastest published.
+This year, I'll be using Go benchmarks to measure average runtimes. With an average overall runtime of 2.3μs, today's solution seems to be the fastest published.

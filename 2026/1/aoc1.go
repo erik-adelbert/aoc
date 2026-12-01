@@ -32,39 +32,50 @@ func solve(in []byte) (uint32, uint32) {
 
 	ctoi := func(c byte) int { return int(c - '0') }
 
+	insz := len(in)
+
 	switch {
-	case len(in)%16 == 0: // fixed width 3-digit IDs with newline
-		for i := 0; i < len(in); i += 16 {
+	case insz%16 == 0: // fixed width 3-digit IDs with newline
+
+		for i := 0; i < insz; i += 16 {
 			// unroll 4 IDs per 16-byte block: 0-2, 4-6, 8-10, 12-14
-			a, b, c := ctoi(in[i]), ctoi(in[i+1]), ctoi(in[i+2])
+			blk := in[i : i+16]
+
+			a, b, c := ctoi(blk[0]), ctoi(blk[1]), ctoi(blk[2])
 			hst[a*100+b*10+c]++
 
-			a, b, c = ctoi(in[i+4]), ctoi(in[i+5]), ctoi(in[i+6])
+			a, b, c = ctoi(blk[4]), ctoi(blk[5]), ctoi(blk[6])
 			hst[a*100+b*10+c]++
 
-			a, b, c = ctoi(in[i+8]), ctoi(in[i+9]), ctoi(in[i+10])
+			a, b, c = ctoi(blk[8]), ctoi(blk[9]), ctoi(blk[10])
 			hst[a*100+b*10+c]++
 
-			a, b, c = ctoi(in[i+12]), ctoi(in[i+13]), ctoi(in[i+14])
+			a, b, c = ctoi(blk[12]), ctoi(blk[13]), ctoi(blk[14])
 			hst[a*100+b*10+c]++
 		}
-	case len(in)%8 == 0: // fixed width 3-digit IDs with newline
-		for i := 0; i < len(in); i += 8 {
+	case insz%8 == 0: // fixed width 3-digit IDs with newline
+		for i := 0; i < insz; i += 8 {
 			// unroll 2 IDs per 8-byte block
-			a, b, c := ctoi(in[i]), ctoi(in[i+1]), ctoi(in[i+2])
+			blk := in[i : i+8]
+
+			a, b, c := ctoi(blk[0]), ctoi(blk[1]), ctoi(blk[2])
 			hst[a*100+b*10+c]++
 
-			a, b, c = ctoi(in[i+4]), ctoi(in[i+5]), ctoi(in[i+6])
+			a, b, c = ctoi(blk[4]), ctoi(blk[5]), ctoi(blk[6])
 			hst[a*100+b*10+c]++
 		}
-	case len(in)%4 == 0: // fixed width 2-digit IDs with newline
-		for i := 0; i < len(in); i += 4 {
-			a, b, c := ctoi(in[i]), ctoi(in[i+1]), ctoi(in[i+2])
+	case insz%4 == 0: // fixed width 3-digit IDs with newline
+		for i := 0; i < insz; i += 4 {
+			blk := in[i : i+4]
+
+			a, b, c := ctoi(blk[0]), ctoi(blk[1]), ctoi(blk[2])
 			hst[a*100+b*10+c]++
 		}
 	default: // fixed width 2-digit IDs with newline
-		for i := 0; i < len(in); i += 3 {
-			a, b := ctoi(in[i]), ctoi(in[i+1])
+		for i := 0; i < insz; i += 3 {
+			blk := in[i : i+3]
+
+			a, b := ctoi(blk[0]), ctoi(blk[1])
 			hst[a*10+b]++
 		}
 	}
@@ -72,16 +83,16 @@ func solve(in []byte) (uint32, uint32) {
 	type id struct{ i, n uint32 } // ID and its frequency
 
 	var (
-		mx [3]id
+		mx [3]id // top 3 max freq IDs
 
-		mn = [3]id{
+		mn = [3]id{ // top 3 min freq IDs
 			{0, math.MaxUint32},
 			{0, math.MaxUint32},
 			{0, math.MaxUint32},
 		}
 	)
 
-	// find top 3 max and min IDs
+	// find top 3 max and min freq IDs
 	for i := range hst {
 		i := uint32(i)
 		n := hst[i]
