@@ -27,8 +27,8 @@ func main() {
 	print(acc1, acc2)
 }
 
-func solve(in []byte) (int, int) {
-	var hst [maxID]int // id histogram
+func solve(in []byte) (uint32, uint32) {
+	var hst [maxID]uint32 // id histogram
 
 	ctoi := func(c byte) int { return int(c - '0') }
 
@@ -49,57 +49,52 @@ func solve(in []byte) (int, int) {
 		}
 	}
 
-	var (
-		mxi [3]int // top 3 max IDs
-		mni [3]int // top 3 min IDs
+	type id struct{ i, n uint32 } // ID and its frequency
 
-		mxn [3]int    // top 3 max counts
-		mnn = [3]int{ // top 3 min counts
-			math.MaxInt,
-			math.MaxInt,
-			math.MaxInt,
+	var (
+		mx [3]id
+
+		mn = [3]id{
+			{0, math.MaxUint32},
+			{0, math.MaxUint32},
+			{0, math.MaxUint32},
 		}
 	)
 
 	// find top 3 max and min IDs
 	for i := range hst {
+		i := uint32(i)
 		n := hst[i]
 
 		if n == 0 {
 			continue
 		}
 
-		// update top 3 max freq IDs: mxn[0] >= mxn[1] >= mxn[2]
+		// update top 3 max freq IDs: mx[0] >= mx[1] >= mx[2]
 		switch {
-		case n > mxn[0]:
-			mxi[2], mxi[1], mxi[0] = mxi[1], mxi[0], i
-			mxn[2], mxn[1], mxn[0] = mxn[1], mxn[0], n
-		case n > mxn[1]:
-			mxi[2], mxi[1] = mxi[1], i
-			mxn[2], mxn[1] = mxn[1], n
-		case n > mxn[2]:
-			mxi[2] = i
-			mxn[2] = n
+		case n > mx[0].n:
+			mx[2], mx[1], mx[0] = mx[1], mx[0], id{i, n}
+		case n > mx[1].n:
+			mx[2], mx[1] = mx[1], id{i, n}
+		case n > mx[2].n:
+			mx[2] = id{i, n}
 		}
 
-		// update top 3 min freq IDs: mnn[0] <= mnn[1] <= mnn[2]
+		// update top 3 min freq IDs: mn[0] <= mn[1] <= mn[2]
 		switch {
-		case n < mnn[0]:
-			mni[2], mni[1], mni[0] = mni[1], mni[0], i
-			mnn[2], mnn[1], mnn[0] = mnn[1], mnn[0], n
-		case n < mnn[1]:
-			mni[2], mni[1] = mni[1], i
-			mnn[2], mnn[1] = mnn[1], n
-		case n < mnn[2]:
-			mni[2] = i
-			mnn[2] = n
+		case n < mn[0].n:
+			mn[2], mn[1], mn[0] = mn[1], mn[0], id{i, n}
+		case n < mn[1].n:
+			mn[2], mn[1] = mn[1], id{i, n}
+		case n < mn[2].n:
+			mn[2] = id{i, n}
 		}
 	}
 
-	return mxi[0] * mxi[1] * mxi[2], mni[0] * mni[1] * mni[2]
+	return mx[0].i * mx[1].i * mx[2].i, mn[0].i * mn[1].i * mn[2].i
 }
 
-func print(a, b int) {
+func print(a, b uint32) {
 	var out []byte
 
 	out = strconv.AppendInt(out, int64(a), 10)

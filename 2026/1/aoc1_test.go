@@ -17,7 +17,7 @@ func TestSolveSample(t *testing.T) {
 	}
 }
 
-var result1, result2 int
+var result1, result2 uint32
 
 func BenchmarkSolve(b *testing.B) {
 	input, err := os.ReadFile("input.txt")
