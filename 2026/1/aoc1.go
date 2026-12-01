@@ -33,13 +33,33 @@ func solve(in []byte) (uint32, uint32) {
 	ctoi := func(c byte) int { return int(c - '0') }
 
 	switch {
-	case len(in)%4 == 0: // fixed width 3-digit IDs with newline
+	case len(in)%16 == 0: // fixed width 3-digit IDs with newline
+		for i := 0; i < len(in); i += 16 {
+			// unroll 4 IDs per 16-byte block: 0-2, 4-6, 8-10, 12-14
+			a, b, c := ctoi(in[i]), ctoi(in[i+1]), ctoi(in[i+2])
+			hst[a*100+b*10+c]++
+
+			a, b, c = ctoi(in[i+4]), ctoi(in[i+5]), ctoi(in[i+6])
+			hst[a*100+b*10+c]++
+
+			a, b, c = ctoi(in[i+8]), ctoi(in[i+9]), ctoi(in[i+10])
+			hst[a*100+b*10+c]++
+
+			a, b, c = ctoi(in[i+12]), ctoi(in[i+13]), ctoi(in[i+14])
+			hst[a*100+b*10+c]++
+		}
+	case len(in)%8 == 0: // fixed width 3-digit IDs with newline
 		for i := 0; i < len(in); i += 8 {
 			// unroll 2 IDs per 8-byte block
 			a, b, c := ctoi(in[i]), ctoi(in[i+1]), ctoi(in[i+2])
 			hst[a*100+b*10+c]++
 
 			a, b, c = ctoi(in[i+4]), ctoi(in[i+5]), ctoi(in[i+6])
+			hst[a*100+b*10+c]++
+		}
+	case len(in)%4 == 0: // fixed width 2-digit IDs with newline
+		for i := 0; i < len(in); i += 4 {
+			a, b, c := ctoi(in[i]), ctoi(in[i+1]), ctoi(in[i+2])
 			hst[a*100+b*10+c]++
 		}
 	default: // fixed width 2-digit IDs with newline
