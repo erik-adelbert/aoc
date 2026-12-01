@@ -69,7 +69,7 @@ func solve(in []byte) (int, int) {
 			continue
 		}
 
-		// update top 3 max IDs: mxn[0] >= mxn[1] >= mxn[2]
+		// update top 3 max freq IDs: mxn[0] >= mxn[1] >= mxn[2]
 		switch {
 		case n > mxn[0]:
 			mxi[2], mxi[1], mxi[0] = mxi[1], mxi[0], i
@@ -82,7 +82,7 @@ func solve(in []byte) (int, int) {
 			mxn[2] = n
 		}
 
-		// update top 3 min IDs: mnn[0] <= mnn[1] <= mnn[2]
+		// update top 3 min freq IDs: mnn[0] <= mnn[1] <= mnn[2]
 		switch {
 		case n < mnn[0]:
 			mni[2], mni[1], mni[0] = mni[1], mni[0], i
