@@ -43,8 +43,8 @@ func solve(in []byte) (int, int) {
 		cur = nxt
 	}
 
-	d2 = 6 * n                         // maximum possible distance for part 2
-	d2 -= 7 - bits.LeadingZeros8(seen) // u/vubik suggestion
+	d2 = 6 * n                // maximum possible distance for part 2
+	d2 -= bits.Len8(seen) - 1 // refined u/vubik suggestion
 
 	return d1, d2
 }
