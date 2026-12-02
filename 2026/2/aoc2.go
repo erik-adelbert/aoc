@@ -35,7 +35,7 @@ func solve(in []byte) (int, int) {
 	for i := range n {
 		nxt := in[i]
 
-		d1 += int(dist[cur][nxt])
+		d1 += int(dist[cur][nxt]) // part1 sum of distances
 		cur = nxt
 
 		seen |= color[cur]
@@ -45,7 +45,7 @@ func solve(in []byte) (int, int) {
 
 	for i := 5; i > 0; i-- {
 		if seen&(1<<i) != 0 {
-			d2 -= i // subtract the index of the farthest seen color
+			d2 -= i // subtract the index of the latest seen color
 			break
 		}
 	}
