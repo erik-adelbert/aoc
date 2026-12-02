@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 
 # Data
 days = ["2", "1"]
-times = [0.7, 2.3]
+times = [0.5, 2.3]
 
 # Colors and text color
 bar_color = "#808080"  # medium gray bars

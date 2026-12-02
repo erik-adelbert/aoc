@@ -17,32 +17,35 @@ import (
 )
 
 func main() {
-	// read input from stdin
 	in, _ := io.ReadAll(os.Stdin)
 
-	acc1, acc2 := solve(in)
-	print(acc1, acc2)
+	a, b := solve(in)
+	print(a, b)
 }
 
 func solve(in []byte) (int, int) {
-	d1, d2 := 0, 0
+	var (
+		d1   int
+		seen uint8
+		cur  byte = 'r'
+	)
 
-	var hst [255]int // histogram of color visits
+	n := len(in) - 1
 
-	var cur byte = 'r'
-	for i := range in[:len(in)-1] {
+	for i := range n {
 		nxt := in[i]
 
-		d1 += int(dist[cur][nxt]) // sum of distances for part 1
-
+		d1 += int(dist[cur][nxt])
 		cur = nxt
-		hst[cur]++
+
+		seen |= color[cur]
 	}
 
-	d2 = 6 * (len(in) - 1) // maximum possible distance for part 2
+	d2 := 6 * n // maximum possible distance for part 2
+
 	for i := 5; i > 0; i-- {
-		if hst["rvbgyo"[i]] > 0 {
-			d2 -= i // subtract the index of the last visited color
+		if seen&(1<<i) != 0 {
+			d2 -= i // subtract the index of the farthest seen color
 			break
 		}
 	}
@@ -50,7 +53,16 @@ func solve(in []byte) (int, int) {
 	return d1, d2
 }
 
-var dist = [255][255]byte{
+var color = [...]uint8{
+	'r': 1 << 0,
+	'v': 1 << 1,
+	'b': 1 << 2,
+	'g': 1 << 3,
+	'y': 1 << 4,
+	'o': 1 << 5,
+}
+
+var dist = [...][255]byte{
 	'r': {'r': 6, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5},
 	'o': {'r': 5, 'o': 6, 'y': 1, 'g': 2, 'b': 3, 'v': 4},
 	'y': {'r': 4, 'o': 5, 'y': 6, 'g': 1, 'b': 2, 'v': 3},
