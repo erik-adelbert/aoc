@@ -12,6 +12,7 @@ package main
 
 import (
 	"io"
+	"math/bits"
 	"os"
 	"strconv"
 )
@@ -24,35 +25,32 @@ func main() {
 }
 
 func solve(in []byte) (int, int) {
-	var (
-		d1   int
-		seen uint8
-		cur  byte = 'r'
-	)
+	var d1, d2 int // part1 and part2 distances
 
-	n := len(in) - 1
+	n := len(in) - 1 // discard trailing newline
+
+	var (
+		cur  byte  = 'r'
+		seen uint8 = color[cur] // color bitmask, r is always seen
+	)
 
 	for i := range n {
 		nxt := in[i]
 
 		d1 += int(dist[cur][nxt]) // part1 sum of distances
+
+		seen |= color[nxt]
 		cur = nxt
-
-		seen |= color[cur]
 	}
 
-	d2 := 6 * n // maximum possible distance for part 2
-
-	for i := 5; i > 0; i-- {
-		if seen&(1<<i) != 0 {
-			d2 -= i // subtract the index of the latest seen color
-			break
-		}
-	}
+	d2 = 6 * n                         // maximum possible distance for part 2
+	d2 -= 7 - bits.LeadingZeros8(seen) // u/vubik suggestion
 
 	return d1, d2
 }
 
+// color bitmasks
+// bit assignment matters: it is in reverse order indices
 var color = [...]uint8{
 	'r': 1 << 0,
 	'v': 1 << 1,
@@ -63,12 +61,12 @@ var color = [...]uint8{
 }
 
 var dist = [...][122]byte{
-	'r': {'r': 6, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5},
 	'o': {'r': 5, 'o': 6, 'y': 1, 'g': 2, 'b': 3, 'v': 4},
 	'y': {'r': 4, 'o': 5, 'y': 6, 'g': 1, 'b': 2, 'v': 3},
 	'g': {'r': 3, 'o': 4, 'y': 5, 'g': 6, 'b': 1, 'v': 2},
 	'b': {'r': 2, 'o': 3, 'y': 4, 'g': 5, 'b': 6, 'v': 1},
 	'v': {'r': 1, 'o': 2, 'y': 3, 'g': 4, 'b': 5, 'v': 6},
+	'r': {'r': 6, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5},
 }
 
 func print(a, b int) {
