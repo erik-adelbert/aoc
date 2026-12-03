@@ -118,7 +118,9 @@ func solve(in []byte) (int, int) {
 				break
 			}
 
-			nalign, nsquare := squaner(start, min(start+chksz, len(points)))
+			end := min(start+chksz, len(points))
+
+			nalign, nsquare := squaner(start, end)
 
 			acc.nalign += nalign
 			acc.nsquare += nsquare
@@ -129,17 +131,21 @@ func solve(in []byte) (int, int) {
 
 	var wg sync.WaitGroup
 
+	// map
 	for id := range nwork - 1 {
 		wg.Go(func() {
 			chunker(id)
 		})
 	}
-	chunker(nwork - 1)
+	chunker(nwork - 1) // run the last chunk in the main goroutine
 
 	wg.Wait()
 
+	// reduce
 	nalign, nsquare := 0, 0
-	for _, x := range res {
+	for i := range res {
+		x := res[i]
+
 		nalign += x.nalign
 		nsquare += x.nsquare
 	}
