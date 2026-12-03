@@ -42,7 +42,7 @@ func solve(in []byte) (int, int) {
 	stride := w + 1
 
 	r := 0 // row index
-	for o := 0; o < len(in); o = o + stride {
+	for o := 0; o < len(in); o += stride {
 		row := in[o : o+w]
 
 		for c, ch := range row { // column index and character
