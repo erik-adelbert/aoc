@@ -70,6 +70,6 @@ Today's solution runs in under **280ns**! It uses a bitset, a lookup table and l
 
 Part 1 is really just an excuse to keep track of colors that Part 2 then uses greedily to maximize the distance.
 
-The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by a near closed form compution. The lookup table (14KB) is fixed size.
+The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by a near closed form compution. The lookup table (64KB) is fixed size.
 
 The result is so neat!
