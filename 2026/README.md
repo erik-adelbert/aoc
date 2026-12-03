@@ -33,10 +33,10 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.09% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.70% |
-| [day 3](#day-3-foggy-forest-)                |     326.7 |      99.21% |
-| **Total**                                    | **329.3** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.10% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.74% |
+| [day 3](#day-3-foggy-forest-)                |     310.3 |      99.17% |
+| **Total**                                    | **312.9** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -86,4 +86,4 @@ The result is so neat!
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
-There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K^2), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The resulting program runs in 326μs and accounts for over 99% of the overall computing budget.
+There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K^2), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The resulting program runs in 310μs and accounts for over 99% of the overall computing budget.

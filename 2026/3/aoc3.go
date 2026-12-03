@@ -45,7 +45,7 @@ func solve(in []byte) (int, int) {
 	for o := 0; o < len(in); o = o + stride {
 		row := in[o : o+w]
 
-		for c, ch := range row {
+		for c, ch := range row { // column index and character
 			if ch == '#' {
 				points = append(points, point{r, c})
 			}
@@ -61,7 +61,7 @@ func solve(in []byte) (int, int) {
 
 		nalign, nsquare := 0, 0 // part 1 and part 2 counts
 		for i := start; i < end; i++ {
-			a := points[i]
+			a := points[i] // first corner of the square
 			δmax := w - 1 - a.c
 
 			for _, b := range points[i+1:] { // second corner of the square
@@ -106,7 +106,7 @@ func solve(in []byte) (int, int) {
 
 	res := make([]counts, nwork)
 
-	const chksz = 16
+	const chksz = 4
 
 	var nxt atomic.Int64
 	chunker := func(id int) {
