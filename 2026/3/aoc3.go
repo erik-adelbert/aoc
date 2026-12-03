@@ -81,18 +81,15 @@ func solve(in []byte) (int, int) {
 				c := point{r: b.r - δc, c: b.c + δr} // third corner of the square
 				d := point{r: a.r - δc, c: a.c + δr} // fourth corner of the square
 
-				// check if the third and fourth corners are within bounds
-				if d.r < 0 || c.c >= w {
+				// validate c, d
+				if d.r < 0 || c.c >= w || cell(c) != '#' || cell(d) != '#' {
 					continue
 				}
 
-				// check for squares
-				if cell(c) == '#' && cell(d) == '#' {
-					nsquare++
+				nsquare++
 
-					if δc == 0 {
-						nalign++
-					}
+				if δc == 0 {
+					nalign++
 				}
 			}
 		}
