@@ -20,8 +20,8 @@ import (
 func main() {
 	in, _ := io.ReadAll(os.Stdin)
 
-	a, b := solve(in)
-	print(a, b)
+	acc1, acc2 := solve(in)
+	print(acc1, acc2)
 }
 
 func solve(in []byte) (int, int) {
