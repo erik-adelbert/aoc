@@ -30,9 +30,9 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.5 |      17.86% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |      82.14% |
-| **Total**                                    |   **2.8** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |      11.54% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |      88.46% |
+| **Total**                                    |   **2.6** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -66,10 +66,10 @@ This year, I'll be using Go benchmarks to measure average runtimes. With an aver
   <img src="./images/gps.png" alt="" width="60%" />
 </div>
 
-Today's solution runs in under **520ns**! It uses a bitset and a lookup table, which gives it the extra boost needed to jump ahead of the runtime pack.
+Today's solution runs in under **280ns**! It uses a bitset, a lookup table and loop unrolling, which gives it the extra boost needed to jump ahead of the runtime pack.
 
 Part 1 is really just an excuse to keep track of colors that Part 2 then uses greedily to maximize the distance.
 
-The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by at most 6 × 5 greedy checks. The lookup table (14KB) is fixed size.
+The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by a near closed form compution. The lookup table (14KB) is fixed size.
 
 The result is so neat!
