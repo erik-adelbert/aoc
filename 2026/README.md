@@ -38,7 +38,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | -------------------------------------------- | --------: | ----------: |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
 | [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.53% |
-| [day 4](#day-4-perlous-pier-)                |     118.8 |      27.52% |
+| [day 4](#day-4-perilous-pier-)               |     118.8 |      27.52% |
 | [day 3](#day-3-foggy-forest-)                |     310.3 |      71.88% |
 | **Total**                                    | **431.7** |  **100.00%**|
 
