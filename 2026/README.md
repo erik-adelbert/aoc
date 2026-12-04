@@ -78,9 +78,32 @@ Today's solution runs in under **280ns**! It uses a bitset, a lookup table and l
 
 Part 1 is really just an excuse to keep track of colors that Part 2 then uses greedily to maximize the distance.
 
-The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by a near closed form compution. The lookup table (64KB) is fixed size.
+The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by a near closed form compution. The lookup table (64KB) is fixed size and only a small portion is accessed for valid input.
 
 The result is so neat!
+
+```C
+func solve(in []byte) (int, int) {
+    var d1 int
+
+    n := len(in) - 1 // discard trailing newline
+
+    cur := byte('r')
+    seen := color[cur] // r is always seen
+
+    for _, nxt := range in[:n] {
+        d1 += int(dist[cur][nxt])
+
+        seen |= color[nxt]
+
+        cur = nxt
+    }
+
+    d2 := 6*n - (bits.Len8(seen) - 1) // u/vubik suggestion
+
+    return d1, d2
+}
+```
 
 ## Day 3: [Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
 
