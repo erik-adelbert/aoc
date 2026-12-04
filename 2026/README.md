@@ -11,11 +11,13 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-1-dusty-shed-"><img src="./images/trainshed.png" alt="Day 1" width="80"/></a></td>
     <td><a href="#day-2-fulminating-farmland-"><img src="./images/gps.png" alt="Day 1" width="80"/></a></td>
     <td><a href="#day-3-foggy-forest-"><img src="./images/forest.png" alt="Day 1" width="80"/></a></td>
+    <td><a href="#day-3-perilous-pier-"><img src="./images/aoc4.png" alt="Day 1" width="60"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
     <td align="center">Day 2</td>
     <td align="center">Day 3</td>
+    <td align="center">Day 4</td>
   </tr>
 </table>
 
@@ -24,6 +26,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 1:](#day-1-dusty-shed-) Dusty Shed
 - [Day 2:](#day-2-fulminating-farmland-) Fulminating Farmland
 - [Day 3:](#day-3-foggy-forest-) Foggy Forest
+- [Day 4:](#day-4-perilous-pier-) Perilous Pier
 
 ## Timings [↑](#summary)
 
@@ -33,10 +36,11 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.10% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.74% |
-| [day 3](#day-3-foggy-forest-)                |     310.3 |      99.17% |
-| **Total**                                    | **312.9** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.53% |
+| [day 4](#day-4-perlous-pier-)                |     118.8 |      27.52% |
+| [day 3](#day-3-foggy-forest-)                |     310.3 |      71.88% |
+| **Total**                                    | **431.7** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -87,3 +91,15 @@ The result is so neat!
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
 There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K^2), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The resulting program runs in 310μs and accounts for over 99% of the overall computing budget.
+
+## Day 3: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
+
+<div align="center">
+  <img src="./images/aoc4.png" alt="" width="40%" />
+</div>
+
+We are tasked with finding the shortest period with wildcards for various patterns. As of yesterday, I brute-forced the search: for each candidate period k, the program checks whether characters at positions with the same remainder modulo k are compatible.
+
+I believe the worst case to be O(n²): aaaaaaab. Every candidate period below the full length fails. For many candidates, it scans much of the word before bailing out. The best case, obviously, is O(n): a?a? will succeed after one scan.
+
+Anyway, I'll call it a day for now — 118μs is perfectly fine.
