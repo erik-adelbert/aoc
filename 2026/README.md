@@ -1,6 +1,6 @@
 # Summary
 
-This repository contains optimized solutions for Advent of Code 2026, implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day is solved in a single, dependency-free [Go](https://go.dev) file.
+This repository contains optimized solutions for Advent of Code 2026, implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and both puzzle parts.
 
 ## Quick Navigation
 
@@ -9,9 +9,9 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 <table>
   <tr>
     <td><a href="#day-1-dusty-shed-"><img src="./images/trainshed.png" alt="Day 1" width="80"/></a></td>
-    <td><a href="#day-2-fulminating-farmland-"><img src="./images/gps.png" alt="Day 1" width="80"/></a></td>
-    <td><a href="#day-3-foggy-forest-"><img src="./images/forest.png" alt="Day 1" width="80"/></a></td>
-    <td><a href="#day-4-perilous-pier-"><img src="./images/aoc4.png" alt="Day 1" width="60"/></a></td>
+    <td><a href="#day-2-fulminating-farmland-"><img src="./images/gps.png" alt="Day 2" width="80"/></a></td>
+    <td><a href="#day-3-foggy-forest-"><img src="./images/forest.png" alt="Day 3" width="80"/></a></td>
+    <td><a href="#day-4-perilous-pier-"><img src="./images/aoc4.png" alt="Day 4" width="60"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -60,13 +60,15 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
   <img src="./images/trainshed.png" alt="" width="60%" />
 </div>
 
+[View the code](./1/aoc1.go)
+
 Hi everyone! Happy coding!
 
 The first 2026 challenges are classic "keep it fast, keep it simple" problems: I went with a fully linear O(n) solution across all dimensions.
 
 That said, today's code exploits the input format to squeeze out an extra μs or two.
 
-This year, I'll be using Go benchmarks to measure average runtimes. With an average overall runtime of 2.3μs, today's solution seems to be the fastest published.
+This year, I'll be using Go benchmarks to measure average runtimes. At an average runtime of 2.3μs, today's solution is already remarkably fast.
 
 ## Day 2: [Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
 
@@ -74,11 +76,13 @@ This year, I'll be using Go benchmarks to measure average runtimes. With an aver
   <img src="./images/gps.png" alt="" width="60%" />
 </div>
 
+[View the code](./2/aoc2.go)
+
 Today's solution runs in under **280ns**! It uses a bitset, a lookup table and loop unrolling, which gives it the extra boost needed to jump ahead of the runtime pack.
 
 Part 1 is really just an excuse to keep track of colors that Part 2 then uses greedily to maximize the distance.
 
-The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by a near closed form compution. The lookup table (64KB) is fixed size and only a small portion is accessed for valid input.
+The algorithm runs in O(n) time and uses O(1) space: one pass over the input, followed by a near closed form computation. The lookup table (64KB) is fixed size and only a small portion is accessed for valid input.
 
 The result is so neat!
 
@@ -111,15 +115,21 @@ func solve(in []byte) (int, int) {
   <img src="./images/forest.png" alt="" width="60%" />
 </div>
 
+[View the code](./3/aoc3.go)
+
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
-There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K²), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The resulting program runs in 310μs and accounts for over 99% of the overall computing budget.
+There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K²), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The work partitioning, atomic chunk allocation, local accumulation, and final reduction worth having a look.
+
+The resulting program runs in 310μs and accounts for over 99% of the overall computing budget of the first 3 days.
 
 ## Day 4: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
 <div align="center">
   <img src="./images/aoc4.png" alt="" width="40%" />
 </div>
+
+[View the code](./4/aoc4.go)
 
 We are tasked with finding the shortest period with wildcards for various patterns. As of yesterday, I brute-forced the search: for each candidate period k, the program checks whether characters at positions with the same remainder modulo k are compatible.
 
