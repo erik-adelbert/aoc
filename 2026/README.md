@@ -92,7 +92,7 @@ How about using a quadratic solution to solve a problem about squares? I don't s
 
 There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K^2), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The resulting program runs in 310μs and accounts for over 99% of the overall computing budget.
 
-## Day 3: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
+## Day 4: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
 <div align="center">
   <img src="./images/aoc4.png" alt="" width="40%" />
