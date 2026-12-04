@@ -45,7 +45,7 @@ func period(pat []byte) int {
 
 Patscan:
 	for k := range pat {
-		k := k + 1
+		k := k + 1 // 1-indexed period
 
 		for j := range k {
 			var want byte
