@@ -90,7 +90,7 @@ The result is so neat!
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
-There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K^2), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The resulting program runs in 310μs and accounts for over 99% of the overall computing budget.
+There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K²), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The resulting program runs in 310μs and accounts for over 99% of the overall computing budget.
 
 ## Day 4: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
@@ -112,6 +112,6 @@ Anyway, I'll call it a day for now — 118μs is perfectly fine.
 
 Every year, as we work through the challenges, we discover a common technical thread running throughout the journey: a recurring data structure, a programming technique, or some clever trick that can make your day.
 
-This year, not only are characters the stars of the show, but there's also a [fifth glyph](https://fr.wikipedia.org/wiki/La_Disparition) with a spirit of its own: sometimes letters are missing, sometimes they're not; sometimes we count them, sometimes we ignore them. Just have a look at today's solution and tell me: where are they?
+This year, not only are characters the stars of the show, but there's also a [fifth glyph](https://fr.wikipedia.org/wiki/La_Disparition) with a spirit of its own: sometimes letters are missing, sometimes they're not; sometimes we count them, sometimes we don't. Just have a look at today's solution and tell me: where are they?
 
 I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute ton of fun!
