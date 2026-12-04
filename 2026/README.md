@@ -11,7 +11,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-1-dusty-shed-"><img src="./images/trainshed.png" alt="Day 1" width="80"/></a></td>
     <td><a href="#day-2-fulminating-farmland-"><img src="./images/gps.png" alt="Day 1" width="80"/></a></td>
     <td><a href="#day-3-foggy-forest-"><img src="./images/forest.png" alt="Day 1" width="80"/></a></td>
-    <td><a href="#day-3-perilous-pier-"><img src="./images/aoc4.png" alt="Day 1" width="60"/></a></td>
+    <td><a href="#day-4-perilous-pier-"><img src="./images/aoc4.png" alt="Day 1" width="60"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
