@@ -32,7 +32,7 @@ func solve(in []byte) (int, int) {
 		acc1 += period(pat)
 	}
 
-	// part 2 - period lengths for the entire input as a single sequence
+	// part 2 - period length for the entire input as a single sequence
 	mono := bytes.ReplaceAll(in, []byte("\n"), nil)
 
 	acc2 = period(mono)
