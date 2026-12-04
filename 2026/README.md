@@ -60,8 +60,6 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
   <img src="./images/trainshed.png" alt="" width="60%" />
 </div>
 
-[View the code](./1/aoc1.go)
-
 Hi everyone! Happy coding!
 
 The first 2026 challenges are classic "keep it fast, keep it simple" problems: I went with a fully linear O(n) solution across all dimensions.
@@ -70,13 +68,13 @@ That said, today's code exploits the input format to squeeze out an extra μs or
 
 This year, I'll be using Go benchmarks to measure average runtimes. At an average runtime of 2.3μs, today's solution is already remarkably fast.
 
+[View the code](./1/aoc1.go)
+
 ## Day 2: [Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
 
 <div align="center">
   <img src="./images/gps.png" alt="" width="60%" />
 </div>
-
-[View the code](./2/aoc2.go)
 
 Today's solution runs in under **280ns**! It uses a bitset, a lookup table and loop unrolling, which gives it the extra boost needed to jump ahead of the runtime pack.
 
@@ -109,13 +107,13 @@ func solve(in []byte) (int, int) {
 }
 ```
 
+[View the code](./2/aoc2.go)
+
 ## Day 3: [Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
 
 <div align="center">
   <img src="./images/forest.png" alt="" width="60%" />
 </div>
-
-[View the code](./3/aoc3.go)
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
@@ -123,19 +121,21 @@ There's not much to say about the technique: today's program brute-forces each p
 
 The resulting program runs in 310μs and accounts for over 99% of the overall computing budget of the first 3 days.
 
+[View the code](./3/aoc3.go)
+
 ## Day 4: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
 <div align="center">
   <img src="./images/aoc4.png" alt="" width="40%" />
 </div>
 
-[View the code](./4/aoc4.go)
-
 We are tasked with finding the shortest period with wildcards for various patterns. As of yesterday, I brute-forced the search: for each candidate period k, the program checks whether characters at positions with the same remainder modulo k are compatible.
 
 I believe the worst case to be O(n²): aaaaaaab. Every candidate period below the full length fails. For many candidates, it scans much of the word before bailing out. The best case, obviously, is O(n): a?a? will succeed after one scan.
 
 Anyway, I'll call it a day for now — 118μs is perfectly fine.
+
+[View the code](./4/aoc4.go)
 
 ## How is it going?
 
