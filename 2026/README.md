@@ -49,12 +49,12 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.05% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.41% |
-| [day 4](#day-4-perilous-pier-)               |      75.2 |      13.47% |
-| [Day 5](#day-5-rhythmic-factory-)            |     170.0 |      30.46% |
-| [day 3](#day-3-foggy-forest-)                |     310.3 |      55.60% |
-| **Total**                                    | **558.1** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.56% |
+| [day 4](#day-4-perilous-pier-)               |      75.2 |      18.21% |
+| [day 3](#day-3-foggy-forest-)                |     165.2 |      40.00% |
+| [Day 5](#day-5-rhythmic-factory-)            |     170.0 |      41.16% |
+| **Total**                                    | **413.0** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -133,9 +133,9 @@ func solve(in []byte) (int, int) {
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
-There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K²), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The work partitioning, atomic chunk allocation, local accumulation, and final reduction worth having a look.
+The program checks candidate pairs of points in parallel. A reverse lookup table narrows each row to points whose other square corners fit in the grid. The work partitioning, atomic chunk allocation, local accumulation, and final reduction are worth having a look.
 
-The resulting program runs in 310 μs and accounts for over 99% of the overall computing budget of the first 3 days.
+With row-index pruning, a local benchmark measured 162–165 μs.
 
 [View the code](./3/aoc3.go)
 

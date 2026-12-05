@@ -1,8 +1,8 @@
 import matplotlib.pyplot as plt
 
 # Data
-days = ["2", "1", "4", "5", "3", "total"]
-times = [0.3, 2.3, 75.2, 170.0, 310.3, 558.1]
+days = ["2", "1", "4", "3", "5", "total"]
+times = [0.3, 2.3, 75.2, 165.2, 170.0, 413.0]
 
 # Colors and text color
 bar_color = "#808080"  # medium gray bars

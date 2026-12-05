@@ -30,6 +30,7 @@ func TestSolveSquares(t *testing.T) {
 		{"slanted", "..#.\n#...\n...#\n.#..\n", 0, 1},
 		{"mixed without trailing newline", "###\n###\n###", 5, 6},
 		{"rectangular", "#####\n#####\n#####\n", 11, 14},
+		{"tall rectangular", "###\n###\n###\n###\n###\n", 11, 14},
 		{"larger rotated squares", "####\n####\n####\n####\n", 14, 20},
 		{"empty", "", 0, 0},
 	}

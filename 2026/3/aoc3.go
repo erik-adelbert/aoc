@@ -40,17 +40,20 @@ func solve(in []byte) (int, int) {
 	}
 
 	stride := w + 1
+	index := make([]int, 0, len(in)+1)
 
 	r := 0 // row index
 	for o := 0; o < len(in); o += stride {
 		row := in[o : o+w]
 
 		for c, ch := range row { // column index and character
+			index = append(index, len(points))
 			if ch == '#' {
 				points = append(points, point{r, c})
 			}
 		}
 
+		index = append(index, len(points))
 		r++
 	}
 
@@ -64,32 +67,27 @@ func solve(in []byte) (int, int) {
 			a := points[i] // first corner of the square
 			δmax := w - 1 - a.c
 
-			for _, b := range points[i+1:] { // second corner of the square
-				δr := b.r - a.r
+			// exactly one directed edge per square has δr > 0 and δc >= 0.
+			for br := a.r + 1; br < r && br-a.r <= δmax; br++ {
+				δr := br - a.r
+				from := index[br*stride+a.c]
+				// bound δc so the other corners stay above and to the right of a.
+				to := index[br*stride+min(w-δr, a.c+a.r+1)]
 
-				if δr > δmax {
-					break
-				}
+				for _, b := range points[from:to] { // second corner
+					δc := b.c - a.c
 
-				δc := b.c - a.c
+					c := point{r: b.r - δc, c: b.c + δr} // third corner
+					d := point{r: a.r - δc, c: a.c + δr} // fourth corner
 
-				// exactly one directed edge per square has δr > 0 and δc >= 0.
-				if δr == 0 || δc < 0 {
-					continue
-				}
+					if cell(c) != '#' || cell(d) != '#' {
+						continue
+					}
 
-				c := point{r: b.r - δc, c: b.c + δr} // third corner of the square
-				d := point{r: a.r - δc, c: a.c + δr} // fourth corner of the square
-
-				// validate c, d
-				if d.r < 0 || c.c >= w || cell(c) != '#' || cell(d) != '#' {
-					continue
-				}
-
-				nsquare++
-
-				if δc == 0 {
-					nalign++
+					nsquare++
+					if δc == 0 {
+						nalign++
+					}
 				}
 			}
 		}
