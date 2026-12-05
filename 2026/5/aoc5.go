@@ -61,7 +61,7 @@ func solve(input []byte) (int, int) {
 
 	var acc1, acc2 int
 
-	// part 1: compute all reachable values for 3 presses
+	// part 1: compute all reachable values for at most 3 presses
 	var bufs [2][10000]int16
 	var seens [2][10000]bool
 
