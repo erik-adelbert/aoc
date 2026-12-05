@@ -168,22 +168,66 @@ func (o op) apply(v int16) int16 {
 }
 
 func rep(v int16, from, to byte) int16 {
+	var res int16
+
+	t16, f16 := int16(to), int16(from)
+
 	if v == 0 {
-		return int16(to) & ((int16(from) - 1) >> 15)
+		return t16 & ((f16 - 1) >> 15)
 	}
 
-	var res, place int16 = 0, 1
-
-	for v > 0 {
-		digit := v % 10
-		if digit == int16(from) {
-			digit = int16(to)
-		}
-
-		res += digit * place
-		place *= 10
-		v /= 10
+	q := v / 10
+	d := v - q*10
+	if d == f16 {
+		d = t16
 	}
+	res += d
+
+	if q == 0 {
+		return res
+	}
+
+	v = q
+	q = v / 10
+	d = v - q*10
+	if d == f16 {
+		d = t16
+	}
+	res += d * 10
+
+	if q == 0 {
+		return res
+	}
+
+	v = q
+	q = v / 10
+	d = v - q*10
+	if d == f16 {
+		d = t16
+	}
+	res += d * 100
+
+	if q == 0 {
+		return res
+	}
+
+	v = q
+	q = v / 10
+	d = v - q*10
+	if d == f16 {
+		d = t16
+	}
+	res += d * 1000
+
+	if q == 0 {
+		return res
+	}
+
+	d = q
+	if d == f16 {
+		d = t16
+	}
+	res += d * 10000
 
 	return res
 }

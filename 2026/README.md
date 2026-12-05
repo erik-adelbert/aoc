@@ -51,10 +51,10 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | -------------------------------------------- | --------: | ----------: |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.05% |
 | [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.38% |
-| [day 4](#day-4-perilous-pier-)               |      75.2 |      12.47% |
-| [Day 5](#day-5-rhythmic-factory-)            |     215.0 |      35.65% |
-| [day 3](#day-3-foggy-forest-)                |     310.3 |      51.45% |
-| **Total**                                    | **603.1** |  **100.00%**|
+| [day 4](#day-4-perilous-pier-)               |      75.2 |      12.55% |
+| [Day 5](#day-5-rhythmic-factory-)            |     211.0 |      35.22% |
+| [day 3](#day-3-foggy-forest-)                |     310.3 |      51.79% |
+| **Total**                                    | **599.1** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
