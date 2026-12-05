@@ -61,77 +61,41 @@ func solve(input []byte) (int, int) {
 
 	var acc1, acc2 int
 
-	// part 1: compute all reachable values for at most 3 presses
-	var bufs [2][10000]int16
-	var seens [2][10000]bool
+	var (
+		seen [10000]bool
+		buf  [10000]int16
+	)
 
-	todos := [2][]int16{bufs[0][:1], bufs[1][:0]}
-	seens[0][0] = true
-	for depth := range 3 {
-		cur, nxt := depth&1, (depth+1)&1
-		clear(seens[nxt][:])
+	seen[0] = true
+	todo := buf[:1]
 
-		todos[nxt] = todos[nxt][:0]
-		for _, v := range todos[cur] {
-			for _, op := range ops {
-				n := op.apply(v)
+	cur := 0
+	for depth := 0; cur < len(todo); depth++ {
+		end := len(todo)
+		for _, op := range ops {
+			for i := cur; i < end; i++ {
+				v := todo[i]
 
-				if seens[nxt][n] {
+				if v > op.vmax {
 					continue
 				}
 
-				seens[nxt][n] = true
-				todos[nxt] = append(todos[nxt], n)
+				n := op.apply(v)
+
+				if seen[n] {
+					continue
+				}
+
+				seen[n] = true
+				todo = append(todo, n)
+
+				acc2 += int(n)
+				if depth < 3 {
+					acc1 += int(n)
+				}
 			}
-
-			if seens[nxt][v] {
-				continue
-			}
-
-			seens[nxt][v] = true
-			todos[nxt] = append(todos[nxt], v)
-
 		}
-	}
-
-	for _, v := range todos[1] {
-		acc1 += int(v)
-	}
-
-	// part 2: compute all reachable values for unlimited presses
-	seen := seens[0][:]
-
-	clear(seen)
-	seen[0] = true
-
-	stack := todos[0][:1]
-	stack[0] = 0
-	for len(stack) > 0 {
-		v := stack[len(stack)-1] // pop last
-		stack = stack[:len(stack)-1]
-
-		for _, op := range ops {
-			if v > op.vmax {
-				continue
-			}
-
-			n := op.apply(v)
-
-			if seen[n] {
-				continue
-			}
-
-			stack = append(stack, n)
-			seen[n] = true
-		}
-	}
-
-	for i, ok := range seen {
-		if !ok {
-			continue
-		}
-
-		acc2 += i
+		cur = end
 	}
 
 	return acc1, acc2
@@ -149,13 +113,8 @@ func (o op) apply(v int16) int16 {
 	case '/':
 		return v / int16(o.a)
 	case 'o':
-		var oct, place int16 = 0, 1
-		for v > 0 {
-			oct += (v % 8) * place
-			place *= 10
-			v /= 8
-		}
-		return oct
+		return (v & 7) + ((v>>3)&7)*10 +
+			((v>>6)&7)*100 + ((v>>9)&7)*1000
 	case 'b':
 		return v / 10
 	default:

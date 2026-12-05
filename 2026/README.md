@@ -50,11 +50,11 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.05% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.38% |
-| [day 4](#day-4-perilous-pier-)               |      75.2 |      12.55% |
-| [Day 5](#day-5-rhythmic-factory-)            |     211.0 |      35.22% |
-| [day 3](#day-3-foggy-forest-)                |     310.3 |      51.79% |
-| **Total**                                    | **599.1** |  **100.00%**|
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.41% |
+| [day 4](#day-4-perilous-pier-)               |      75.2 |      13.47% |
+| [Day 5](#day-5-rhythmic-factory-)            |     170.0 |      30.46% |
+| [day 3](#day-3-foggy-forest-)                |     310.3 |      55.60% |
+| **Total**                                    | **558.1** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -173,9 +173,8 @@ I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute
   <img src="./images/microwave.png" alt="" width="60%" />
 </div>
 
-This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. For part1, a BFS does the trick for at most three presses. For part2, the four-digit display limit bounds the graph to 10,000 states, so the code uses a stack-based DFS.
+This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. A single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
 
-The part2 search is O(B × 10,000) time and O(10,000) space, where B is the number of buttons.
-I'm not sure for part1.
+The search is O(VB) time and O(V+B) space, where B is the number of buttons and V is 10,000 the displayable values.
 
 [View the code](./5/aoc5.go)

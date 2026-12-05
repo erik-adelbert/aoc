@@ -3,10 +3,24 @@ package main
 import (
 	"io"
 	"os"
+	"strconv"
 	"testing"
 )
 
 var result1, result2 int
+
+func TestOctal(t *testing.T) {
+	button := op{id: 'o'}
+	for v := 0; v <= 4095; v++ {
+		want, err := strconv.Atoi(strconv.FormatInt(int64(v), 8))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := button.apply(int16(v)); int(got) != want {
+			t.Fatalf("oct(%d) = %d, want %d", v, got, want)
+		}
+	}
+}
 
 func TestSolveReachability(t *testing.T) {
 	tests := []struct {
