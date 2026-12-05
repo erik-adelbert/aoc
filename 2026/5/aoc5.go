@@ -72,8 +72,8 @@ func solve(input []byte) (int, int) {
 			}
 
 			v := int16(v)
-			for _, cap := range ops {
-				nxt[cap.apply(v)] = true
+			for _, op := range ops {
+				nxt[op.apply(v)] = true
 			}
 
 			nxt[v] = true
@@ -97,11 +97,11 @@ func solve(input []byte) (int, int) {
 		v := todo[len(todo)-1] // pop last
 		todo = todo[:len(todo)-1]
 
-		for _, cap := range ops {
+		for _, op := range ops {
 			n := v
 
-			if v <= cap.vmax {
-				n = cap.apply(v)
+			if v <= op.vmax {
+				n = op.apply(v)
 			}
 
 			if !seen[n] {
