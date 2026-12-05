@@ -2,9 +2,19 @@
 
 This repository contains optimized solutions for Advent of Code 2026, implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and both puzzle parts.
 
-## Quick Navigation
 
-### Daily Visual Index
+<table align="center">
+  <tr>
+    <td align="center"><i>
+      Go, sharp and focused,<br>
+      Zero bloat, pure attitude,<br>
+      Runtime in a blink.
+    </i></td>
+  </tr>
+</table>
+
+
+## Quick Navigation
 
 <table>
   <tr>
@@ -12,21 +22,24 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-2-fulminating-farmland-"><img src="./images/gps.png" alt="Day 2" width="80"/></a></td>
     <td><a href="#day-3-foggy-forest-"><img src="./images/forest.png" alt="Day 3" width="80"/></a></td>
     <td><a href="#day-4-perilous-pier-"><img src="./images/aoc4.png" alt="Day 4" width="60"/></a></td>
+    <td><a href="#day-5-rhythmic-factory-"><img src="./images/microwave.png" alt="Day 4" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
     <td align="center">Day 2</td>
     <td align="center">Day 3</td>
     <td align="center">Day 4</td>
+    <td align="center">Day 5</td>
   </tr>
 </table>
 
-- [Timings](#timings-) - Performance metrics and hardware specs
-- [Installation and Benchmark](#installation-and-benchmark-) - Setup and testing instructions
+- [Timings](#timings-)
+- [Installation and Benchmark](#installation-and-benchmark-)
 - [Day 1:](#day-1-dusty-shed-) Dusty Shed
 - [Day 2:](#day-2-fulminating-farmland-) Fulminating Farmland
 - [Day 3:](#day-3-foggy-forest-) Foggy Forest
 - [Day 4:](#day-4-perilous-pier-) Perilous Pier
+- [Day 5:](#day-5-rhythmic-factory-) Rhythmic Factory
 
 ## Timings [↑](#summary)
 
@@ -36,18 +49,19 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.53% |
-| [day 4](#day-4-perilous-pier-)               |     118.8 |      27.52% |
-| [day 3](#day-3-foggy-forest-)                |     310.3 |      71.88% |
-| **Total**                                    | **431.7** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.05% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.36% |
+| [day 4](#day-4-perilous-pier-)               |      75.2 |      11.77% |
+| [Day 5](#day-5-rhythmic-factory-)            |     250.6 |      39.24% |
+| [day 3](#day-3-foggy-forest-)                |     310.3 |      48.58% |
+| **Total**                                    | **638.7** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
 ## Installation and benchmark [↑](#summary)
 
 0. optionally install [gocyclo](https://github.com/fzipp/gocyclo)
-1. `git clone` this repository somewhere in your `$GOPATH`
+1. `git clone` this repository
 2. `export` envar `$SESSION` with your AoC `session` value (get it from the cookie stored in your browser)
 3. `$ cd 2026`
 4. `$ make`
@@ -60,13 +74,15 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
   <img src="./images/trainshed.png" alt="" width="60%" />
 </div>
 
-Hi everyone! Happy coding!
+Hi everyone!
 
 The first 2026 challenges are classic "keep it fast, keep it simple" problems: I went with a fully linear O(n) solution across all dimensions.
 
 That said, today's code exploits the input format to squeeze out an extra μs or two.
 
-This year, I'll be using Go benchmarks to measure average runtimes. At an average runtime of 2.3μs, today's solution is already remarkably fast.
+This year, I'll be using Go benchmarks to measure average runtimes. At an average runtime of 2.3 μs, today's solution is already remarkably fast.
+
+Happy coding!
 
 [View the code](./1/aoc1.go)
 
@@ -119,7 +135,7 @@ How about using a quadratic solution to solve a problem about squares? I don't s
 
 There's not much to say about the technique: today's program brute-forces each pair of points, and that's it—it's O(K²), with K being the point count. Hence, I've decided to unleash Go's *parallelism*, stepping slightly outside the usual model. The work partitioning, atomic chunk allocation, local accumulation, and final reduction worth having a look.
 
-The resulting program runs in 310μs and accounts for over 99% of the overall computing budget of the first 3 days.
+The resulting program runs in 310 μs and accounts for over 99% of the overall computing budget of the first 3 days.
 
 [View the code](./3/aoc3.go)
 
@@ -133,11 +149,13 @@ We are tasked with finding the shortest period with wildcards for various patter
 
 I believe the worst case to be O(n²): aaaaaaab. Every candidate period below the full length fails. For many candidates, it scans much of the word before bailing out. The best case, obviously, is O(n): a?a? will succeed after one scan.
 
-Anyway, I'll call it a day for now — 118μs is perfectly fine.
+Anyway, I'll call it a day for now — ~~118 μs~~ 75.2 μs is perfectly fine.
+
+**EDIT:** part1&2 are computed in parallel now.
 
 [View the code](./4/aoc4.go)
 
-## How is it going?
+## How is it going? [↑](#summary)
 
 <div align="center">
   <img src="./images/letterman.png" alt="" width="60%" />
@@ -148,3 +166,16 @@ Every year, as we work through the challenges, we discover a common technical th
 This year, not only are characters the stars of the show, but there's also a [fifth glyph](https://fr.wikipedia.org/wiki/La_Disparition) with a spirit of its own: sometimes letters are missing, sometimes they're not; sometimes we count them, sometimes we don't. Just have a look at today's solution and tell me: where are they?
 
 I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute ton of fun!
+
+## Day 5: [Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
+
+<div align="center">
+  <img src="./images/microwave.png" alt="" width="60%" />
+</div>
+
+This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. For part1, a double boolean array track the values reachable in at most three presses. For part2, the four-digit display limit bounds the graph to 10,000 states, so the code uses a stack-based DFS.
+
+The part2 search is O(B × 10,000) time and O(10,000) space, where B is the number of buttons.
+I'm not sure for part1.
+
+[View the code](./5/aoc5.go)

@@ -15,6 +15,7 @@ import (
 	"io"
 	"os"
 	"strconv"
+	"sync"
 )
 
 func main() {
@@ -25,17 +26,23 @@ func main() {
 }
 
 func solve(in []byte) (int, int) {
-	var acc1, acc2 int
+	var (
+		wg         sync.WaitGroup
+		acc1, acc2 int
+	)
 
-	// part 1 - sum of period lengths for each line
-	for pat := range bytes.SplitSeq(in, []byte{'\n'}) {
-		acc1 += period(pat)
-	}
+	wg.Go(func() {
+		// part 1 - sum of period lengths for each line
+		for pat := range bytes.SplitSeq(in, []byte{'\n'}) {
+			acc1 += period(pat)
+		}
+	})
 
 	// part 2 - period length for the entire input as a single sequence
 	mono := bytes.ReplaceAll(in, []byte("\n"), nil)
-
 	acc2 = period(mono)
+
+	wg.Wait()
 
 	return acc1, acc2
 }
@@ -43,7 +50,7 @@ func solve(in []byte) (int, int) {
 func period(pat []byte) int {
 	plen := len(pat)
 
-Patscan:
+patscan:
 	for k := range pat {
 		k := k + 1 // 1-indexed period
 
@@ -57,7 +64,7 @@ Patscan:
 				case c == '?':
 					continue
 				case want != 0 && want != c:
-					continue Patscan
+					continue patscan
 				}
 
 				want = c
