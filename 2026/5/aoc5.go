@@ -25,10 +25,10 @@ func main() {
 }
 
 func solve(input []byte) (int, int) {
+	// parse input into ops
 	fields := bytes.Fields(input)
-	fsz := len(fields)
 
-	ops := make([]op, fsz)
+	ops := make([]op, len(fields))
 
 	for i, f := range fields {
 		raw := f[1 : len(f)-1] // strip brackets
@@ -62,55 +62,76 @@ func solve(input []byte) (int, int) {
 	var acc1, acc2 int
 
 	// part 1: compute all reachable values for 3 presses
-	var cur, nxt [10000]bool
+	var bufs [2][10000]int16
+	var seens [2][10000]bool
 
-	cur[0] = true
-	for range 3 {
-		for v, ok := range cur {
-			if !ok {
+	todos := [2][]int16{bufs[0][:1], bufs[1][:0]}
+	seens[0][0] = true
+	for depth := range 3 {
+		cur, nxt := depth&1, (depth+1)&1
+		clear(seens[nxt][:])
+
+		todos[nxt] = todos[nxt][:0]
+		for _, v := range todos[cur] {
+			for _, op := range ops {
+				n := op.apply(v)
+
+				if seens[nxt][n] {
+					continue
+				}
+
+				seens[nxt][n] = true
+				todos[nxt] = append(todos[nxt], n)
+			}
+
+			if seens[nxt][v] {
 				continue
 			}
 
-			v := int16(v)
-			for _, op := range ops {
-				nxt[op.apply(v)] = true
-			}
+			seens[nxt][v] = true
+			todos[nxt] = append(todos[nxt], v)
 
-			nxt[v] = true
 		}
-		cur, nxt = nxt, cur
-		clear(nxt[:])
 	}
 
-	for i, ok := range cur {
-		if ok {
-			acc1 += i
-		}
+	for _, v := range todos[1] {
+		acc1 += int(v)
 	}
 
 	// part 2: compute all reachable values for unlimited presses
-	seen := nxt[:] // nxt is already cleared
+	seen := seens[0][:]
+
+	clear(seen)
 	seen[0] = true
 
-	todo := make([]int16, 1, 10000) // initialize with 0
-	for len(todo) > 0 {
-		v := todo[len(todo)-1] // pop last
-		todo = todo[:len(todo)-1]
+	stack := todos[0][:1]
+	stack[0] = 0
+	for len(stack) > 0 {
+		v := stack[len(stack)-1] // pop last
+		stack = stack[:len(stack)-1]
 
 		for _, op := range ops {
-			n := v
-
-			if v <= op.vmax {
-				n = op.apply(v)
+			if v > op.vmax {
+				continue
 			}
 
-			if !seen[n] {
-				todo = append(todo, n)
-				acc2 += int(n)
+			n := op.apply(v)
 
-				seen[n] = true
+			if seen[n] {
+				continue
 			}
+
+			stack = append(stack, n)
+			seen[n] = true
 		}
+	}
+
+	for i, ok := range seen {
+		if !ok {
+			continue
+		}
+
+		acc2 += i
 	}
 
 	return acc1, acc2
@@ -148,11 +169,7 @@ func (o op) apply(v int16) int16 {
 
 func rep(v int16, from, to byte) int16 {
 	if v == 0 {
-		if from == 0 {
-			return int16(to)
-		}
-
-		return 0
+		return int16(to) & ((int16(from) - 1) >> 15)
 	}
 
 	var res, place int16 = 0, 1
@@ -163,7 +180,7 @@ func rep(v int16, from, to byte) int16 {
 			digit = int16(to)
 		}
 
-		res += int16(digit) * place
+		res += digit * place
 		place *= 10
 		v /= 10
 	}

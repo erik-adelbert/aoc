@@ -39,7 +39,7 @@ go.mod:
 	@go mod init 2>/dev/null
 
 gobench: go.mod input.txt
-	GO111MODULE=off go test -bench=. -benchmem
+	go test -bench=. -benchmem
 
 cpuprof: build
 	./$(BIN) -cpuprofile=$(BIN).cpu.prof < $(IN)

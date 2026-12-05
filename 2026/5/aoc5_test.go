@@ -8,6 +8,22 @@ import (
 
 var result1, result2 int
 
+func TestSolveReachability(t *testing.T) {
+	tests := []struct {
+		input        string
+		part1, part2 int
+	}{
+		{"[9] [*9] [/2] [1->9] [oct] [bksp]", 4268, 35332647},
+		{"[7]", 861, 8638},
+	}
+	for _, tt := range tests {
+		part1, part2 := solve([]byte(tt.input))
+		if part1 != tt.part1 || part2 != tt.part2 {
+			t.Errorf("solve(%q) = (%d, %d), want (%d, %d)", tt.input, part1, part2, tt.part1, tt.part2)
+		}
+	}
+}
+
 func BenchmarkSolve(b *testing.B) {
 	input, err := os.ReadFile("input.txt")
 	if err != nil {
