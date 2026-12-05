@@ -71,9 +71,9 @@ func solve(input []byte) (int, int) {
 
 	cur := 0
 	for depth := 0; cur < len(todo); depth++ {
-		end := len(todo)
+		nxt := len(todo)
 		for _, op := range ops {
-			for i := cur; i < end; i++ {
+			for i := cur; i < nxt; i++ {
 				v := todo[i]
 
 				if v > op.vmax {
@@ -95,7 +95,7 @@ func solve(input []byte) (int, int) {
 				}
 			}
 		}
-		cur = end
+		cur = nxt
 	}
 
 	return acc1, acc2
