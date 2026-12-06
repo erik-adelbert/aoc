@@ -31,16 +31,23 @@ func solve(in []byte) (int, int) {
 		acc1, acc2 int
 	)
 
+	// part 2 - period length for the entire input as a single sequence
 	wg.Go(func() {
-		// part 1 - sum of period lengths for each line
-		for pat := range bytes.SplitSeq(in, []byte{'\n'}) {
-			acc1 += period(pat)
+		mono := make([]byte, len(in))
+		n := 0
+		for _, c := range in {
+			mono[n] = c
+			if c != '\n' {
+				n++
+			}
 		}
+		acc2 = period(mono[:n])
 	})
 
-	// part 2 - period length for the entire input as a single sequence
-	mono := bytes.ReplaceAll(in, []byte("\n"), nil)
-	acc2 = period(mono)
+	// part 1 - sum of period lengths for each line
+	for pat := range bytes.SplitSeq(in, []byte{'\n'}) {
+		acc1 += period(pat)
+	}
 
 	wg.Wait()
 
@@ -55,19 +62,20 @@ patscan:
 		k := k + 1 // 1-indexed period
 
 		for j := range k {
-			var want byte
+			i := j
+			for i < plen && (pat[i] == '?' || pat[i] == 0) {
+				i += k
+			}
 
-			for i := j; i < plen; i += k {
-				c := pat[i]
+			if i >= plen {
+				continue
+			}
 
-				switch {
-				case c == '?':
-					continue
-				case want != 0 && want != c:
+			want := pat[i]
+			for i += k; i < plen; i += k {
+				if pat[i] != '?' && pat[i] != want {
 					continue patscan
 				}
-
-				want = c
 			}
 		}
 

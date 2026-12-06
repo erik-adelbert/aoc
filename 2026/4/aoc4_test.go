@@ -3,6 +3,7 @@ package main
 import (
 	"io"
 	"os"
+	"slices"
 	"testing"
 )
 
@@ -21,10 +22,36 @@ func TestPattern(t *testing.T) {
 		{"abc", 3},
 		{"\x00a", 1},
 		{"a\x00", 2},
+		{"?\x00?a?", 1},
+		{"?a\x00", 2},
 	}
 	for _, tt := range tests {
 		if got := period([]byte(tt.word)); got != tt.want {
 			t.Errorf("pattern(%q) = %d, want %d", tt.word, got, tt.want)
+		}
+	}
+}
+
+func TestSolveNewlines(t *testing.T) {
+	tests := []struct {
+		input        string
+		want1, want2 int
+	}{
+		{"", 0, 0},
+		{"\n\n", 0, 0},
+		{"a\nb\n", 2, 2},
+		{"?a\nb?\n", 2, 2},
+		{"\x00a\n?", 2, 1},
+	}
+	for _, tt := range tests {
+		in := []byte(tt.input)
+		original := slices.Clone(in)
+		got1, got2 := solve(in)
+		if got1 != tt.want1 || got2 != tt.want2 {
+			t.Errorf("solve(%q) = %d, %d; want %d, %d", tt.input, got1, got2, tt.want1, tt.want2)
+		}
+		if !slices.Equal(in, original) {
+			t.Errorf("solve(%q) modified its input", tt.input)
 		}
 	}
 }
