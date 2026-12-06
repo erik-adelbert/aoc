@@ -11,10 +11,8 @@
 package main
 
 import (
-	"bytes"
 	"io"
 	"os"
-	"slices"
 	"strconv"
 )
 
@@ -33,99 +31,123 @@ type point struct {
 }
 
 func solve(input []byte, target int, anchors [3]point) (int, point) {
-	const gridsz = 2048 // initial grid size, will grow if needed
 
 	type node struct {
 		neighs [4]int
 		n      int
 	}
 
-	grid := make([]node, gridsz)
-	for line := range bytes.FieldsSeq(input) {
-		left, right, _ := bytes.Cut(line, []byte("-"))
+	const maxid = 2048
 
-		from := atoi(left)
-		for raw := range bytes.SplitSeq(right, []byte(",")) {
-			to := atoi(raw)
+	// parse the input into the grid adjacency list
+	grid := make([]node, maxid)
+	for i := 0; i < len(input); {
+		if input[i] <= ' ' {
+			i++
+			continue
+		}
 
-			if n := max(from, to) + 1; n > len(grid) {
-				grid = append(grid, make([]node, n-len(grid))...)
+		from := 0
+		for i < len(input) && input[i] != '-' {
+			from = from*10 + int(input[i]-'0')
+			i++
+		}
+		i++
+
+		for {
+			to := 0
+			for i < len(input) && '0' <= input[i] && input[i] <= '9' {
+				to = to*10 + int(input[i]-'0')
+				i++
 			}
 
-			exist := slices.Contains(grid[from].neighs[:grid[from].n], to)
+			// if n := max(from, to) + 1; n > len(grid) {
+			// 	grid = append(grid, make([]node, n-len(grid))...)
+			// }
 
-			if !exist {
-				grid[from].neighs[grid[from].n] = to
-				grid[from].n++
-				grid[to].neighs[grid[to].n] = from
-				grid[to].n++
+			// add the edge to the adjacency list if it doesn't already exist
+			a, b := &grid[from], &grid[to]
+			// exist := slices.Contains(a.neighs[:a.n], to)
+
+			// if !exist {
+			a.neighs[a.n] = to
+			a.n++
+			b.neighs[b.n] = from
+			b.n++
+			// }
+
+			if i == len(input) || input[i] != ',' {
+				break
 			}
+			i++
 		}
 	}
 
-	var corners []int
-
-	center := 0
+	corner := 0
 	for id, node := range grid {
 		if node.n == 2 {
-			corners = append(corners, id)
-		}
-	}
-
-	queue := make([]int, 0, len(grid))
-	bfs := func(c int) []int {
-		dist := make([]int, len(grid))
-		for i := range dist {
-			dist[i] = -1
-		}
-
-		dist[c] = 0
-		queue = append(queue[:0], c)
-
-		for i := 0; i < len(queue); i++ {
-			node := queue[i]
-
-			for _, nxt := range grid[node].neighs[:grid[node].n] {
-				if dist[nxt] == -1 {
-					dist[nxt] = dist[node] + 1
-					queue = append(queue, nxt)
-				}
-			}
-		}
-
-		return dist
-	}
-
-	// distances from two adj corners determine grid coordinates.
-	d0 := bfs(corners[0])
-
-	adj := 1
-	for i := 2; i < len(corners); i++ {
-		if d0[corners[i]] < d0[corners[adj]] {
-			adj = i
-		}
-	}
-
-	side := d0[corners[adj]]
-	d1 := bfs(corners[adj])
-
-	// in an odd square grid, only the center is side steps from both corners.
-	for id, node := range grid {
-		if node.n != 0 && d0[id] == side && d1[id] == side {
-			center = id
+			corner = id
 			break
 		}
 	}
 
-	pos := func(node int) point {
-		a, b := d0[node], d1[node]
-		return point{(a - b + side) / 2, (a + b - side) / 2}
+	seen := make([]bool, len(grid))
+	layout := make([]int, 0, len(grid))
+
+	cur := corner
+	seen[cur] = true
+	layout = append(layout, cur)
+
+	// follow the boundary to an adjacent corner to establish the first row
+	for {
+		for _, nxt := range grid[cur].neighs[:grid[cur].n] {
+			if !seen[nxt] && grid[nxt].n <= 3 {
+				cur = nxt
+				break
+			}
+		}
+
+		seen[cur] = true
+		layout = append(layout, cur)
+
+		if grid[cur].n == 2 {
+			break
+		}
+	}
+
+	side := len(layout)
+	for len(layout) < side*side {
+		above := layout[len(layout)-side]
+
+		for _, nxt := range grid[above].neighs[:grid[above].n] {
+			if !seen[nxt] {
+				seen[nxt] = true
+				layout = append(layout, nxt)
+				break
+			}
+		}
+	}
+
+	center := layout[(side/2)*side+side/2]
+	var base, p2, p3, p point
+
+	for i, id := range layout {
+		pos := point{i % side, i / side}
+
+		switch id {
+		case 1:
+			base = pos
+		case 2:
+			p2 = pos
+		case 3:
+			p3 = pos
+		case target:
+			p = pos
+		}
 	}
 
 	// express the target relative to the two anchor vectors, then apply those
 	// same coefficients to the vectors in the desired orientation.
-	base, p2, p3, p := pos(1), pos(2), pos(3), pos(target)
-
 	u := point{p2.x - base.x, p2.y - base.y}
 	v := point{p3.x - base.x, p3.y - base.y}
 	w := point{p.x - base.x, p.y - base.y}
@@ -154,14 +176,4 @@ func print(a, x, y int) {
 	out = append(out, '\n')
 
 	os.Stdout.Write(out)
-}
-
-// strconv.Atoi modified core loop
-// s is ^\d+.*$
-func atoi(s []byte) (n int) {
-	for i := range s {
-		n = 10*n + int(s[i]-'0')
-	}
-
-	return
 }
