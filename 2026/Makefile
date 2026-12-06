@@ -46,9 +46,6 @@ cyclo:
 lines:
 	@find . -name '*go' \( -not -iname "main.go" \) | grep -v 'v1' | xargs wc -l | sort
 
-runtime:
-	@./runtime.sh | sort -n -k 4 > runtime.md
-
 # Prevent make from treating day numbers as targets when used with day
 # But allow numbers as directory targets for recursive execution
 ifneq ($(filter day,$(MAKECMDGOALS)),)
@@ -56,4 +53,4 @@ ifneq ($(filter day,$(MAKECMDGOALS)),)
 	@:
 endif
 
-.PHONY: $(TARGETS) $(SUBDIRS) cyclo lines runtime day
+.PHONY: $(TARGETS) $(SUBDIRS) cyclo lines day

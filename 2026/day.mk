@@ -1,8 +1,6 @@
 GOC = go build
 GOV = go vet
 
-BENCH = ../bench.sh
-
 DOWNLOAD = ../download/main.go
 HEADER = ../header/main.go
 
@@ -12,9 +10,8 @@ IN = input.txt
 BIN = $(addprefix aoc,$(shell basename $(CURDIR)))
 SRC = $(BIN).go
 
-bench: build
-	$(BENCH) $(BIN)
-	@$(MAKE) clean
+bench: input.txt
+	GO111MODULE=off go test -run '^$$' -bench=. -benchmem
 
 binrun: input.txt
 	./$(BIN) < $(IN)
@@ -35,12 +32,6 @@ header:
 input.txt:
 	@go run $(DOWNLOAD)
 
-go.mod:
-	@go mod init 2>/dev/null
-
-gobench: go.mod input.txt
-	go test -bench=. -benchmem
-
 cpuprof: build
 	./$(BIN) -cpuprofile=$(BIN).cpu.prof < $(IN)
 
@@ -54,4 +45,4 @@ sample:
 	go run ./$(SRC) < $(EX)
 
 
-.PHONY: bench binrun build check clean cpuprof exemple gobench header memprof run sample
+.PHONY: bench binrun build check clean cpuprof exemple header memprof run sample

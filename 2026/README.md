@@ -70,7 +70,8 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
 3. `$ cd 2026`
 4. `$ make`
 5. `$ make run`
-6. explore the other `Makefile` goals
+6. `$ make bench` to run Go benchmarks for all days (or run it in a day directory)
+7. explore the other `Makefile` goals
 
 ## Day 1: [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
