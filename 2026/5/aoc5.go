@@ -39,8 +39,7 @@ func solve(input []byte) (int, int) {
 			op.id, op.a = raw[0], raw[1]-'0'
 			op.vmax = 9999 / int16(op.a)
 		case '/':
-			op.id = raw[0]
-			op.a = raw[1] - '0'
+			op.id, op.a = raw[0], raw[1]-'0'
 		case 'o':
 			op.id = raw[0]
 			op.vmax = 4095
@@ -59,11 +58,13 @@ func solve(input []byte) (int, int) {
 		ops[i] = op
 	}
 
+	const nstate = 10000
+
 	var acc1, acc2 int
 
 	var (
-		seen [10000]bool
-		buf  [10000]int16
+		seen [nstate]bool
+		buf  [nstate]int16
 	)
 
 	seen[0] = true
@@ -72,6 +73,7 @@ func solve(input []byte) (int, int) {
 	cur := 0
 	for depth := 0; cur < len(todo); depth++ {
 		nxt := len(todo)
+
 		for _, op := range ops {
 			for i := cur; i < nxt; i++ {
 				v := todo[i]
@@ -95,6 +97,7 @@ func solve(input []byte) (int, int) {
 				}
 			}
 		}
+
 		cur = nxt
 	}
 
@@ -112,83 +115,78 @@ func (o op) apply(v int16) int16 {
 		return v * int16(o.a)
 	case '/':
 		return v / int16(o.a)
-	case 'o':
-		return (v & 7) + ((v>>3)&7)*10 +
-			((v>>6)&7)*100 + ((v>>9)&7)*1000
 	case 'b':
 		return v / 10
-	default:
-		if o.a > 0 {
-			return rep(v, o.id, o.a)
+	case 'o':
+		a := v & 7
+		b := (v >> 3) & 7
+		c := (v >> 6) & 7
+		d := (v >> 9) & 7
+
+		return a + b*10 + c*100 + d*1000
+	default: // 0-9
+		if o.vmax == 9999 { // A->B replacement
+			return rep(v, &reps[o.id][o.a])
 		}
 
 		return v*10 + int16(o.id)
 	}
 }
 
-func rep(v int16, from, to byte) int16 {
-	var res int16
+func rep(v int16, lut *replut) int16 {
+	hi, lo := v/100, v%100
 
-	t16, f16 := int16(to), int16(from)
+	if hi == 0 {
+		return lut.normal[lo]
+	}
 
+	return lut.normal[hi]*100 + lut.padded[lo]
+}
+
+type replut struct {
+	normal [100]int16
+	padded [100]int16
+}
+
+var reps [10][10]replut
+
+func init() {
+	for from := range reps {
+		for to := range reps[from] {
+			tab := &reps[from][to]
+
+			for v := range tab.normal {
+				tab.normal[v] = slowrep(v, from, to)
+				tab.padded[v] = tab.normal[v]
+
+				if v < 10 && from == 0 {
+					tab.padded[v] += int16(to) * 10
+				}
+			}
+		}
+	}
+}
+
+func slowrep(v, from, to int) int16 {
 	if v == 0 {
-		return t16 & ((f16 - 1) >> 15)
+		return int16(to & ((from - 1) >> 15))
 	}
 
-	q := v / 10
-	d := v - q*10
-	if d == f16 {
-		d = t16
-	}
-	res += d
+	res, place := 0, 1
 
-	if q == 0 {
-		return res
-	}
+	for v > 0 {
+		d := v % 10
+		if d == from {
+			d = to
+		}
 
-	v = q
-	q = v / 10
-	d = v - q*10
-	if d == f16 {
-		d = t16
-	}
-	res += d * 10
+		res += d * place
 
-	if q == 0 {
-		return res
+		v /= 10
+		place *= 10
 	}
 
-	v = q
-	q = v / 10
-	d = v - q*10
-	if d == f16 {
-		d = t16
-	}
-	res += d * 100
-
-	if q == 0 {
-		return res
-	}
-
-	v = q
-	q = v / 10
-	d = v - q*10
-	if d == f16 {
-		d = t16
-	}
-	res += d * 1000
-
-	if q == 0 {
-		return res
-	}
-
-	d = q
-	if d == f16 {
-		d = t16
-	}
-	res += d * 10000
-
-	return res
+	return int16(res)
 }
 
 func print(a, b int) {

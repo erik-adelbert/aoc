@@ -9,6 +9,38 @@ import (
 
 var result1, result2 int
 
+func TestSlowRep(t *testing.T) {
+	tests := []struct {
+		v        int
+		from, to int
+		want     int16
+	}{
+		{0, 0, 9, 9},
+		{0, 1, 9, 0},
+		{1001, 0, 9, 1991},
+		{1010, 1, 0, 0},
+		{12345, 3, 9, 12945},
+	}
+	for _, tt := range tests {
+		if got := slowrep(tt.v, tt.from, tt.to); got != tt.want {
+			t.Errorf("slowrep(%d, %d, %d) = %d, want %d", tt.v, tt.from, tt.to, got, tt.want)
+		}
+	}
+}
+
+func TestRep(t *testing.T) {
+	for from := range 10 {
+		for to := range 10 {
+			table := &reps[from][to]
+			for v := range 10000 {
+				if got, want := rep(int16(v), table), slowrep(v, from, to); got != want {
+					t.Fatalf("rep(%d, %d, %d) = %d, want %d", v, from, to, got, want)
+				}
+			}
+		}
+	}
+}
+
 func TestOctal(t *testing.T) {
 	button := op{id: 'o'}
 	for v := 0; v <= 4095; v++ {
@@ -29,6 +61,7 @@ func TestSolveReachability(t *testing.T) {
 	}{
 		{"[9] [*9] [/2] [1->9] [oct] [bksp]", 4268, 35332647},
 		{"[7]", 861, 8638},
+		{"[1] [7] [1->0]", 3806, 164920},
 	}
 	for _, tt := range tests {
 		part1, part2 := solve([]byte(tt.input))
