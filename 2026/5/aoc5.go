@@ -33,20 +33,20 @@ func solve(input []byte) (int, int) {
 	for i, f := range fields {
 		raw := f[1 : len(f)-1] // strip brackets
 
-		op := op{vmax: 9999}
-		switch raw[0] {
-		case '*':
-			op.id, op.a = raw[0], raw[1]-'0'
-			op.vmax = 9999 / int16(op.a)
-		case '/':
-			op.id, op.a = raw[0], raw[1]-'0'
-		case 'o':
-			op.id = raw[0]
-			op.vmax = 4095
+		op := op{id: raw[0], vmax: 9999}
+
+		switch op.id {
 		case 'b':
-			op.id = raw[0]
+			// nothing to do for backspace
+		case 'o':
+			op.vmax = 4095
+		case '*':
+			op.a = raw[1] - '0'
+			op.vmax /= int16(op.a)
+		case '/':
+			op.a = raw[1] - '0'
 		default: // 0-9
-			op.id = raw[0] - '0'
+			op.id -= '0' // convert ASCII digit to value
 			op.vmax = 999
 
 			if len(raw) > 1 { // replace digit
@@ -82,7 +82,7 @@ func solve(input []byte) (int, int) {
 					continue
 				}
 
-				n := op.apply(v)
+				n := op.eval(v)
 
 				if seen[n] {
 					continue
@@ -109,31 +109,32 @@ type op struct {
 	id, a byte
 }
 
-func (o op) apply(v int16) int16 {
+func (o op) eval(v int16) int16 {
 	switch o.id {
-	case '*':
-		return v * int16(o.a)
-	case '/':
-		return v / int16(o.a)
 	case 'b':
-		return v / 10
-	case 'o':
+		return v / 10 // backspace
+	case 'o': // octal
 		a := v & 7
 		b := (v >> 3) & 7
 		c := (v >> 6) & 7
 		d := (v >> 9) & 7
 
 		return a + b*10 + c*100 + d*1000
+	case '*':
+		return v * int16(o.a)
+	case '/':
+		return v / int16(o.a)
+
 	default: // 0-9
-		if o.vmax == 9999 { // A->B replacement
-			return rep(v, &reps[o.id][o.a])
+		if o.vmax == 9999 { // A->B
+			return replace(v, &reps[o.id][o.a])
 		}
 
-		return v*10 + int16(o.id)
+		return v*10 + int16(o.id) // append digit
 	}
 }
 
-func rep(v int16, lut *replut) int16 {
+func replace(v int16, lut *replut) int16 {
 	hi, lo := v/100, v%100
 
 	if hi == 0 {
@@ -156,7 +157,7 @@ func init() {
 			tab := &reps[from][to]
 
 			for v := range tab.normal {
-				tab.normal[v] = slowrep(v, from, to)
+				tab.normal[v] = rep(v, from, to)
 				tab.padded[v] = tab.normal[v]
 
 				if v < 10 && from == 0 {
@@ -167,7 +168,7 @@ func init() {
 	}
 }
 
-func slowrep(v, from, to int) int16 {
+func rep(v, from, to int) int16 {
 	if v == 0 {
 		return int16(to & ((from - 1) >> 15))
 	}

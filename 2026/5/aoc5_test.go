@@ -22,7 +22,7 @@ func TestSlowRep(t *testing.T) {
 		{12345, 3, 9, 12945},
 	}
 	for _, tt := range tests {
-		if got := slowrep(tt.v, tt.from, tt.to); got != tt.want {
+		if got := rep(tt.v, tt.from, tt.to); got != tt.want {
 			t.Errorf("slowrep(%d, %d, %d) = %d, want %d", tt.v, tt.from, tt.to, got, tt.want)
 		}
 	}
@@ -33,7 +33,7 @@ func TestRep(t *testing.T) {
 		for to := range 10 {
 			table := &reps[from][to]
 			for v := range 10000 {
-				if got, want := rep(int16(v), table), slowrep(v, from, to); got != want {
+				if got, want := replace(int16(v), table), rep(v, from, to); got != want {
 					t.Fatalf("rep(%d, %d, %d) = %d, want %d", v, from, to, got, want)
 				}
 			}
@@ -48,7 +48,7 @@ func TestOctal(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if got := button.apply(int16(v)); int(got) != want {
+		if got := button.eval(int16(v)); int(got) != want {
 			t.Fatalf("oct(%d) = %d, want %d", v, got, want)
 		}
 	}
