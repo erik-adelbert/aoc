@@ -22,7 +22,8 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-2-fulminating-farmland-"><img src="./images/gps.png" alt="Day 2" width="80"/></a></td>
     <td><a href="#day-3-foggy-forest-"><img src="./images/forest.png" alt="Day 3" width="80"/></a></td>
     <td><a href="#day-4-perilous-pier-"><img src="./images/aoc4.png" alt="Day 4" width="60"/></a></td>
-    <td><a href="#day-5-rhythmic-factory-"><img src="./images/microwave.png" alt="Day 4" width="80"/></a></td>
+    <td><a href="#day-5-rhythmic-factory-"><img src="./images/microwave.png" alt="Day 5" width="80"/></a></td>
+    <td><a href="#day-6-obscured-airfield-"><img src="./images/mosaic.png" alt="Day 6" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -30,6 +31,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td align="center">Day 3</td>
     <td align="center">Day 4</td>
     <td align="center">Day 5</td>
+    <td align="center">Day 6</td>
   </tr>
 </table>
 
@@ -40,6 +42,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 3:](#day-3-foggy-forest-) Foggy Forest
 - [Day 4:](#day-4-perilous-pier-) Perilous Pier
 - [Day 5:](#day-5-rhythmic-factory-) Rhythmic Factory
+- [Day 6:](#day-6-obscured-airfield-) Obscured Airfield
 
 ## Timings [↑](#summary)
 
@@ -49,12 +52,13 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.08% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.60% |
-| [day 4](#day-4-perilous-pier-)               |      75.2 |      19.59% |
-| [day 5](#day-5-rhythmic-factory-)            |     140.9 |      36.70% |
-| [day 3](#day-3-foggy-forest-)                |     165.2 |      43.03% |
-| **Total**                                    | **383.9** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.50% |
+| [day 4](#day-4-perilous-pier-)               |      75.2 |      16.36% |
+| [day 6](#day-6-obscured-airfield-)            |      75.7 |      16.47% |
+| [day 5](#day-5-rhythmic-factory-)            |     140.9 |      30.66% |
+| [day 3](#day-3-foggy-forest-)                |     165.2 |      35.94% |
+| **Total**                                    | **459.6** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -178,3 +182,14 @@ This solution is also brute-fortish. The microwave is a small state graph: each 
 The search is O(VB) time and O(V+B) space, where B is the number of buttons and V is 10,000 the displayable values.
 
 [View the code](./5/aoc5.go)
+
+## Day 6: [Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
+
+<div align="center">
+  <img src="./images/mosaic.png" alt="" width="60%" />
+</div>
+
+I’m in awe. Today's challenge is fantastic! The solution is akin to a jigsaw puzzle-solving strategy. First it finds the four corners (two neighbors each). Then
+it runs BFS from one corner, selects an adjacent corner, then runs BFS from that corner. The center is then easy to find (it is half `side`—the distance between adjacent corners, away from both). The distances first produce grid coordinates; the anchors then orient and translate them.
+
+[View the code](./6/aoc6.go)
