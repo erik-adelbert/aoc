@@ -42,13 +42,12 @@ func TestRep(t *testing.T) {
 }
 
 func TestOctal(t *testing.T) {
-	button := op{id: 'o'}
 	for v := 0; v <= 4095; v++ {
 		want, err := strconv.Atoi(strconv.FormatInt(int64(v), 8))
 		if err != nil {
 			t.Fatal(err)
 		}
-		if got := button.eval(int16(v)); int(got) != want {
+		if got := octal(int16(v)); int(got) != want {
 			t.Fatalf("oct(%d) = %d, want %d", v, got, want)
 		}
 	}
@@ -62,6 +61,9 @@ func TestSolveReachability(t *testing.T) {
 		{"[9] [*9] [/2] [1->9] [oct] [bksp]", 4268, 35332647},
 		{"[7]", 861, 8638},
 		{"[1] [7] [1->0]", 3806, 164920},
+		{"[9] [*9]", 3627, 68985},
+		{"[9] [oct]", 1393, 518259},
+		{"[9] [/2] [0->1]", 1381, 6030239},
 	}
 	for _, tt := range tests {
 		part1, part2 := solve([]byte(tt.input))

@@ -60,29 +60,67 @@ func solve(input []byte) (int, int) {
 
 	const nstate = 10000
 
+	trans := make([][nstate]int16, len(ops))
+	for i, op := range ops {
+		tab := &trans[i]
+		valid := tab[:int(op.vmax)+1]
+
+		switch op.id {
+		case 'b':
+			for v := range valid {
+				valid[v] = int16(v / 10)
+			}
+		case 'o':
+			for v := range valid {
+				valid[v] = octal(int16(v))
+			}
+		case '*':
+			for v := range valid {
+				valid[v] = int16(v) * int16(op.a)
+			}
+		case '/':
+			for v := range valid {
+				valid[v] = int16(v) / int16(op.a)
+			}
+		default:
+			if op.vmax == 9999 {
+				lut := &reps[op.id][op.a]
+				for v := range valid {
+					valid[v] = replace(int16(v), lut)
+				}
+			} else {
+				for v := range valid {
+					valid[v] = int16(v)*10 + int16(op.id)
+				}
+			}
+		}
+
+		for v := len(valid); v < nstate; v++ {
+			tab[v] = nstate
+		}
+	}
+
 	var acc1, acc2 int
 
 	var (
-		seen [nstate]bool
+		seen [nstate + 1]bool
 		buf  [nstate]int16
 	)
 
 	seen[0] = true
+	seen[nstate] = true
 	todo := buf[:1]
 
 	cur := 0
 	for depth := 0; cur < len(todo); depth++ {
 		nxt := len(todo)
 
-		for _, op := range ops {
+		for j := range trans {
+			tab := &trans[j]
+
 			for i := cur; i < nxt; i++ {
 				v := todo[i]
-
-				if v > op.vmax {
-					continue
-				}
-
-				n := op.eval(v)
+				n := tab[v]
 
 				if seen[n] {
 					continue
@@ -109,29 +147,12 @@ type op struct {
 	id, a byte
 }
 
-func (o op) eval(v int16) int16 {
-	switch o.id {
-	case 'b':
-		return v / 10 // backspace
-	case 'o': // octal
-		a := v & 7
-		b := (v >> 3) & 7
-		c := (v >> 6) & 7
-		d := (v >> 9) & 7
-
-		return a + b*10 + c*100 + d*1000
-	case '*':
-		return v * int16(o.a)
-	case '/':
-		return v / int16(o.a)
-
-	default: // 0-9
-		if o.vmax == 9999 { // A->B
-			return replace(v, &reps[o.id][o.a])
-		}
-
-		return v*10 + int16(o.id) // append digit
-	}
+func octal(v int16) int16 {
+	a := v & 7
+	b := (v >> 3) & 7
+	c := (v >> 6) & 7
+	d := (v >> 9) & 7
+	return a + b*10 + c*100 + d*1000
 }
 
 func replace(v int16, lut *replut) int16 {
