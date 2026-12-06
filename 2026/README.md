@@ -52,13 +52,13 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.50% |
-| [day 4](#day-4-perilous-pier-)               |      75.2 |      16.36% |
-| [day 6](#day-6-obscured-airfield-)            |      75.7 |      16.47% |
-| [day 5](#day-5-rhythmic-factory-)            |     140.9 |      30.66% |
-| [day 3](#day-3-foggy-forest-)                |     165.2 |      35.94% |
-| **Total**                                    | **459.6** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.09% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.67% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       5.92% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      17.89% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      26.98% |
+| [day 3](#day-3-foggy-forest-)                |     165.2 |      48.45% |
+| **Total**                                    | **341.0** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -154,9 +154,13 @@ We are tasked with finding the shortest period with wildcards for various patter
 
 I believe the worst case to be O(n²): aaaaaaab. Every candidate period below the full length fails. For many candidates, it scans much of the word before bailing out. The best case, obviously, is O(n): a?a? will succeed after one scan.
 
-Anyway, I'll call it a day for now — ~~118 μs~~ 75.2 μs is perfectly fine.
+Anyway, I'll call it a day for now — ~~118 μs~~ ~~75.2 μs~~ 61 μs is perfectly fine.
 
 **EDIT:** part1&2 are computed in parallel now.
+
+Part 2 removes newlines in one pass into a separate buffer while part 1 reads
+the original input. The period search finds the first known color before
+checking the rest of each congruence class.
 
 [View the code](./4/aoc4.go)
 
@@ -178,9 +182,9 @@ I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute
   <img src="./images/microwave.png" alt="" width="60%" />
 </div>
 
-This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. A single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
+This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. The transitions are precomputed, then a single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
 
-The search is O(VB) time and O(V+B) space, where B is the number of buttons and V is 10,000 the displayable values.
+Precomputation and search take O(VB) time and O(VB) space, where B is the number of buttons and V is 10,000 the displayable values.
 
 [View the code](./5/aoc5.go)
 
@@ -190,7 +194,8 @@ The search is O(VB) time and O(V+B) space, where B is the number of buttons and 
   <img src="./images/mosaic.png" alt="" width="60%" />
 </div>
 
-I’m in awe. Today's challenge is fantastic! The solution is akin to a jigsaw puzzle-solving strategy. First it finds the four corners (two neighbors each). Then
-it runs BFS from one corner, selects an adjacent corner, then runs BFS from that corner. The center is then easy to find (it is half `side`—the distance between adjacent corners, away from both). The distances first produce grid coordinates; the anchors then orient and translate them.
+I’m in awe. Today's challenge is fantastic! The solution is akin to a jigsaw puzzle-solving strategy. First it finds a corner (two neighbors), follows the boundary to an adjacent corner, then fills the grid row by row. The center is the middle cell; the three anchors orient and translate the grid coordinates.
+
+It solves in O(L + M) time and O(M) space, where L is the input length and M the largest node ID. Grid reconstruction is linear in the number of lights.
 
 [View the code](./6/aoc6.go)
