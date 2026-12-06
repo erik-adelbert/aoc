@@ -61,17 +61,18 @@ func solve(input []byte, target int, anchors [3]point) (int, point) {
 				i++
 			}
 
-			// if n := max(from, to) + 1; n > len(grid) {
+			// if n := max(from, to) + 1; n > len(grid) { // expand
 			// 	grid = append(grid, make([]node, n-len(grid))...)
 			// }
 
 			// add the edge to the adjacency list if it doesn't already exist
 			a, b := &grid[from], &grid[to]
-			// exist := slices.Contains(a.neighs[:a.n], to)
+			// exist := slices.Contains(a.neighs[:a.n], to) // dedup
 
 			// if !exist {
 			a.neighs[a.n] = to
 			a.n++
+
 			b.neighs[b.n] = from
 			b.n++
 			// }

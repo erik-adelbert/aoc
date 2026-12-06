@@ -53,12 +53,12 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.09% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.67% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       5.92% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      17.89% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      26.98% |
-| [day 3](#day-3-foggy-forest-)                |     165.2 |      48.45% |
-| **Total**                                    | **341.0** |  **100.00%**|
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.68% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       5.97% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      18.02% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      27.17% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      48.08% |
+| **Total**                                    | **338.6** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -71,7 +71,8 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
 4. `$ make`
 5. `$ make run`
 6. `$ make bench` to run Go benchmarks for all days (or run it in a day directory)
-7. explore the other `Makefile` goals
+7. `$ make loc` to count Go source lines, excluding tests
+8. explore the other `Makefile` goals
 
 ## Day 1: [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
@@ -198,4 +199,33 @@ I’m in awe. Today's challenge is fantastic! The solution is akin to a jigsaw p
 
 It solves in O(L + M) time and O(M) space, where L is the input length and M the largest node ID. Grid reconstruction is linear in the number of lights.
 
+**EDIT:** Some [visualizations](https://www.reddit.com/r/adventofcode/s/Kx3sxJoMun) are insanely good.
+
 [View the code](./6/aoc6.go)
+
+## On the 6th day
+
+Surely, this year my collection is more about achieving the smallest runtime than anything else. I believe studying these solutions will benefit the most for fairly experienced coders.
+
+But all is not lost: `u/maneatingape` is putting together [beautiful Rust solutions](https://github.com/maneatingape/advent-of-code-rust) that I find more readable than mine this year.
+
+Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking good. However, the trade-offs are reflected in the cyclomatic complexity scores: an average of 5 is really ok but the main solutions fall in the 10–26 range.
+
+```bash
+❯ make loc
+      97 ./4/aoc4.go
+      99 ./2/aoc2.go
+     137 ./1/aoc1.go
+     160 ./3/aoc3.go
+     179 ./6/aoc6.go
+     223 ./5/aoc5.go
+     895 total
+
+❯ make cyclo
+26 main solve 6/aoc6.go:33:1
+25 main solve 5/aoc5.go:27:1
+16 main solve 3/aoc3.go:30:1
+16 main solve 1/aoc1.go:30:1
+10 main period 4/aoc4.go:57:1
+Average: 4.96
+```
