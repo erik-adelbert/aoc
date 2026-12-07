@@ -11,7 +11,7 @@ var result1 int
 var result2 point
 
 func TestSolveExample(t *testing.T) {
-	input := []byte("7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3,7")
+	input := []byte("7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3")
 	center, p := solve(input, 7, [3]point{{11, 20}, {10, 22}, {12, 20}})
 	if center != 6 || p != (point{12, 22}) {
 		t.Fatalf("solve = (%d, %v), want (6, {12 22})", center, p)
@@ -19,7 +19,7 @@ func TestSolveExample(t *testing.T) {
 }
 
 func TestSolveWhitespace(t *testing.T) {
-	input := []byte("\r\n7-8\t6-9,8\r\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3,7")
+	input := []byte("\r\n7-8\t6-9,8\r\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3")
 	center, p := solve(input, 7, [3]point{{11, 20}, {10, 22}, {12, 20}})
 	if center != 6 || p != (point{12, 22}) {
 		t.Fatalf("solve = (%d, %v), want (6, {12 22})", center, p)

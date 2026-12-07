@@ -1,6 +1,6 @@
 GO = go build
 
-TARGETS := bench binrun build check clean header run
+TARGETS := bench binrun build check clean header run test
 
 SUBDIRS := $(wildcard */.)
 SUBDIRS := $(filter-out download/. header/. runtime/. images/., $(SUBDIRS))

@@ -13,6 +13,9 @@ SRC = $(BIN).go
 bench: input.txt
 	GO111MODULE=off go test -run '^$$' -bench=. -benchmem
 
+test: input.txt
+	GO111MODULE=off go test
+
 binrun: input.txt
 	./$(BIN) < $(IN)
 
@@ -45,4 +48,4 @@ sample:
 	go run ./$(SRC) < $(EX)
 
 
-.PHONY: bench binrun build check clean cpuprof exemple header memprof run sample
+.PHONY: bench binrun build check clean cpuprof exemple header memprof run sample test

@@ -55,14 +55,14 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.06% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.49% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.27% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      12.89% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      19.45% |
-| [day 7](#day-7-lava-flows-)                  |     134.5 |      28.43% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      34.41% |
-| **Total**                                    | **473.1** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.50% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.38% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      13.24% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      19.97% |
+| [day 7](#day-7-lava-flows-)                  |     122.2 |      26.52% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      35.33% |
+| **Total**                                    | **460.8** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -75,8 +75,9 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
 4. `$ make`
 5. `$ make run`
 6. `$ make bench` to run Go benchmarks for all days (or run it in a day directory)
-7. `$ make loc` to count Go source lines, excluding tests
-8. explore the other `Makefile` goals
+7. `$ make test` to run Go tests for all days (or run it in a day directory)
+8. `$ make loc` to count Go source lines, excluding tests
+9. explore the other `Makefile` goals
 
 ## Day 1: [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 

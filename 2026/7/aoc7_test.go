@@ -30,7 +30,7 @@ func TestParse(t *testing.T) {
 		pointID("E"): {known: true},
 	}
 	wantConstraints := []constraint{
-		{kind: offConstraint, points: [3]uint32{pointID("B"), pointID("A")}, dx: 17, dy: -161},
+		{kind: offConstraint, points: [3]uint32{pointID("B"), pointID("A")}, δx: 17, δy: -161},
 		{kind: midConstraint, points: [3]uint32{pointID("D"), pointID("E"), pointID("B")}},
 	}
 	if !reflect.DeepEqual(points, wantPoints) || !reflect.DeepEqual(constraints, wantConstraints) {
@@ -114,7 +114,8 @@ func TestSolve(t *testing.T) {
 }
 
 func TestEquationTerms(t *testing.T) {
-	row := newEquation(0, 0)
+	row := &equation{}
+	row.init(0, 0)
 	for _, index := range []int{9, 3, 5, 1, 4, 0} {
 		row.add(index, 1)
 	}
@@ -128,7 +129,8 @@ func TestEquationTerms(t *testing.T) {
 
 	basis := make([]*equation, 10)
 	gauss(basis, row)
-	other := newEquation(0, 0)
+	other := &equation{}
+	other.init(0, 0)
 	other.add(0, 1)
 	other.add(2, 1)
 	gauss(basis, other)
@@ -148,12 +150,14 @@ func TestEliminateUnitFactors(t *testing.T) {
 		{-1, 11.0 / 5, 17.0 / 5},
 	} {
 		basis := make([]*equation, 2)
-		first := newEquation(3, 5)
+		first := &equation{}
+		first.init(3, 5)
 		first.add(0, 2)
 		first.add(1, 1)
 		gauss(basis, first)
 
-		second := newEquation(4, 6)
+		second := &equation{}
+		second.init(4, 6)
 		second.add(0, tt.factor)
 		second.add(1, 2)
 		gauss(basis, second)

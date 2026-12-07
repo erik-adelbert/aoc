@@ -32,8 +32,12 @@ func solve(input []byte) (point, point) {
 	shovel, X := pointID("SHOVEL"), pointID("X")
 
 	points := make([]uint32, 0, len(pts))
+	nknown := 0
 
-	for p := range pts {
+	for p, coord := range pts {
+		if coord.known {
+			nknown++
+		}
 		if p != shovel && p != X {
 			points = append(points, p)
 		}
@@ -49,9 +53,13 @@ func solve(input []byte) (point, point) {
 	}
 
 	basis := make([]*equation, len(points))
+	rows := make([]equation, nknown+len(rules))
+	next := 0
 	for i, id := range points {
 		if p := pts[id]; p.known {
-			row := newEquation(p.x, p.y)
+			row := &rows[next]
+			next++
+			row.init(p.x, p.y)
 			row.add(i, 1)
 
 			gauss(basis, row)
@@ -59,7 +67,9 @@ func solve(input []byte) (point, point) {
 	}
 
 	for _, r := range rules {
-		row := newEquation(r.dx, r.dy)
+		row := &rows[next]
+		next++
+		row.init(r.δx, r.δy)
 
 		if r.kind == midConstraint {
 			row.add(index[r.points[0]], 2)
@@ -113,7 +123,7 @@ const (
 type constraint struct {
 	kind   byte
 	points [3]uint32
-	dx, dy int
+	δx, δy int
 }
 
 const datasz = 1024
@@ -146,7 +156,7 @@ func parse(input string) (map[uint32]point, []constraint) {
 			x, y := coords(cs)
 
 			c.kind = offConstraint
-			c.points[1], c.dx, c.dy = pointID(src), x, y
+			c.points[1], c.δx, c.δy = pointID(src), x, y
 		}
 
 		for _, p := range c.points {
@@ -174,10 +184,9 @@ type equation struct {
 	x, y   float64
 }
 
-func newEquation(x, y int) *equation {
-	row := &equation{x: float64(x), y: float64(y)}
+func (row *equation) init(x, y int) {
+	row.x, row.y = float64(x), float64(y)
 	row.terms = row.inline[:0]
-	return row
 }
 
 func (row *equation) add(index int, coefficient int64) {
