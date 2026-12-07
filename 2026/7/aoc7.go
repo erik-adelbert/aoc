@@ -29,19 +29,19 @@ func main() {
 func solve(input []byte) (point, point) {
 	pts, rules := parse(string(input))
 
-	shovel, x := pointID("SHOVEL"), pointID("X")
+	shovel, X := pointID("SHOVEL"), pointID("X")
 
 	points := make([]uint32, 0, len(pts))
 
 	for p := range pts {
-		if p != shovel && p != x {
+		if p != shovel && p != X {
 			points = append(points, p)
 		}
 	}
 
 	slices.Sort(points)
 
-	points = append(points, shovel, x)
+	points = append(points, shovel, X)
 
 	index := make(map[uint32]int, len(points))
 	for i, id := range points {
@@ -194,11 +194,10 @@ func (row *equation) adjust(index int, delta float64) {
 	if i < len(row.terms) && row.terms[i].index == index {
 		value := row.terms[i].value + delta
 
+		row.terms[i].value = value
 		if math.Abs(value) < 1e-12 {
 			copy(row.terms[i:], row.terms[i+1:])
 			row.terms = row.terms[:len(row.terms)-1]
-		} else {
-			row.terms[i].value = value
 		}
 
 		return
