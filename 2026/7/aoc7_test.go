@@ -21,17 +21,22 @@ func TestPointID(t *testing.T) {
 }
 
 func TestParse(t *testing.T) {
-	input := "B is +17,-161 from A\nD is between E and B\nA is at 10606,13707\nE is at 0,0\n"
+	input := "B is +17,-161 from A\nD is between E and B\nA is at 10606,13707\nE is at 0,0\n" +
+		"F is +0,+0 from A\nG is between A and A\n"
 	points, constraints := parse(input)
-	wantPoints := map[uint32]point{
-		pointID("A"): {x: 10606, y: 13707, known: true},
-		pointID("B"): {},
-		pointID("D"): {},
-		pointID("E"): {known: true},
+	wantPoints := []node{
+		{id: pointID("B")},
+		{id: pointID("A"), point: point{x: 10606, y: 13707, known: true}},
+		{id: pointID("D")},
+		{id: pointID("E"), point: point{known: true}},
+		{id: pointID("F")},
+		{id: pointID("G")},
 	}
 	wantConstraints := []constraint{
-		{kind: offConstraint, points: [3]uint32{pointID("B"), pointID("A")}, δx: 17, δy: -161},
-		{kind: midConstraint, points: [3]uint32{pointID("D"), pointID("E"), pointID("B")}},
+		{kind: offConstraint, points: [3]int{0, 1}, δx: 17, δy: -161},
+		{kind: midConstraint, points: [3]int{2, 3, 0}},
+		{kind: offConstraint, points: [3]int{4, 1}},
+		{kind: midConstraint, points: [3]int{5, 1, 1}},
 	}
 	if !reflect.DeepEqual(points, wantPoints) || !reflect.DeepEqual(constraints, wantConstraints) {
 		t.Fatalf("parse = (%v, %v); want (%v, %v)", points, constraints, wantPoints, wantConstraints)
@@ -47,7 +52,14 @@ func TestParseInput(t *testing.T) {
 	if len(constraints) != 670 {
 		t.Errorf("got %d constraints, want 670", len(constraints))
 	}
-	if _, ok := points[pointID("SHOVEL")]; !ok {
+	found := false
+	for _, p := range points {
+		if p.id == pointID("SHOVEL") {
+			found = true
+			break
+		}
+	}
+	if !found {
 		t.Error("missing SHOVEL")
 	}
 	if shovel, barrel := solve(input); shovel != (point{x: 14615, y: 12431, known: true}) || barrel != (point{x: 13231, y: 15187, known: true}) {

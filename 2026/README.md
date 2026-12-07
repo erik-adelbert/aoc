@@ -56,13 +56,13 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.50% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.38% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      13.24% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      19.97% |
-| [day 7](#day-7-lava-flows-)                  |     122.2 |      26.52% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      35.33% |
-| **Total**                                    | **460.8** |  **100.00%**|
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.54% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.72% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.25% |
+| [day 7](#day-7-lava-flows-)                  |      89.5 |      20.91% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      21.49% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      38.03% |
+| **Total**                                    | **428.1** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -241,11 +241,13 @@ Average: 4.96
   <img src="./images/lava.png" alt="" width="60%" />
 </div>
 
-As many coders have noticed, the problem describes a system of linear equations that we are tasked with solving for two variables. Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as a big.Rat one.
+As many coders have noticed, the problem describes a system of linear equations that we are tasked with [solving for two variables](https://youtu.be/4_J2EsfVAv0). Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as say a big.Rat one.
 
 This is the first time this year I've used a map. Since strings are slow and memory-heavy as keys, I've interned them and use uint32 hashes instead. Efficiency also comes from the equation representation, which embeds a sorted collection of terms.
 
 There may still be room for improvement in the parsing, but I'm happy with the 134 μs for now.
 With today's solution I've passed the 1K LoC (1192) milestone.
+
+EDIT: The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs.
 
 [View the code](./7/aoc7.go)

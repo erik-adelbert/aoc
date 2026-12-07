@@ -11,6 +11,7 @@
 package main
 
 import (
+	"cmp"
 	"io"
 	"math"
 	"os"
@@ -31,34 +32,44 @@ func solve(input []byte) (point, point) {
 
 	shovel, X := pointID("SHOVEL"), pointID("X")
 
-	points := make([]uint32, 0, len(pts))
-	nknown := 0
+	points := make([]int, 0, len(pts))
 
-	for p, coord := range pts {
-		if coord.known {
+	nknown := 0
+	sid, xid := -1, -1
+	for i, p := range pts {
+		if p.known {
 			nknown++
 		}
-		if p != shovel && p != X {
-			points = append(points, p)
+		switch p.id {
+		case shovel:
+			sid = i
+		case X:
+			xid = i
+		default:
+			points = append(points, i)
 		}
 	}
 
-	slices.Sort(points)
+	slices.SortFunc(points, func(a, b int) int {
+		return cmp.Compare(pts[a].id, pts[b].id)
+	})
 
-	points = append(points, shovel, X)
+	points = append(points, sid, xid)
 
-	index := make(map[uint32]int, len(points))
-	for i, id := range points {
-		index[id] = i
+	index := make([]int, len(points))
+	for i, original := range points {
+		index[original] = i
 	}
 
 	basis := make([]*equation, len(points))
 	rows := make([]equation, nknown+len(rules))
+
 	next := 0
-	for i, id := range points {
-		if p := pts[id]; p.known {
+	for i, original := range points {
+		if p := pts[original]; p.known {
 			row := &rows[next]
 			next++
+
 			row.init(p.x, p.y)
 			row.add(i, 1)
 
@@ -69,6 +80,7 @@ func solve(input []byte) (point, point) {
 	for _, r := range rules {
 		row := &rows[next]
 		next++
+
 		row.init(r.δx, r.δy)
 
 		if r.kind == midConstraint {
@@ -83,15 +95,15 @@ func solve(input []byte) (point, point) {
 		gauss(basis, row)
 	}
 
-	// Target variables are last, so their pivot rows cannot depend on other points.
+	// target variables are last, so their pivot rows cannot depend on other points
 	targets := [2][2]float64{}
 
-	xi, si := len(points)-1, len(points)-2 // indices of target variables (X and SHOVEL)
+	sid, xid = len(points)-2, len(points)-1 // indices of target variables (SHOVEL and X)
 
-	for i := xi; i >= si; i-- {
+	for i := xid; i >= sid; i-- {
 		row := basis[i]
 
-		res := &targets[i-si]
+		res := &targets[i-sid]
 		res[0], res[1] = row.x, row.y
 
 		for _, term := range row.terms {
@@ -99,7 +111,7 @@ func solve(input []byte) (point, point) {
 				continue
 			}
 
-			dep := &targets[term.index-si]
+			dep := &targets[term.index-sid]
 
 			res[0] -= term.value * dep[0]
 			res[1] -= term.value * dep[1]
@@ -115,6 +127,11 @@ type point struct {
 	known bool
 }
 
+type node struct {
+	id uint32
+	point
+}
+
 const (
 	offConstraint = 'o'
 	midConstraint = 'm'
@@ -122,49 +139,56 @@ const (
 
 type constraint struct {
 	kind   byte
-	points [3]uint32
+	points [3]int
 	δx, δy int
 }
 
 const datasz = 1024
 
-func parse(input string) (map[uint32]point, []constraint) {
-	points := make(map[uint32]point, datasz)
+func parse(input string) ([]node, []constraint) {
 	rules := make([]constraint, 0, datasz)
+	points := make([]node, 0, datasz)
+	indices := make(map[uint32]int, datasz)
+
+	intern := func(name string) int {
+		id := pointID(name)
+
+		if i, ok := indices[id]; ok {
+			return i
+		}
+
+		i := len(points)
+		indices[id] = i
+
+		points = append(points, node{id: id})
+		return i
+	}
 
 	for line := range strings.SplitSeq(input[:len(input)-1], "\n") {
 		name, tail, _ := strings.Cut(line, " is ")
-		id := pointID(name)
+		id := intern(name)
 
 		if cs, ok := strings.CutPrefix(tail, "at "); ok {
 			x, y := coords(cs)
-			points[id] = point{x: x, y: y, known: true}
+			points[id].point = point{x: x, y: y, known: true}
 
 			continue
 		}
 
-		c := constraint{points: [3]uint32{id}}
+		c := constraint{points: [3]int{id}}
 
 		if tail, ok := strings.CutPrefix(tail, "between "); ok {
 			left, right, _ := strings.Cut(tail, " and ")
 
 			c.kind = midConstraint
-			c.points[1], c.points[2] = pointID(left), pointID(right)
+			c.points[1], c.points[2] = intern(left), intern(right)
 		} else {
 			cs, src, _ := strings.Cut(tail, " from ")
 
 			x, y := coords(cs)
 
 			c.kind = offConstraint
-			c.points[1], c.δx, c.δy = pointID(src), x, y
-		}
-
-		for _, p := range c.points {
-			if p != 0 {
-				if _, ok := points[p]; !ok {
-					points[p] = point{}
-				}
-			}
+			c.points[1], c.δx, c.δy = intern(src), x, y
 		}
 
 		rules = append(rules, c)
@@ -196,29 +220,42 @@ func (row *equation) add(index int, coefficient int64) {
 func (row *equation) adjust(index int, delta float64) {
 	i := 0
 
+	// Insert and delete helpers for the sorted list of terms.
+	insert := func(i int, v float64) {
+		row.terms = append(row.terms, term{})
+		copy(row.terms[i+1:], row.terms[i:])
+		row.terms[i] = term{index: index, value: v}
+	}
+
+	delete := func(i int) {
+		copy(row.terms[i:], row.terms[i+1:])
+		row.terms = row.terms[:len(row.terms)-1]
+	}
+
+	const ε = 1e-9 // input is nice
+
+	isZero := func(v float64) bool {
+		return math.Abs(v) < ε
+	}
+
 	for i < len(row.terms) && row.terms[i].index < index {
 		i++
 	}
 
 	if i < len(row.terms) && row.terms[i].index == index {
-		value := row.terms[i].value + delta
-
-		row.terms[i].value = value
-		if math.Abs(value) < 1e-12 {
-			copy(row.terms[i:], row.terms[i+1:])
-			row.terms = row.terms[:len(row.terms)-1]
+		row.terms[i].value += delta
+		if isZero(row.terms[i].value) {
+			delete(i)
 		}
 
 		return
 	}
 
-	if math.Abs(delta) < 1e-12 {
+	if isZero(delta) {
 		return
 	}
 
-	row.terms = append(row.terms, term{})
-	copy(row.terms[i+1:], row.terms[i:])
-	row.terms[i] = term{index: index, value: delta}
+	insert(i, delta)
 }
 
 func gauss(basis []*equation, row *equation) {
