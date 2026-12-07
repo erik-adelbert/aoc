@@ -245,6 +245,8 @@ As many coders have noticed, the problem describes a system of linear equations 
 
 This is the first time this year I've used a map. Since strings are slow and memory-heavy as keys, I've interned them and use uint32 hashes instead. Efficiency also comes from the equation representation, which embeds a sorted collection of terms.
 
+With P the point count, R the constraint count, K the known point and L the input length. LLMs told me that parsing is O(L + P log P), gauss O((K + R)P³) in time and O(L + (K + R)P). I must admit it sounds silly and I believe it's not really useful because of implementation-specific bounds.
+
 There may still be room for improvement in the parsing, but I'm happy with the 134 μs for now.
 With today's solution I've passed the 1K LoC (1192) milestone.
 

@@ -57,18 +57,18 @@ func solve(input []byte) (point, point) {
 	points = append(points, sid, xid)
 
 	index := make([]int, len(points))
-	for i, original := range points {
-		index[original] = i
+	for i, pix := range points {
+		index[pix] = i
 	}
 
 	basis := make([]*equation, len(points))
 	rows := make([]equation, nknown+len(rules))
 
-	next := 0
-	for i, original := range points {
-		if p := pts[original]; p.known {
-			row := &rows[next]
-			next++
+	nxt := 0
+	for i, pix := range points {
+		if p := pts[pix]; p.known {
+			row := &rows[nxt]
+			nxt++
 
 			row.init(p.x, p.y)
 			row.add(i, 1)
@@ -78,8 +78,8 @@ func solve(input []byte) (point, point) {
 	}
 
 	for _, r := range rules {
-		row := &rows[next]
-		next++
+		row := &rows[nxt]
+		nxt++
 
 		row.init(r.δx, r.δy)
 
