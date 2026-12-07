@@ -24,6 +24,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-4-perilous-pier-"><img src="./images/aoc4.png" alt="Day 4" width="60"/></a></td>
     <td><a href="#day-5-rhythmic-factory-"><img src="./images/microwave.png" alt="Day 5" width="80"/></a></td>
     <td><a href="#day-6-obscured-airfield-"><img src="./images/mosaic.png" alt="Day 6" width="80"/></a></td>
+    <td><a href="#day-7-lava-flows-"><img src="./images/lava.png" alt="Day 7" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -32,6 +33,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td align="center">Day 4</td>
     <td align="center">Day 5</td>
     <td align="center">Day 6</td>
+    <td align="center">Day 7</td>
   </tr>
 </table>
 
@@ -43,6 +45,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 4:](#day-4-perilous-pier-) Perilous Pier
 - [Day 5:](#day-5-rhythmic-factory-) Rhythmic Factory
 - [Day 6:](#day-6-obscured-airfield-) Obscured Airfield
+- [Day 7:](#day-7-lava-flows-) Lava Flows
 
 ## Timings [↑](#summary)
 
@@ -52,13 +55,14 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.09% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.68% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       5.97% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      18.02% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      27.17% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      48.08% |
-| **Total**                                    | **338.6** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.06% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.49% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.27% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      12.89% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      19.45% |
+| [day 7](#day-7-lava-flows-)                  |     134.5 |      28.43% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      34.41% |
+| **Total**                                    | **473.1** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -229,3 +233,17 @@ Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking goo
 10 main period 4/aoc4.go:57:1
 Average: 4.96
 ```
+
+## Day 7: [Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
+
+<div align="center">
+  <img src="./images/lava.png" alt="" width="60%" />
+</div>
+
+As many coders have noticed, the problem describes a system of linear equations that we are tasked with solving for two variables. Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as a big.Rat one.
+
+This is the first time this year I've used a map. Since strings are slow and memory-heavy as keys, I've interned them and use uint32 hashes instead. Efficiency also comes from the equation representation, which embeds a sorted collection of terms.
+
+There may still be room for improvement in the parsing, but I'm happy with the 134 μs for now.
+
+[View the code](./7/aoc7.go)
