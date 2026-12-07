@@ -40,6 +40,7 @@ func solve(input []byte) (point, point) {
 		if p.known {
 			nknown++
 		}
+
 		switch p.id {
 		case shovel:
 			sid = i
@@ -175,23 +176,23 @@ func parse(input string) ([]node, []constraint) {
 			continue
 		}
 
-		c := constraint{points: [3]int{id}}
+		r := constraint{points: [3]int{id}}
 
 		if tail, ok := strings.CutPrefix(tail, "between "); ok {
 			left, right, _ := strings.Cut(tail, " and ")
 
-			c.kind = midConstraint
-			c.points[1], c.points[2] = intern(left), intern(right)
+			r.kind = midConstraint
+			r.points[1], r.points[2] = intern(left), intern(right)
 		} else {
 			cs, src, _ := strings.Cut(tail, " from ")
 
 			x, y := coords(cs)
 
-			c.kind = offConstraint
-			c.points[1], c.δx, c.δy = intern(src), x, y
+			r.kind = offConstraint
+			r.points[1], r.δx, r.δy = intern(src), x, y
 		}
 
-		rules = append(rules, c)
+		rules = append(rules, r)
 	}
 
 	return points, rules

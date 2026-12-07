@@ -182,6 +182,13 @@ This year, not only are characters the stars of the show, but there's also a [fi
 
 I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute ton of fun!
 
+<details>
+<summary>Spoiler</summary>
+
+There's an invisible Easter egg in Day 6:. You have to print it, otherwise it'll remain buried in the computation. Just spot it near the surface on the way back.
+
+</details>
+
 ## Day 5: [Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
 
 <div align="center">
@@ -206,6 +213,8 @@ It solves in O(L + M) time and O(M) space, where L is the input length and M the
 
 **EDIT:** Some [visualizations](https://www.reddit.com/r/adventofcode/s/Kx3sxJoMun) are insanely good.
 
+I have been asked about the vector math in the solution: it uses [Cramer's rule](https://en.wikipedia.org/wiki/Cramer%27s_rule). For `A x = b`, the coefficient matrix `A` has columns `u` and `v`, and `b` is `w`. Each coefficient is `xᵢ = det(Aᵢ) / det(A)`, where `Aᵢ` replaces column `i` of `A` with `b`. In the code, `Δ = det(A)`, `a = det(A₁)` and `b = det(A₂)`; the coefficients are `a/Δ` and `b/Δ`.
+
 [View the code](./6/aoc6.go)
 
 ## On the 6th day
@@ -215,6 +224,8 @@ Surely, this year my collection is more about achieving the smallest runtime tha
 But all is not lost: `u/maneatingape` is putting together [beautiful Rust solutions](https://github.com/maneatingape/advent-of-code-rust) that I find more readable than mine this year.
 
 Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking good. However, the trade-offs are reflected in the cyclomatic complexity scores: an average of 5 is really ok but the main solutions fall in the 10–26 range.
+
+
 
 ```bash
 ❯ make loc
@@ -250,6 +261,6 @@ With P the point count, R the constraint count, K the known point and L the inpu
 There may still be room for improvement in the parsing, but I'm happy with the 134 μs for now.
 With today's solution I've passed the 1K LoC (1192) milestone.
 
-EDIT: The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs.
+**EDIT:** The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs.
 
 [View the code](./7/aoc7.go)
