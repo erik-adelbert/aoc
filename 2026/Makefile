@@ -41,10 +41,10 @@ day:
 	echo "  - File: $$day/aoc$$day.go (with header)" && \
 	echo "  - File: $$day/Makefile"
 cyclo:
-	@gocyclo -ignore "download|images|header|runtime" -top 24 -avg .
+	@gocyclo -ignore "download|images|header|runtime" -top 10 -avg .
 
-lines:
-	@find . -name '*go' \( -not -iname "main.go" \) | grep -v 'v1' | xargs wc -l | sort
+loc:
+	@find . -name '*go' \( -not -iname "main.go" \) -not -name '*_test.go' | grep -v 'v1' | xargs wc -l | sort
 
 # Prevent make from treating day numbers as targets when used with day
 # But allow numbers as directory targets for recursive execution
@@ -53,4 +53,4 @@ ifneq ($(filter day,$(MAKECMDGOALS)),)
 	@:
 endif
 
-.PHONY: $(TARGETS) $(SUBDIRS) cyclo lines day
+.PHONY: $(TARGETS) $(SUBDIRS) cyclo loc day
