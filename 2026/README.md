@@ -282,6 +282,6 @@ With today's solution I've passed the 1K LoC (1192) milestone.
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
 
 **EDIT:** The optimized solution now runs in about **0.3 μs** (Claude's one runs in under 0.8 μs).
-TL;DR the point is to first extend the seed to 128B and then to map both ends of the requested range through one reversal (fallback on block crossing).
+TL;DR the point is to first extend the seed to 128B and then to map both ends of the requested range through one reversal (fallback on block crossing). I believe this day to be mirrorring [day 3](#day-3-foggy-forest-) because it's unusual to encouter a strict O(n²) and then an even rarer O(n log log n) problem.
 
 [View the code](./8/aoc8.go)
