@@ -25,6 +25,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-5-rhythmic-factory-"><img src="./images/microwave.png" alt="Day 5" width="80"/></a></td>
     <td><a href="#day-6-obscured-airfield-"><img src="./images/mosaic.png" alt="Day 6" width="80"/></a></td>
     <td><a href="#day-7-lava-flows-"><img src="./images/lava.png" alt="Day 7" width="80"/></a></td>
+    <td><a href="#day-8-word-pass-"><img src="./images/robot.png" alt="Day 8" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -34,6 +35,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td align="center">Day 5</td>
     <td align="center">Day 6</td>
     <td align="center">Day 7</td>
+    <td align="center">Day 8</td>
   </tr>
 </table>
 
@@ -46,6 +48,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 5:](#day-5-rhythmic-factory-) Rhythmic Factory
 - [Day 6:](#day-6-obscured-airfield-) Obscured Airfield
 - [Day 7:](#day-7-lava-flows-) Lava Flows
+- [Day 8:](#day-8-word-pass-) Word Pass
 
 ## Timings [↑](#summary)
 
@@ -56,13 +59,14 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
+| [day 8](#day-8-word-pass-)                   |       0.8 |       0.19% |
 | [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.56% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.92% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.85% |
-| [day 7](#day-7-lava-flows-)                  |      72.3 |      17.60% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      22.39% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      39.62% |
-| **Total**                                    | **410.9** |  **100.00%**|
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.91% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.82% |
+| [day 7](#day-7-lava-flows-)                  |      72.3 |      17.56% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      22.35% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      39.54% |
+| **Total**                                    | **411.7** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -187,6 +191,8 @@ I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute
 
 There's an invisible Easter egg in Day 6: You have to print it, otherwise it'll remain buried in the computation. Just spot it near the surface on the way back.
 
+On day 7 we use the Gaussian elimination technique, and on day 8 the triangular number formula — which, although it doesn't bear the name, is also connected to Karl Gauss.
+
 </details>
 
 ## Day 5: [Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
@@ -264,3 +270,13 @@ With today's solution I've passed the 1K LoC (1192) milestone.
 **EDIT:** The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs. I had a useless call in the core loop, now it clocks in at 72.3μs. The code exceeds my expectations, when composing a program that turns out like this one, I kinda have the privilege of seing it first.
 
 [View the code](./7/aoc7.go)
+
+## Day 8: [Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
+
+<div align="center">
+  <img src="./images/robot.png" alt="" width="60%" />
+</div>
+
+What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't but I was figuring it out. I would have found and built the solution eventually but the thread spoiled my game. I am disappointed.
+
+[View the code](./8/aoc8.go)
