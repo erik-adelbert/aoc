@@ -292,7 +292,7 @@ func gauss(basis []*equation, row *equation) {
 func hash(name string) uint32 {
 	var id uint32
 
-	// five bits per letter preserve lexical order, with zero padding for short names.
+	// five bits per letter preserve lexical order, with zero padding for short names
 	for i := range name {
 		id |= uint32(name[i]-'A'+1) << (25 - 5*i)
 	}
