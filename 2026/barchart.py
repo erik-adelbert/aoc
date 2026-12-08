@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 
 # Data
 days = ["2", "8", "1", "6", "4", "7", "5", "3", "total"]
-times = [0.3, 0.8, 2.3, 20.2, 61.0, 72.3, 92.0, 162.8, 411.7]
+times = [0.3, 0.3, 2.3, 20.2, 61.0, 72.3, 92.0, 162.8, 411.2]
 
 # Colors and text color
 bar_color = "#808080"  # medium gray bars
@@ -43,5 +43,5 @@ ax.patch.set_alpha(0.0)
 ax.invert_yaxis()
 
 plt.tight_layout()
-plt.savefig("barchart.png", transparent=True)
+plt.savefig("images/barchart.png", transparent=True)
 plt.show()

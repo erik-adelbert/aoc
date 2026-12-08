@@ -15,7 +15,6 @@ import (
 	"io"
 	"math"
 	"os"
-	"strings"
 )
 
 func main() {
@@ -35,50 +34,82 @@ func solve(input []byte) (string, string) {
 
 	length := atoi[int](fields[7])
 
-	p1 := sub(seed, start1, length)
-	p2 := sub(seed, start2, length)
+	pre := prefix(seed, max(128, len(seed)))
+
+	p1 := sub(seed, pre, start1, length)
+	p2 := sub(seed, pre, start2, length)
 
 	return p1, p2
 }
 
-// sub returns the substring of the infinite sequence starting at
-// (1-indexed) position start with the given length.
-func sub(seed []byte, start int64, length int) string {
-	var sb strings.Builder
+// prefix materializes at least size bytes of the infinite sequence.
+func prefix(seed []byte, size int) []byte {
+	// last appended block may overshoot by up to k-1 ~ sqrt(2*size)
+	buf := make([]byte, len(seed), size+int(math.Sqrt(float64(2*size)))+1)
+	copy(buf, seed)
 
-	sb.Grow(length)
-
-	for i := range length {
-		i := int64(i)
-		sb.WriteByte(chr(seed, start+i))
+	for k := 1; len(buf) < size; k++ {
+		// step k appends T_{k-1}[k-1:2k-1] reversed
+		for i := 2*k - 2; i >= k-1; i-- {
+			buf = append(buf, buf[i])
+		}
 	}
 
-	return sb.String()
+	return buf
+}
+
+// sub returns the substring of the infinite sequence starting at
+// (1-indexed) position start with the given length.
+func sub(seed, pre []byte, start int64, length int) string {
+	n, m := int64(len(seed)), int64(len(pre))
+
+	lo, hi := start, start+int64(length)-1
+	rev := false
+
+	// descend the whole range at once: each reversal maps a contiguous
+	// range to a contiguous range in the previous part, flipping its
+	// orientation
+	for hi > m {
+		k := kmin(n, hi)
+		base := n + (k-1)*k/2 // klen(k-1)
+
+		if lo <= base {
+			break // range straddles a block boundary: finish per char
+		}
+
+		c := 2*k + base
+		lo, hi = c-hi, c-lo
+		rev = !rev
+	}
+
+	buf := make([]byte, length)
+
+	for i := range length {
+		j := i
+
+		if rev {
+			j = length - 1 - i
+		}
+
+		buf[j] = chr(seed, pre, lo+int64(i))
+	}
+
+	return string(buf)
 }
 
 // chr returns the byte at 1-indexed position p (p >= 1).
-func chr(seed []byte, p int64) byte {
-	n := int64(len(seed))
+func chr(seed, pre []byte, p int64) byte {
+	n, m := int64(len(seed)), int64(len(pre))
 
-	klen := func(k int64) int64 {
-		return n + k*(k+1)/2
-	}
-
-	for {
+	for p > m {
 		k := kmin(n, p)
-		if k == 0 {
-			// p is within the original seed
-			return seed[p-1]
-		}
+		base := n + (k-1)*k/2 // klen(k-1)
 
-		// if p is in the previous part, loop again with smaller k
-		if p <= klen(k-1) {
-			continue
-		}
-
-		off := p - klen(k-1) // 1..k
-		p = 2*k - off        // 1-indexed into T_{k-1}
+		off := p - base // 1..k
+		p = 2*k - off   // 1-indexed into T_{k-1}
 	}
+
+	return pre[p-1]
 }
 
 // kmin returns the smallest k >= 0 such that length of T_k >= p.
