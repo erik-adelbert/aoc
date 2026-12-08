@@ -185,7 +185,7 @@ I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute
 <details>
 <summary>Spoiler</summary>
 
-There's an invisible Easter egg in Day 6:. You have to print it, otherwise it'll remain buried in the computation. Just spot it near the surface on the way back.
+There's an invisible Easter egg in Day 6: You have to print it, otherwise it'll remain buried in the computation. Just spot it near the surface on the way back.
 
 </details>
 

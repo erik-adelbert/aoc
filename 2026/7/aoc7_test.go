@@ -154,7 +154,7 @@ func TestEquationTerms(t *testing.T) {
 
 func TestEliminateUnitFactors(t *testing.T) {
 	for _, tt := range []struct {
-		factor int64
+		factor float64
 		wantX  float64
 		wantY  float64
 	}{
@@ -174,7 +174,7 @@ func TestEliminateUnitFactors(t *testing.T) {
 		second.add(1, 2)
 		gauss(basis, second)
 		if gotX, gotY := basis[1].x, basis[1].y; math.Abs(gotX-tt.wantX) > 1e-12 || math.Abs(gotY-tt.wantY) > 1e-12 {
-			t.Errorf("factor %d: got (%g, %g), want (%g, %g)", tt.factor, gotX, gotY, tt.wantX, tt.wantY)
+			t.Errorf("factor %g: got (%g, %g), want (%g, %g)", tt.factor, gotX, gotY, tt.wantX, tt.wantY)
 		}
 	}
 }

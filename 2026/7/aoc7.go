@@ -169,8 +169,8 @@ func parse(input string) ([]node, []constraint) {
 		name, tail, _ := strings.Cut(line, " is ")
 		id := intern(name)
 
-		if cs, ok := strings.CutPrefix(tail, "at "); ok {
-			x, y := coords(cs)
+		if xy, ok := strings.CutPrefix(tail, "at "); ok {
+			x, y := coords(xy)
 			points[id].point = point{x: x, y: y, known: true}
 
 			continue
@@ -184,9 +184,9 @@ func parse(input string) ([]node, []constraint) {
 			r.kind = midConstraint
 			r.points[1], r.points[2] = intern(left), intern(right)
 		} else {
-			cs, src, _ := strings.Cut(tail, " from ")
+			xy, src, _ := strings.Cut(tail, " from ")
 
-			x, y := coords(cs)
+			x, y := coords(xy)
 
 			r.kind = offConstraint
 			r.points[1], r.δx, r.δy = intern(src), x, y
@@ -214,11 +214,7 @@ func (row *equation) init(x, y int) {
 	row.terms = row.inline[:0]
 }
 
-func (row *equation) add(index int, coefficient int64) {
-	row.adjust(index, float64(coefficient))
-}
-
-func (row *equation) adjust(index int, delta float64) {
+func (row *equation) add(index int, δc float64) {
 	i := 0
 
 	// Insert and delete helpers for the sorted list of terms.
@@ -233,9 +229,9 @@ func (row *equation) adjust(index int, delta float64) {
 		row.terms = row.terms[:len(row.terms)-1]
 	}
 
-	const ε = 1e-9 // input is nice
-
 	isZero := func(v float64) bool {
+		const ε = 1e-9 // input is nice
+
 		return math.Abs(v) < ε
 	}
 
@@ -244,7 +240,7 @@ func (row *equation) adjust(index int, delta float64) {
 	}
 
 	if i < len(row.terms) && row.terms[i].index == index {
-		row.terms[i].value += delta
+		row.terms[i].value += δc
 		if isZero(row.terms[i].value) {
 			delete(i)
 		}
@@ -252,11 +248,11 @@ func (row *equation) adjust(index int, delta float64) {
 		return
 	}
 
-	if isZero(delta) {
+	if isZero(δc) {
 		return
 	}
 
-	insert(i, delta)
+	insert(i, δc)
 }
 
 func gauss(basis []*equation, row *equation) {
@@ -283,7 +279,7 @@ func gauss(basis []*equation, row *equation) {
 		other := basis[pivot]
 
 		for _, term := range other.terms {
-			row.adjust(term.index, -fact*term.value)
+			row.add(term.index, -fact*term.value)
 		}
 
 		row.x -= fact * other.x
