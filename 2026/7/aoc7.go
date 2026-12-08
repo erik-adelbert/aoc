@@ -11,7 +11,6 @@
 package main
 
 import (
-	"cmp"
 	"io"
 	"math"
 	"os"
@@ -52,7 +51,7 @@ func solve(input []byte) (point, point) {
 	}
 
 	slices.SortFunc(points, func(a, b int) int {
-		return cmp.Compare(pts[a].id, pts[b].id)
+		return int(pts[a].id - pts[b].id)
 	})
 
 	points = append(points, sid, xid)
@@ -149,7 +148,7 @@ const datasz = 1024
 func parse(input string) ([]node, []constraint) {
 	index := make(map[uint32]int, datasz)
 	rules := make([]constraint, 0, datasz)
-	points := make([]node, 0, datasz)
+	nodes := make([]node, 0, datasz)
 
 	intern := func(name string) int {
 		id := hash(name)
@@ -158,10 +157,11 @@ func parse(input string) ([]node, []constraint) {
 			return i
 		}
 
-		i := len(points)
-		index[id] = i
+		i := len(nodes)
 
-		points = append(points, node{id: id})
+		index[id] = i
+		nodes = append(nodes, node{id: id})
+
 		return i
 	}
 
@@ -171,7 +171,7 @@ func parse(input string) ([]node, []constraint) {
 
 		if xy, ok := strings.CutPrefix(tail, "at "); ok {
 			x, y := coords(xy)
-			points[id].point = point{x: x, y: y, known: true}
+			nodes[id].point = point{x: x, y: y, known: true}
 
 			continue
 		}
@@ -195,7 +195,7 @@ func parse(input string) ([]node, []constraint) {
 		rules = append(rules, r)
 	}
 
-	return points, rules
+	return nodes, rules
 }
 
 type term struct {

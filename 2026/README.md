@@ -56,13 +56,13 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.54% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.72% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.25% |
-| [day 7](#day-7-lava-flows-)                  |      89.5 |      20.91% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      21.49% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      38.03% |
-| **Total**                                    | **428.1** |  **100.00%**|
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.55% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.85% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.64% |
+| [day 7](#day-7-lava-flows-)                  |      78.2 |      18.76% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      22.07% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      39.06% |
+| **Total**                                    | **416.8** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -261,6 +261,6 @@ With P the point count, R the constraint count, K the known point and L the inpu
 There may still be room for improvement in the parsing, but I'm happy with the 134 μs for now.
 With today's solution I've passed the 1K LoC (1192) milestone.
 
-**EDIT:** The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs.
+**EDIT:** The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs. I had a useless call in the core loop, now it clocks at 78.2μs
 
 [View the code](./7/aoc7.go)
