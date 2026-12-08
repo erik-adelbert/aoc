@@ -235,19 +235,19 @@ func (row *equation) add(index int, δc float64) {
 	var i int
 
 	for i = 0; i < len(row.terms); i++ {
-		if row.terms[i].index >= index {
+		if row.terms[i].index > index {
 			break
 		}
-	}
 
-	if i < len(row.terms) && row.terms[i].index == index {
-		row.terms[i].value += δc
+		if row.terms[i].index == index {
+			row.terms[i].value += δc
 
-		if isZero(row.terms[i].value) {
-			delete(i)
+			if isZero(row.terms[i].value) {
+				delete(i)
+			}
+
+			return
 		}
-
-		return
 	}
 
 	if isZero(δc) {
