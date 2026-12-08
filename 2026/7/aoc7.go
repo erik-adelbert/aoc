@@ -147,19 +147,19 @@ type constraint struct {
 const datasz = 1024
 
 func parse(input string) ([]node, []constraint) {
+	index := make(map[uint32]int, datasz)
 	rules := make([]constraint, 0, datasz)
 	points := make([]node, 0, datasz)
-	indices := make(map[uint32]int, datasz)
 
 	intern := func(name string) int {
 		id := pointID(name)
 
-		if i, ok := indices[id]; ok {
+		if i, ok := index[id]; ok {
 			return i
 		}
 
 		i := len(points)
-		indices[id] = i
+		index[id] = i
 
 		points = append(points, node{id: id})
 		return i
