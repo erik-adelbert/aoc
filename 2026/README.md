@@ -261,6 +261,6 @@ With P the point count, R the constraint count, K the known point and L the inpu
 There may still be room for improvement in the parsing, but I'm happy with the 134 μs for now.
 With today's solution I've passed the 1K LoC (1192) milestone.
 
-**EDIT:** The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs. I had a useless call in the core loop, now it clocks at 78.2μs
+**EDIT:** The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs. I had a useless call in the core loop, now it clocks in at 78.2μs. The code exceeds my expectations, when composing a program that turns out like this one, I kinda have the privilege of seing it first.
 
 [View the code](./7/aoc7.go)

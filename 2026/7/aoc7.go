@@ -217,7 +217,7 @@ func (row *equation) init(x, y int) {
 func (row *equation) add(index int, δc float64) {
 	i := 0
 
-	// Insert and delete helpers for the sorted list of terms.
+	// insert and delete helpers for the sorted list of terms
 	insert := func(i int, v float64) {
 		row.terms = append(row.terms, term{})
 		copy(row.terms[i+1:], row.terms[i:])
