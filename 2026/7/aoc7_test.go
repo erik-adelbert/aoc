@@ -8,13 +8,13 @@ import (
 	"testing"
 )
 
-func TestPointID(t *testing.T) {
+func TestHash(t *testing.T) {
 	names := []string{"A", "AA", "AAAAAA", "AAAAAB", "AAAAAZ", "AAAAB", "AAZ", "AB", "AZ", "B", "SHOVEL", "X", "Z", "ZZZZZZ"}
 	var previous uint32
 	for _, name := range names {
-		id := pointID(name)
+		id := hash(name)
 		if id <= previous {
-			t.Errorf("pointID(%q) = %d, not greater than %d", name, id, previous)
+			t.Errorf("hash(%q) = %d, not greater than %d", name, id, previous)
 		}
 		previous = id
 	}
@@ -25,12 +25,12 @@ func TestParse(t *testing.T) {
 		"F is +0,+0 from A\nG is between A and A\n"
 	points, constraints := parse(input)
 	wantPoints := []node{
-		{id: pointID("B")},
-		{id: pointID("A"), point: point{x: 10606, y: 13707, known: true}},
-		{id: pointID("D")},
-		{id: pointID("E"), point: point{known: true}},
-		{id: pointID("F")},
-		{id: pointID("G")},
+		{id: hash("B")},
+		{id: hash("A"), point: point{x: 10606, y: 13707, known: true}},
+		{id: hash("D")},
+		{id: hash("E"), point: point{known: true}},
+		{id: hash("F")},
+		{id: hash("G")},
 	}
 	wantConstraints := []constraint{
 		{kind: offConstraint, points: [3]int{0, 1}, δx: 17, δy: -161},
@@ -54,7 +54,7 @@ func TestParseInput(t *testing.T) {
 	}
 	found := false
 	for _, p := range points {
-		if p.id == pointID("SHOVEL") {
+		if p.id == hash("SHOVEL") {
 			found = true
 			break
 		}

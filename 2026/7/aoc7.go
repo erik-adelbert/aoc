@@ -30,7 +30,7 @@ func main() {
 func solve(input []byte) (point, point) {
 	pts, rules := parse(string(input))
 
-	shovel, X := pointID("SHOVEL"), pointID("X")
+	shovel, X := hash("SHOVEL"), hash("X")
 
 	points := make([]int, 0, len(pts))
 
@@ -152,7 +152,7 @@ func parse(input string) ([]node, []constraint) {
 	points := make([]node, 0, datasz)
 
 	intern := func(name string) int {
-		id := pointID(name)
+		id := hash(name)
 
 		if i, ok := index[id]; ok {
 			return i
@@ -287,7 +287,7 @@ func gauss(basis []*equation, row *equation) {
 	}
 }
 
-func pointID(name string) uint32 {
+func hash(name string) uint32 {
 	var id uint32
 
 	// five bits per letter preserve lexical order, with zero padding for short names.
