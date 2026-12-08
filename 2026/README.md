@@ -86,7 +86,7 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
 ## Day 1: [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
 <div align="center">
-  <img src="./images/trainshed.png" alt="" width="60%" />
+  <a href="#summary"><img src="./images/trainshed.png" alt="" width="60%" /></a>
 </div>
 
 Hi everyone!
@@ -104,7 +104,7 @@ Happy coding!
 ## Day 2: [Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
 
 <div align="center">
-  <img src="./images/gps.png" alt="" width="60%" />
+  <a href="#summary"><img src="./images/gps.png" alt="" width="60%" /></a>
 </div>
 
 Today's solution runs in under **280ns**! It uses a bitset, a lookup table and loop unrolling, which gives it the extra boost needed to jump ahead of the runtime pack.
@@ -143,7 +143,7 @@ func solve(in []byte) (int, int) {
 ## Day 3: [Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
 
 <div align="center">
-  <img src="./images/forest.png" alt="" width="60%" />
+  <a href="#summary"><img src="./images/forest.png" alt="" width="60%" /></a>
 </div>
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
@@ -157,7 +157,7 @@ With row-index pruning, a local benchmark measured 162–165 μs.
 ## Day 4: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
 <div align="center">
-  <img src="./images/aoc4.png" alt="" width="40%" />
+  <a href="#summary"><img src="./images/aoc4.png" alt="" width="40%" /></a>
 </div>
 
 We are tasked with finding the shortest period with wildcards for various patterns. As of yesterday, I brute-forced the search: for each candidate period k, the program checks whether characters at positions with the same remainder modulo k are compatible.
@@ -200,7 +200,7 @@ On day 7 we use the Gaussian elimination technique, and on day 8 the triangular 
 ## Day 5: [Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
 
 <div align="center">
-  <img src="./images/microwave.png" alt="" width="60%" />
+  <a href="#summary"><img src="./images/microwave.png" alt="" width="60%" /></a>
 </div>
 
 This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. The transitions are precomputed, then a single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
@@ -212,7 +212,7 @@ Precomputation and search take O(VB) time and O(VB) space, where B is the number
 ## Day 6: [Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
 
 <div align="center">
-  <img src="./images/mosaic.png" alt="" width="60%" />
+  <a href="#summary"><img src="./images/mosaic.png" alt="" width="60%" /></a>
 </div>
 
 I’m in awe. Today's challenge is fantastic! The solution is akin to a jigsaw puzzle-solving strategy. First it finds a corner (two neighbors), follows the boundary to an adjacent corner, then fills the grid row by row. The center is the middle cell; the three anchors orient and translate the grid coordinates.
@@ -257,7 +257,7 @@ Average: 4.96
 ## Day 7: [Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
 
 <div align="center">
-  <img src="./images/lava.png" alt="" width="60%" />
+  <a href="#summary"><img src="./images/lava.png" alt="" width="60%" /></a>
 </div>
 
 As many coders have noticed, the problem describes a system of linear equations that we are tasked with [solving for two variables](https://youtu.be/4_J2EsfVAv0). Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as say a big.Rat one.
@@ -276,7 +276,7 @@ With today's solution I've passed the 1K LoC (1192) milestone.
 ## Day 8: [Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
 
 <div align="center">
-  <img src="./images/robot.png" alt="" width="60%" />
+  <a href="#summary"><img src="./images/robot.png" alt="" width="60%" /></a>
 </div>
 
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
