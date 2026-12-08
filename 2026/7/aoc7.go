@@ -215,8 +215,6 @@ func (row *equation) init(x, y int) {
 }
 
 func (row *equation) add(index int, δc float64) {
-	i := 0
-
 	// insert and delete helpers for the sorted list of terms
 	insert := func(i int, v float64) {
 		row.terms = append(row.terms, term{})
@@ -231,16 +229,20 @@ func (row *equation) add(index int, δc float64) {
 
 	isZero := func(v float64) bool {
 		const ε = 1e-9 // input is nice
-
 		return math.Abs(v) < ε
 	}
 
-	for i < len(row.terms) && row.terms[i].index < index {
-		i++
+	var i int
+
+	for i = 0; i < len(row.terms); i++ {
+		if row.terms[i].index >= index {
+			break
+		}
 	}
 
 	if i < len(row.terms) && row.terms[i].index == index {
 		row.terms[i].value += δc
+
 		if isZero(row.terms[i].value) {
 			delete(i)
 		}
