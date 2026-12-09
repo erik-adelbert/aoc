@@ -38,6 +38,13 @@ func solve(input []byte) (int, int) {
 
 const shapes = "|-F7LJ"
 
+var shapeMasks = func() (table [256]uint8) {
+	for i := range len(shapes) {
+		table[shapes[i]] = 1 << i
+	}
+	return
+}()
+
 var ends = [6]uint8{0b0101, 0b1010, 0b0110, 0b1100, 0b0011, 0b1001}
 var costs = [6]int{2, 3, 5, 7, 11, 13}
 
@@ -128,8 +135,9 @@ func parse(input []byte) *puzzle {
 			case '#':
 				p.known[i] = true
 			default:
-				s := bytes.IndexByte([]byte(shapes), c)
-				p.masks[i] = 1 << s
+				m := shapeMasks[c]
+
+				p.masks[i] = m
 				p.known[i] = true
 			}
 		}
@@ -198,24 +206,14 @@ func (p *puzzle) solve() {
 		for {
 			seen[i] = id
 			nxt := int(p.adj[i][k])
-			if nxt < 0 || p.masks[nxt] == 0 {
-				return -1
-			}
 
 			m := p.masks[nxt]
 			if m&(m-1) != 0 {
 				return i
 			}
 
-			if commons[m]&(1<<((k+2)%4)) == 0 || seen[nxt] >= 0 {
-				return -1
-			}
-
 			i = nxt
 			e := commons[m] &^ (1 << ((k + 2) % 4))
-			if bits.OnesCount8(e) != 1 {
-				return -1
-			}
 
 			k = bits.TrailingZeros8(e)
 		}

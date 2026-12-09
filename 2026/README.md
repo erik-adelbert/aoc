@@ -62,15 +62,15 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
 | [day 8](#day-8-word-pass-)                   |       0.2 |       0.02% |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.03% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.26% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       2.28% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |       6.89% |
-| [day 7](#day-7-lava-flows-)                  |      72.3 |       8.17% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      10.39% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      18.39% |
-| [day 9](#day-9-peaceful-parlor-)             |     474.0 |      53.55% |
-| **Total**                                    | **885.1** |  **100.00%**|
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.04% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.27% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       2.36% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |       7.13% |
+| [day 7](#day-7-lava-flows-)                  |      72.3 |       8.45% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      10.75% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      19.02% |
+| [day 9](#day-9-peaceful-parlor-)             |     444.7 |      51.96% |
+| **Total**                                    | **855.8** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
