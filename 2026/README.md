@@ -303,6 +303,6 @@ It builds a representation of the board and solves it in two phases:
 
 The full solve takes about 474 μs on my input.
 
-**EDIT:** At first I tried a solution akin to [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one. It was able to achieve 500 μs while becoming really heavy. I wasn't satisfied and tried something simpler and I can see others went the [same way]((https://www.reddit.com/r/adventofcode/s/wk8j9aFYxQ)).
+**EDIT:** At first I tried a solution akin to [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one. It was able to achieve 500 μs while becoming really heavy. I wasn't satisfied and tried something simpler and I can see others went the [same way](https://www.reddit.com/r/adventofcode/s/wk8j9aFYxQ).
 
 [View the code](./9/aoc9.go)
