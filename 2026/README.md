@@ -301,7 +301,7 @@ It builds a representation of the board and solves it in two phases:
 - Local Deduction – Each unknown tile starts with six possible pipe shapes. Fixed tiles and board edges eliminate incompatible shapes. Newly fixed tiles propagate their constraints. The resulting board gives Part 1.
 - Trace Pairs – Each connected path of fixed tiles is represented by its two endpoints. If connecting two undecided tiles would join the endpoints of the same path prematurely, that connection is eliminated. Newly fixed tiles extend or join paths. This continues until the loop closes.
 
-The full solve takes about 474 μs on my input.
+The full solve takes about 444 μs on my input.
 
 **EDIT:** At first I tried a solution akin to [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one. It was able to achieve 500 μs while becoming really heavy. I wasn't satisfied and tried something simpler and I can see others went the [same way](https://www.reddit.com/r/adventofcode/s/wk8j9aFYxQ).
 
