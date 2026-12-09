@@ -63,14 +63,14 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | -------------------------------------------- | --------: | ----------: |
 | [day 8](#day-8-word-pass-)                   |       0.2 |       0.02% |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.03% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.21% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       1.87% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |       5.64% |
-| [day 7](#day-7-lava-flows-)                  |      72.3 |       6.68% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |       8.50% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      15.05% |
-| [day 9](#day-9-peaceful-parlor-)             |     670.7 |      62.00% |
-| **Total**                                    | **1081.8**|  **100.00%**|
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.24% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       2.14% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |       6.46% |
+| [day 7](#day-7-lava-flows-)                  |      72.3 |       7.66% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |       9.75% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      17.25% |
+| [day 9](#day-9-peaceful-parlor-)             |     532.7 |      56.44% |
+| **Total**                                    | **943.8** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -294,13 +294,13 @@ TL;DR the point is to first extend the seed to 64B and then to map both ends of 
   <a href="#summary"><img src="./images/board.png" alt="The solved board" width="60%" /></a>
 </div>
 
-Today's puzzle is a pipe loop. For me, solving it was worth solving any 3 or 4 of the previous days' puzzles: It's a small project in itself. Solvers are not my forte: they're incredible pieces of sofware with many moving parts. Each part does a sophisticated tentative job and bails out and falls back at the first opportunity. My solution is heavily inspired by [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one.
+Today's puzzle is a pipe loop. For me, solving it was worth solving any 3 or 4 of the previous days' puzzles: It's a small project in itself. Solvers are not my forte: they're incredible pieces of sofware with many moving parts. Each part does a sophisticated tentative job and bails out and falls back at the first opportunity. My solution is inspired by [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one.
 
 It first builds a representation (a specialized set of data structures) of the board that support a constraint-propagation system combined with backtracking that prevents premature loops, in two phases:
 
 - Local Deduction – the parallelized removal of incompatible shapes and scoring for part 1
-- Loop Completion – the group labeling of adjacent undecided tiles. These areas are sieved into settled ones with unique solutions, and the others are then searched in one go. During search, backtracking and undoing ensure no loop is formed before all pieces are joined. The board is then scored for part 2.
+- Loop Completion – first, path endpoints identify and eliminate choices that would close a loop prematurely, propagating each deduction. If that stalls, adjacent undecided tiles are grouped into areas; uniquely solved areas are settled, and the remaining areas are searched together with backtracking. The board is then scored for part 2.
 
-The full solve takes about 671 μs on my input. I was secretly hoping to get this year done in less than 1 ms using regular Go. I guess it's for another time.
+The full solve takes about 533 μs on my input.
 
 [View the code](./9/aoc9.go)
