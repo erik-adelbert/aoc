@@ -251,10 +251,10 @@ func (p *puzzle) solve() {
 	for len(todo) > 0 {
 		i := todo[0]
 		todo = todo[1:]
-		m := p.masks[i]
+		mi := p.masks[i]
 		progress := false
 
-		if m&(m-1) == 0 {
+		if mi&(mi-1) == 0 {
 			for k, neighbor := range p.adj[i] {
 				if neighbor < 0 {
 					continue
@@ -266,15 +266,13 @@ func (p *puzzle) solve() {
 					continue
 				}
 
-				next := old & allowed[(k+2)%4][m]
-
-				p.masks[j] = next
+				p.masks[j] = old & allowed[(k+2)%4][mi]
 			}
 
 			seen[i] = len(pairs)
 			pairs = append(pairs, [2]int{i, i})
 			ncomp++
-			for e := commons[m]; e != 0; e &= e - 1 {
+			for e := commons[mi]; e != 0; e &= e - 1 {
 				k := bits.TrailingZeros8(e)
 
 				j := int(p.adj[i][k])
@@ -313,8 +311,8 @@ func (p *puzzle) solve() {
 				}
 
 				j := int(neighbor)
-				nm := p.masks[j]
-				if nm == 0 || nm&(nm-1) == 0 {
+				mj := p.masks[j]
+				if mj == 0 || mj&(mj-1) == 0 {
 					continue
 				}
 
@@ -332,6 +330,7 @@ func (p *puzzle) solve() {
 						if b == (k+2)%4 || second < 0 || seen[second] != seen[first] {
 							continue
 						}
+
 						if commons[p.masks[second]]&(1<<((b+2)%4)) != 0 {
 							matched = true
 						}
@@ -339,11 +338,11 @@ func (p *puzzle) solve() {
 				}
 
 				if matched {
-					newM := m & allowed[k][0]
-					newN := nm & allowed[(k+2)%4][0]
+					nmi := mi & allowed[k][0]
+					nmj := mj & allowed[(k+2)%4][0]
 
-					progress = progress || newM != m || newN != nm
-					m, p.masks[i], p.masks[j] = newM, newM, newN
+					progress = progress || nmi != mi || nmj != mj
+					mi, p.masks[i], p.masks[j] = nmi, nmi, nmj
 				}
 			}
 			todo = append(todo, i)
