@@ -247,20 +247,21 @@ func (p *puzzle) solve() {
 		}
 	}
 
-	pending, ncomp := len(todo), len(pairs)
+	ncomp := len(pairs)
 	for len(todo) > 0 {
 		i := todo[0]
 		todo = todo[1:]
-		mi := p.masks[i]
-		progress := false
 
-		if mi&(mi-1) == 0 {
+		mi := p.masks[i]
+
+		if mi&(mi-1) == 0 { // fixed tile
 			for k, neighbor := range p.adj[i] {
 				if neighbor < 0 {
 					continue
 				}
 
 				j := int(neighbor)
+
 				old := p.masks[j]
 				if old == 0 || old&(old-1) == 0 {
 					continue
@@ -282,6 +283,7 @@ func (p *puzzle) solve() {
 				}
 
 				id := seen[i]
+
 				start := pairs[id][0]
 				if start == i {
 					start = pairs[id][1]
@@ -301,9 +303,7 @@ func (p *puzzle) solve() {
 				pairs[other][end] = start
 				ncomp--
 			}
-			pending--
-			progress = true
-		} else {
+		} else { // undecided tile
 			for _, k := range [2]int{1, 2} {
 				neighbor := p.adj[i][k]
 				if neighbor < 0 {
@@ -311,6 +311,7 @@ func (p *puzzle) solve() {
 				}
 
 				j := int(neighbor)
+
 				mj := p.masks[j]
 				if mj == 0 || mj&(mj-1) == 0 {
 					continue
@@ -341,30 +342,24 @@ func (p *puzzle) solve() {
 					nmi := mi & allowed[k][0]
 					nmj := mj & allowed[(k+2)%4][0]
 
-					progress = progress || nmi != mi || nmj != mj
 					mi, p.masks[i], p.masks[j] = nmi, nmi, nmj
 				}
 			}
+
 			todo = append(todo, i)
 		}
 
-		// Stop after a complete pass without narrowing or fixing a tile.
-		if progress {
-			pending = len(todo)
-		} else {
-			pending--
-		}
 	}
 }
 
-func (p *puzzle) score() int {
-	score := 0
+func (p *puzzle) score() (n int) {
 	for i, m := range p.masks {
 		if m != 0 && m&(m-1) == 0 {
-			score += costs[bits.TrailingZeros8(m)] * (1 + i/p.w + 1000*(i%p.w))
+			n += costs[bits.TrailingZeros8(m)] * (1 + i/p.w + 1000*(i%p.w))
 		}
 	}
-	return score
+
+	return
 }
 
 func print(a, b int) {
