@@ -26,6 +26,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-6-obscured-airfield-"><img src="./images/mosaic.png" alt="Day 6" width="80"/></a></td>
     <td><a href="#day-7-lava-flows-"><img src="./images/lava.png" alt="Day 7" width="80"/></a></td>
     <td><a href="#day-8-word-pass-"><img src="./images/robot.png" alt="Day 8" width="80"/></a></td>
+    <td><a href="#day-9-peaceful-parlor-"><img src="./images/board.png" alt="Day 9" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -36,6 +37,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td align="center">Day 6</td>
     <td align="center">Day 7</td>
     <td align="center">Day 8</td>
+    <td align="center">Day 9</td>
   </tr>
 </table>
 
@@ -49,6 +51,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 6:](#day-6-obscured-airfield-) Obscured Airfield
 - [Day 7:](#day-7-lava-flows-) Lava Flows
 - [Day 8:](#day-8-word-pass-) Word Pass
+- [Day 9:](#day-9-peaceful-parlor-) Peaceful Parlor
 
 ## Timings [↑](#summary)
 
@@ -58,15 +61,16 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
-| [day 8](#day-8-word-pass-)                   |       0.2 |       0.05% |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.56% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.91% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.84% |
-| [day 7](#day-7-lava-flows-)                  |      72.3 |      17.59% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      22.38% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      39.60% |
-| **Total**                                    | **411.1** |  **100.00%**|
+| [day 8](#day-8-word-pass-)                   |       0.2 |       0.02% |
+| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.03% |
+| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.21% |
+| [day 6](#day-6-obscured-airfield-)           |      20.2 |       1.87% |
+| [day 4](#day-4-perilous-pier-)               |      61.0 |       5.64% |
+| [day 7](#day-7-lava-flows-)                  |      72.3 |       6.68% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |       8.50% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      15.05% |
+| [day 9](#day-9-peaceful-parlor-)             |     670.7 |      62.00% |
+| **Total**                                    | **1081.8**|  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -233,8 +237,6 @@ But all is not lost: `u/maneatingape` is putting together [beautiful Rust soluti
 
 Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking good. However, the trade-offs are reflected in the cyclomatic complexity scores: an average of 5 is really ok but the main solutions fall in the 10–26 range.
 
-
-
 ```bash
 ❯ make loc
       97 ./4/aoc4.go
@@ -282,6 +284,23 @@ With today's solution I've passed the 1K LoC (1192) milestone.
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
 
 **EDIT:** The optimized solution now runs in about **0.2 μs** (Claude's one runs in under 0.8 μs).
-TL;DR the point is to first extend the seed to 128B and then to map both ends of the requested range through one reversal (fallback on block crossing). I believe this day to be mirrorring [day 3](#day-3-foggy-forest-) because it's unusual to encouter a strict O(n²) and then an opposite –and even rarer– O(n log log n) problem.
+TL;DR the point is to first extend the seed to 64B and then to map both ends of the requested range through one reversal (fallback on block crossing). I believe this day to be mirrorring [day 3](#day-3-foggy-forest-) because it's unusual to encouter a strict O(n²) and then an opposite –and even rarer– O(n log log n) problem.
 
 [View the code](./8/aoc8.go)
+
+## Day 9: [Peaceful Parlor](https://adventofcode.com/2026/day/9) [↑](#summary)
+
+<div align="center">
+  <a href="#summary"><img src="./images/board.png" alt="The solved board" width="60%" /></a>
+</div>
+
+Today's puzzle is a pipe loop. For me, solving it was worth solving any 3 or 4 of the previous days' puzzles: It's a small project in itself. Solvers are not my forte: they're incredible pieces of sofware with many moving parts. Each part does a sophisticated tentative job and bails out and falls back at the first opportunity. My solution is heavily inspired by [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one.
+
+It first builds a representation (a specialized set of data structures) of the board that support a constraint-propagation system combined with backtracking that prevents premature loops, in two phases:
+
+- Local Deduction – the parallelized removal of incompatible shapes and scoring for part 1
+- Loop Completion – the group labeling of adjacent undecided tiles. These areas are sieved into settled ones with unique solutions, and the others are then searched in one go. During search, backtracking and undoing ensure no loop is formed before all pieces are joined. The board is then scored for part 2.
+
+The full solve takes about 671 μs on my input. I was secretly hoping to get this year done in less than 1 ms using regular Go. I guess it's for another time.
+
+[View the code](./9/aoc9.go)
