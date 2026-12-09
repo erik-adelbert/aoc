@@ -15,9 +15,7 @@ import (
 	"io"
 	"math/bits"
 	"os"
-	"slices"
 	"strconv"
-	"sync"
 )
 
 func main() {
@@ -33,10 +31,7 @@ func solve(input []byte) (int, int) {
 	p.propagate()
 	p1 := p.score()
 
-	s := newSolver(p)
-	if !s.prune() {
-		s.solve()
-	}
+	p.solve()
 
 	return p1, p.score()
 }
@@ -143,122 +138,223 @@ func parse(input []byte) *puzzle {
 	return p
 }
 
-func (p *puzzle) narrow(i int) uint8 {
-	m := p.masks[i]
+func (p *puzzle) propagate() {
+	var todo []int
 
-	for k, neighbor := range p.adj[i] {
-		j := int(neighbor)
-		nxt := uint8(0)
-		if j >= 0 {
-			nxt = p.masks[j]
-		}
-
-		m &= allowed[k][nxt]
-	}
-
-	return m
-}
-
-func (p *puzzle) deduce() {
-	var s scratch
-	p.deduceOne(0, p.h, 0, p.h, &s)
-}
-
-type scratch struct {
-	queue  []int32
-	queued []bool
-}
-
-func (p *puzzle) deduceOne(start, end, lower, upper int, buf *scratch) {
-	n := len(p.masks)
-	lox, upx := lower*p.w, upper*p.w
-
-	if cap(buf.queue) < n {
-		buf.queue = make([]int32, 0, n)
-	}
-
-	if cap(buf.queued) < n {
-		buf.queued = make([]bool, n)
-	} else {
-		buf.queued = buf.queued[:n]
-		clear(buf.queued)
-	}
-
-	queue := buf.queue[:0]
-	queued := buf.queued
-	for i := start * p.w; i < end*p.w; i++ {
-		if !p.known[i] {
-			queue = append(queue, int32(i))
-			queued[i] = true
-		}
-	}
-
-	for head := 0; head < len(queue); head++ {
-		i := int(queue[head])
-		queued[i] = false
-
-		m := p.narrow(i)
-		if m == p.masks[i] {
+	for i, m := range p.masks {
+		if p.known[i] {
+			todo = append(todo, i)
 			continue
 		}
 
-		p.masks[i] = m
-
-		for _, neighbor := range p.adj[i] {
-			j := int(neighbor)
-			if j >= 0 && j >= lox && j < upx && !p.known[j] && !queued[j] {
-				queue = append(queue, int32(j))
-				queued[j] = true
+		for k, neighbor := range p.adj[i] {
+			if neighbor < 0 {
+				m &= allowed[k][0]
 			}
 		}
 
-	}
-	buf.queue = queue[:0]
-}
-
-func (p *puzzle) propagate() {
-	const nstrip, padding = 3, 2
-
-	if p.h < 10*nstrip {
-		p.deduce()
-		return
-	}
-
-	type rows struct{ start, end int }
-
-	var parts [nstrip]rows
-	var bands [nstrip - 1]rows
-	var scratch [nstrip]scratch
-
-	inner, y := p.h-(nstrip-1)*padding, 0
-
-	for i := range nstrip {
-		length := inner*(i+1)/nstrip - inner*i/nstrip
-		parts[i] = rows{y, y + length}
-		y += length
-
-		if i < len(bands) {
-			bands[i] = rows{y, y + padding}
-			y += padding
+		p.masks[i] = m
+		if m&(m-1) == 0 {
+			todo = append(todo, i)
 		}
 	}
 
-	for _, band := range bands {
-		p.deduceOne(band.start, band.end, band.start, band.end, &scratch[0])
+	for len(todo) > 0 {
+		i := todo[len(todo)-1]
+		todo = todo[:len(todo)-1]
+
+		for k, neighbor := range p.adj[i] {
+			if neighbor < 0 {
+				continue
+			}
+
+			j := int(neighbor)
+
+			m := p.masks[j]
+			if m == 0 || m&(m-1) == 0 {
+				continue
+			}
+
+			m &= allowed[(k+2)%4][p.masks[i]]
+
+			p.masks[j] = m
+			if m&(m-1) == 0 {
+				todo = append(todo, j)
+			}
+		}
+	}
+}
+
+func (p *puzzle) solve() {
+	n := len(p.masks)
+	seen := make([]int, n)
+	for i := range seen {
+		seen[i] = -1
+	}
+	// Only the two endpoints of a trace need up-to-date pair IDs.
+	var pairs [][2]int
+	trace := func(start, direction, id int) int {
+		i, k := start, direction
+		for {
+			seen[i] = id
+			nxt := int(p.adj[i][k])
+			if nxt < 0 || p.masks[nxt] == 0 {
+				return -1
+			}
+
+			m := p.masks[nxt]
+			if m&(m-1) != 0 {
+				return i
+			}
+
+			if commons[m]&(1<<((k+2)%4)) == 0 || seen[nxt] >= 0 {
+				return -1
+			}
+
+			i = nxt
+			e := commons[m] &^ (1 << ((k + 2) % 4))
+			if bits.OnesCount8(e) != 1 {
+				return -1
+			}
+
+			k = bits.TrailingZeros8(e)
+		}
 	}
 
-	var wg sync.WaitGroup
+	for i, m := range p.masks {
+		if m == 0 || m&(m-1) != 0 || seen[i] >= 0 {
+			continue
+		}
 
-	for i, part := range parts {
-		wg.Go(func() {
-			p.deduceOne(part.start, part.end, part.start, part.end, &scratch[i])
-		})
+		e := commons[m]
+		k1 := bits.TrailingZeros8(e)
+		k2 := bits.TrailingZeros8(e & (e - 1))
+		id := len(pairs)
+
+		first := trace(i, k1, id)
+
+		seen[i] = -1
+		second := trace(i, k2, id)
+
+		seen[first], seen[second] = id, id
+		pairs = append(pairs, [2]int{first, second})
 	}
 
-	wg.Wait()
+	var todo []int
+	for i, m := range p.masks {
+		if m&(m-1) != 0 {
+			todo = append(todo, i)
+		}
+	}
 
-	for _, band := range bands {
-		p.deduceOne(band.start, band.end, 0, p.h, &scratch[0])
+	pending, ncomp := len(todo), len(pairs)
+	for len(todo) > 0 {
+		i := todo[0]
+		todo = todo[1:]
+		m := p.masks[i]
+		progress := false
+
+		if m&(m-1) == 0 {
+			for k, neighbor := range p.adj[i] {
+				if neighbor < 0 {
+					continue
+				}
+
+				j := int(neighbor)
+				old := p.masks[j]
+				if old == 0 || old&(old-1) == 0 {
+					continue
+				}
+
+				next := old & allowed[(k+2)%4][m]
+
+				p.masks[j] = next
+			}
+
+			seen[i] = len(pairs)
+			pairs = append(pairs, [2]int{i, i})
+			ncomp++
+			for e := commons[m]; e != 0; e &= e - 1 {
+				k := bits.TrailingZeros8(e)
+
+				j := int(p.adj[i][k])
+
+				if seen[j] < 0 {
+					continue
+				}
+
+				id := seen[i]
+				start := pairs[id][0]
+				if start == i {
+					start = pairs[id][1]
+				}
+
+				other := seen[j]
+				if other == id {
+					continue
+				}
+
+				end := 0
+				if pairs[other][0] != j {
+					end = 1
+				}
+
+				seen[start] = other
+				pairs[other][end] = start
+				ncomp--
+			}
+			pending--
+			progress = true
+		} else {
+			for _, k := range [2]int{1, 2} {
+				neighbor := p.adj[i][k]
+				if neighbor < 0 {
+					continue
+				}
+
+				j := int(neighbor)
+				nm := p.masks[j]
+				if nm == 0 || nm&(nm-1) == 0 {
+					continue
+				}
+
+				matched := false
+				for a, first := range p.adj[i] {
+					if a == k || first < 0 || seen[first] < 0 {
+						continue
+					}
+
+					if commons[p.masks[first]]&(1<<((a+2)%4)) == 0 {
+						continue
+					}
+
+					for b, second := range p.adj[j] {
+						if b == (k+2)%4 || second < 0 || seen[second] != seen[first] {
+							continue
+						}
+						if commons[p.masks[second]]&(1<<((b+2)%4)) != 0 {
+							matched = true
+						}
+					}
+				}
+
+				if matched {
+					newM := m & allowed[k][0]
+					newN := nm & allowed[(k+2)%4][0]
+
+					progress = progress || newM != m || newN != nm
+					m, p.masks[i], p.masks[j] = newM, newM, newN
+				}
+			}
+			todo = append(todo, i)
+		}
+
+		// Stop after a complete pass without narrowing or fixing a tile.
+		if progress {
+			pending = len(todo)
+		} else {
+			pending--
+		}
 	}
 }
 
@@ -270,373 +366,6 @@ func (p *puzzle) score() int {
 		}
 	}
 	return score
-}
-
-func label(p *puzzle) [][]int {
-	var cells, starts, todo []int
-	seen := make([]bool, len(p.masks))
-
-	for i, m := range p.masks {
-		if m == 0 || m&(m-1) == 0 || seen[i] {
-			continue
-		}
-
-		seen[i] = true
-		starts = append(starts, len(cells))
-
-		todo = append(todo, i)
-
-		for len(todo) > 0 {
-			j := todo[len(todo)-1]
-			todo = todo[:len(todo)-1]
-
-			cells = append(cells, j)
-			for _, neighbor := range p.adj[j] {
-				if neighbor < 0 || seen[neighbor] {
-					continue
-				}
-
-				q := int(neighbor)
-				if p.masks[q] != 0 && p.masks[q]&(p.masks[q]-1) != 0 {
-					seen[q] = true
-					todo = append(todo, q)
-				}
-			}
-		}
-	}
-
-	areas := make([][]int, len(starts))
-
-	for i, lo := range starts {
-
-		hi := len(cells)
-		if i+1 < len(starts) {
-			hi = starts[i+1]
-		}
-
-		areas[i] = cells[lo:hi:hi]
-	}
-
-	return areas
-}
-
-type change struct {
-	kind, i, old int
-}
-
-type solver struct {
-	p      *puzzle
-	links  []uint8
-	other  []int
-	pieces int
-	trail  []change
-	queue  []int
-	queued []bool
-}
-
-func newSolver(p *puzzle) *solver {
-	n := len(p.masks)
-	s := &solver{
-		p:      p,
-		links:  make([]uint8, n),
-		other:  make([]int, n),
-		queued: make([]bool, n),
-	}
-
-	for i, m := range p.masks {
-		s.other[i] = i
-
-		if m == 0 {
-			continue
-		}
-
-		s.pieces++
-		s.links[i] = (commons[m] >> 1) & 3
-	}
-
-	for i := range n {
-		for bit, j := range [2]int{i + 1, i + p.w} {
-			if s.links[i]&(1<<bit) == 0 || s.other[i] == j {
-				continue
-			}
-
-			a, b := s.other[i], s.other[j]
-			s.other[a], s.other[b] = b, a
-			s.pieces--
-		}
-	}
-
-	return s
-}
-
-func (s *solver) edge(i, k int) (int, uint8) {
-	switch k {
-	case 0:
-		return i - s.p.w, 2
-	case 1:
-		return i, 1
-	case 2:
-		return i, 2
-	default:
-		return i - 1, 1
-	}
-}
-
-func (s *solver) link(i, k int) bool {
-	e, bit := s.edge(i, k)
-
-	if s.links[e]&bit != 0 {
-		return true
-	}
-
-	s.trail = append(s.trail, change{1, e, int(s.links[e])})
-
-	s.links[e] |= bit
-	j := e + 1
-	if bit == 2 {
-		j = e + s.p.w
-	}
-
-	if s.other[e] == j {
-		return s.pieces == 1
-	}
-
-	a, b := s.other[e], s.other[j]
-
-	s.trail = append(s.trail, change{2, a, s.other[a]}, change{3, b, s.other[b]})
-	s.other[a], s.other[b] = b, a
-	s.pieces--
-
-	return true
-}
-
-func (s *solver) unloop(i int, m uint8) uint8 {
-	result := m
-
-	for sh := range 6 {
-		if m&(1<<sh) == 0 {
-			continue
-		}
-
-		var nxt [2]int
-
-		n := 0
-		for k := range 4 {
-			if ends[sh]&(1<<k) == 0 {
-				continue
-			}
-
-			e, bit := s.edge(i, k)
-			if s.links[e]&bit != 0 {
-				continue
-			}
-
-			nxt[n] = int(s.p.adj[i][k])
-			n++
-		}
-
-		if (n == 1 && s.other[i] == nxt[0] && s.pieces != 1) ||
-			(n == 2 && s.other[nxt[0]] == nxt[1] && s.pieces != 2) {
-			result &^= 1 << sh
-		}
-	}
-
-	return result
-}
-
-func (s *solver) prune() bool {
-	for {
-		changed, open := false, false
-
-		for i, m := range s.p.masks {
-			if bits.OnesCount8(m) <= 1 {
-				continue
-			}
-
-			open = true
-			free := s.unloop(i, m)
-			if free == m {
-				continue
-			}
-
-			_ = s.set(i, free)
-			_ = s.propagate()
-
-			s.trail = s.trail[:0]
-			changed = true
-		}
-		if !changed {
-			return !open
-		}
-	}
-}
-
-func (s *solver) set(i int, m uint8) bool {
-	s.trail = append(s.trail, change{0, i, int(s.p.masks[i])})
-	s.p.masks[i] = m
-	if m == 0 {
-		return false
-	}
-
-	for edges := commons[m]; edges != 0; edges &= edges - 1 {
-		if !s.link(i, bits.TrailingZeros8(edges)) {
-			return false
-		}
-	}
-
-	for _, neighbor := range s.p.adj[i] {
-		j := int(neighbor)
-		if j >= 0 && !s.p.known[j] && !s.queued[j] {
-			s.queue = append(s.queue, j)
-			s.queued[j] = true
-		}
-	}
-
-	return true
-}
-
-func (s *solver) propagate() bool {
-	ok := true
-	for len(s.queue) > 0 {
-		i := s.queue[len(s.queue)-1]
-		s.queue = s.queue[:len(s.queue)-1]
-
-		s.queued[i] = false
-
-		if !ok {
-			continue
-		}
-
-		m := s.p.narrow(i)
-
-		if m != s.p.masks[i] && !s.set(i, m) {
-			ok = false
-		}
-	}
-
-	return ok
-}
-
-func (s *solver) undo(mark int) {
-	for len(s.trail) > mark {
-		c := s.trail[len(s.trail)-1]
-		s.trail = s.trail[:len(s.trail)-1]
-
-		switch c.kind {
-		case 0:
-			s.p.masks[c.i] = uint8(c.old)
-		case 1:
-			s.links[c.i] = uint8(c.old)
-		case 2:
-			s.other[c.i] = c.old
-		case 3:
-			s.other[c.i] = c.old
-			s.pieces++
-		}
-	}
-}
-
-func (s *solver) search(open []int, i, limit int, count *int, first *[]uint8) {
-	for i < len(open) {
-		cell := open[i]
-		m := s.p.masks[cell]
-
-		if bits.OnesCount8(m) < 2 {
-			i++
-			continue
-		}
-
-		free := s.unloop(cell, m)
-		if free == m {
-			break
-		}
-
-		if !s.set(cell, free) || !s.propagate() {
-			return
-		}
-	}
-
-	if i == len(open) {
-		(*count)++
-		if *count == 1 {
-			*first = make([]uint8, len(open))
-
-			for j, cell := range open {
-				(*first)[j] = s.p.masks[cell]
-			}
-		}
-
-		return
-	}
-
-	cell := open[i]
-	mark := len(s.trail)
-	for left := s.p.masks[cell]; left != 0 && *count < limit; left &= left - 1 {
-		if s.set(cell, left&-left) && s.propagate() {
-			s.search(open, i, limit, count, first)
-		}
-
-		s.undo(mark)
-	}
-}
-
-func (s *solver) settle(cells []int, fill []uint8) {
-	for i, cell := range cells {
-		s.p.masks[cell] = fill[i]
-
-		for edges := commons[fill[i]]; edges != 0; edges &= edges - 1 {
-			_ = s.link(cell, bits.TrailingZeros8(edges))
-		}
-	}
-}
-
-func (s *solver) solve() {
-	areas := label(s.p)
-
-	todo := make([]int, len(areas))
-	for i := range todo {
-		todo[i] = i
-	}
-
-	for settled := true; settled && len(todo) > 0; {
-		settled = false
-
-		keep := todo[:0]
-
-		for _, id := range todo {
-			mark := len(s.trail)
-
-			var count int
-			var first []uint8
-
-			s.search(areas[id], 0, 2, &count, &first)
-			s.undo(mark)
-
-			switch count {
-			case 1:
-				s.settle(areas[id], first)
-				settled = true
-			default:
-				keep = append(keep, id)
-			}
-		}
-
-		todo = keep
-	}
-
-	var open []int
-
-	for _, id := range todo {
-		open = append(open, areas[id]...)
-	}
-
-	slices.Sort(open)
-
-	var count int
-	var first []uint8
-
-	s.search(open, 0, 1, &count, &first)
-	s.settle(open, first)
 }
 
 func print(a, b int) {
