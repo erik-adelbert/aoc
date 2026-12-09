@@ -11,7 +11,6 @@
 package main
 
 import (
-	"bytes"
 	"io"
 	"math"
 	"os"
@@ -25,7 +24,7 @@ func main() {
 }
 
 func solve(input []byte) (string, string) {
-	fields := bytes.Fields(input)
+	fields := words(input)
 
 	seed := fields[1]
 
@@ -34,7 +33,7 @@ func solve(input []byte) (string, string) {
 
 	length := atoi[int](fields[7])
 
-	pre := prefix(seed, max(128, len(seed)))
+	pre := prefix(seed, max(64, len(seed)))
 
 	p1 := sub(seed, pre, start1, length)
 	p2 := sub(seed, pre, start2, length)
@@ -131,6 +130,30 @@ func kmin(n, p int64) int64 {
 	}
 
 	return k
+}
+
+func words(input []byte) (words [8][]byte) {
+	var i, n int
+
+	insz, wdsz := len(input), len(words)
+
+	for i < insz && n < wdsz {
+		if input[i] == ' ' || input[i] == '\n' {
+			i++
+			continue
+		}
+
+		start := i
+
+		for i < insz && input[i] != ' ' && input[i] != '\n' {
+			i++
+		}
+
+		words[n] = input[start:i]
+		n++
+	}
+
+	return words
 }
 
 func print(a, b string) {

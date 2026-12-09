@@ -58,15 +58,15 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          | Time (μs) | % of Total  |
 | -------------------------------------------- | --------: | ----------: |
+| [day 8](#day-8-word-pass-)                   |       0.2 |       0.05% |
 | [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.07% |
-| [day 8](#day-8-word-pass-)                   |       0.3 |       0.07% |
 | [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.56% |
 | [day 6](#day-6-obscured-airfield-)           |      20.2 |       4.91% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.83% |
-| [day 7](#day-7-lava-flows-)                  |      72.3 |      17.58% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      22.37% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      39.59% |
-| **Total**                                    | **411.2** |  **100.00%**|
+| [day 4](#day-4-perilous-pier-)               |      61.0 |      14.84% |
+| [day 7](#day-7-lava-flows-)                  |      72.3 |      17.59% |
+| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      22.38% |
+| [day 3](#day-3-foggy-forest-)                |     162.8 |      39.60% |
+| **Total**                                    | **411.1** |  **100.00%**|
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -281,7 +281,7 @@ With today's solution I've passed the 1K LoC (1192) milestone.
 
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
 
-**EDIT:** The optimized solution now runs in about **0.3 μs** (Claude's one runs in under 0.8 μs).
+**EDIT:** The optimized solution now runs in about **0.2 μs** (Claude's one runs in under 0.8 μs).
 TL;DR the point is to first extend the seed to 128B and then to map both ends of the requested range through one reversal (fallback on block crossing). I believe this day to be mirrorring [day 3](#day-3-foggy-forest-) because it's unusual to encouter a strict O(n²) and then an opposite –and even rarer– O(n log log n) problem.
 
 [View the code](./8/aoc8.go)
