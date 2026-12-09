@@ -28,10 +28,10 @@ func solve(input []byte) (string, string) {
 
 	seed := fields[1]
 
-	start1 := atoi[int64](fields[4])
+	start1 := int64(atoi(fields[4]))
 	start2 := start1 + 100_000_000_000_000
 
-	length := atoi[int](fields[7])
+	length := atoi(fields[7])
 
 	pre := prefix(seed, max(64, len(seed)))
 
@@ -69,7 +69,7 @@ func sub(seed, pre []byte, start int64, length int) string {
 	// range to a contiguous range in the previous part, flipping its
 	// orientation
 	for hi > m {
-		k := kmin(n, hi)
+		k := kmin(hi, n)
 		base := n + (k-1)*k/2 // klen(k-1)
 
 		if lo <= base {
@@ -101,7 +101,7 @@ func chr(seed, pre []byte, p int64) byte {
 	n, m := int64(len(seed)), int64(len(pre))
 
 	for p > m {
-		k := kmin(n, p)
+		k := kmin(p, n)
 		base := n + (k-1)*k/2 // klen(k-1)
 
 		off := p - base // 1..k
@@ -112,15 +112,17 @@ func chr(seed, pre []byte, p int64) byte {
 }
 
 // kmin returns the smallest k >= 0 such that length of T_k >= p.
-func kmin(n, p int64) int64 {
+func kmin(p, n int64) int64 {
 	if p <= n {
 		return 0
 	}
 
 	d := p - n
 
+	// estimate k
 	k := int64((math.Sqrt(float64(1+8*d)) - 1) / 2)
 
+	// fix rounding errors
 	for k*(k+1)/2 < d {
 		k++
 	}
@@ -167,9 +169,9 @@ func print(a, b string) {
 	os.Stdout.Write(out)
 }
 
-func atoi[T ~int | int64](s []byte) (n T) {
+func atoi(s []byte) (n int) {
 	for i := range s {
-		n = 10*n + T(s[i]-'0')
+		n = 10*n + int(s[i]-'0')
 	}
 
 	return
