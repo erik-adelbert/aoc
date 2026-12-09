@@ -50,6 +50,41 @@ func TestSolveExamples(t *testing.T) {
 	}
 }
 
+func TestPruneCycles(t *testing.T) {
+	p := parse([]byte("...#..\n......\nF...F.\nL..7..\n......\n...#..\n"))
+	p.propagate()
+	s := newSolver(p)
+	if !s.prune() {
+		t.Fatal("expected cycle deduction to solve the puzzle")
+	}
+	checkLoop(t, p)
+	if got := p.score(); got != 662985 {
+		t.Fatalf("got score %d, want 662985", got)
+	}
+}
+
+func TestPruneCyclesFallback(t *testing.T) {
+	input := ".7.....F..\n..........\n|..|.....|\n|....F-.-.\n.-..#..-..\n.--.F-7..|\n|.7#...||.\n.|.F7|L..J\n..........\nL.LJ.....J\n"
+	p := parse([]byte(input))
+	original := bytes.Clone(p.masks)
+	p.propagate()
+	before := bytes.Clone(p.masks)
+	s := newSolver(p)
+	if s.prune() {
+		t.Fatal("expected cycle deduction to need backtracking")
+	}
+	if bytes.Equal(before, p.masks) {
+		t.Fatal("expected cycle deduction to make progress")
+	}
+	s.solve()
+	checkLoop(t, p)
+	for i, m := range p.masks {
+		if (p.known[i] && m != original[i]) || (!p.known[i] && m == 0) {
+			t.Fatalf("invalid tile %d", i)
+		}
+	}
+}
+
 func TestStabilize(t *testing.T) {
 	input := bytes.Repeat([]byte("..........\n.|.F..|...\n..|....-..\n...L.F-..J\nL...#...-.\n.....-...|\n..7#L..|..\n|.........\n..||..-.-.\n..........\n"), 5)
 	serial, parallel := parse(input), parse(input)
@@ -241,7 +276,9 @@ func BenchmarkPhasePart2Solve(b *testing.B) {
 		b.StopTimer()
 		s := newSolver(clonePuzzle(p))
 		b.StartTimer()
-		s.solve()
+		if !s.prune() {
+			s.solve()
+		}
 		solverResult = s
 	}
 }
@@ -259,7 +296,10 @@ func BenchmarkPhaseScore(b *testing.B) {
 func BenchmarkPhaseFinalScore(b *testing.B) {
 	p := parse(phaseInput(b))
 	p.propagate()
-	newSolver(p).solve()
+	s := newSolver(p)
+	if !s.prune() {
+		s.solve()
+	}
 	b.ReportAllocs()
 
 	for b.Loop() {

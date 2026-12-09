@@ -33,7 +33,10 @@ func solve(input []byte) (int, int) {
 	p.propagate()
 	p1 := p.score()
 
-	newSolver(p).solve()
+	s := newSolver(p)
+	if !s.prune() {
+		s.solve()
+	}
 
 	return p1, p.score()
 }
@@ -439,6 +442,33 @@ func (s *solver) unloop(i int, m uint8) uint8 {
 	}
 
 	return result
+}
+
+func (s *solver) prune() bool {
+	for {
+		changed, open := false, false
+
+		for i, m := range s.p.masks {
+			if bits.OnesCount8(m) <= 1 {
+				continue
+			}
+
+			open = true
+			free := s.unloop(i, m)
+			if free == m {
+				continue
+			}
+
+			_ = s.set(i, free)
+			_ = s.propagate()
+
+			s.trail = s.trail[:0]
+			changed = true
+		}
+		if !changed {
+			return !open
+		}
+	}
 }
 
 func (s *solver) set(i int, m uint8) bool {
