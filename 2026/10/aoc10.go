@@ -185,7 +185,7 @@ type route struct {
 	goal int
 }
 
-func (p path) route() (route, bool) {
+func (p path) route() route {
 	r := route{
 		next: make([]int, len(p.next)),
 		dir:  make([]byte, len(p.next)),
@@ -193,20 +193,15 @@ func (p path) route() (route, bool) {
 		goal: p.goal,
 	}
 
-	edges := 0
 	for i, moves := range p.next {
 		for d, n := range moves {
-			if n != i {
-				edges++
-			}
-
 			if p.dist[n] == p.dist[i]-1 {
 				r.next[i], r.dir[i] = n, byte(d)
 			}
 		}
 	}
 
-	return r, edges == 2*(len(p.next)-1)
+	return r
 }
 
 // scs represents the shortest common supersequence of two routes.
@@ -215,14 +210,14 @@ type scs struct {
 	w     int
 	left  route
 	right route
-	dist  []int32
+	dist  []uint16
 }
 
-func newSCS(a, b int, routes []route) scs {
+func mkscs(a, b int, routes []route) scs {
 	left, right := routes[a], routes[b]
 	w := len(right.next)
 
-	return scs{a, b, w, left, right, make([]int32, len(left.next)*w)}
+	return scs{a, b, w, left, right, make([]uint16, len(left.next)*w)}
 }
 
 // Each tree's unique route to its shelter must occur in the shared moves.
@@ -245,7 +240,7 @@ func (s *scs) remaining(a, b int) int {
 		d = 1 + min(s.remaining(s.left.next[a], b), s.remaining(a, s.right.next[b]))
 	}
 
-	s.dist[i] = int32(d + 1)
+	s.dist[i] = uint16(d + 1)
 	return d
 }
 
@@ -255,7 +250,29 @@ type pair struct {
 	dist []int32
 }
 
-func dist(a, b int, paths []path) pair {
+type reverse struct {
+	from int
+	stay bool
+}
+
+func reverseMoves(paths []path) [][][4]reverse {
+	tables := make([][][4]reverse, len(paths))
+	for i, path := range paths {
+		tables[i] = make([][4]reverse, len(path.next))
+		for pos, moves := range path.next {
+			for d := range 4 {
+				from := moves[(d+2)%4]
+				if from == pos {
+					from = -1
+				}
+				tables[i][pos][d] = reverse{from, moves[d] == pos}
+			}
+		}
+	}
+	return tables
+}
+
+func dist(a, b int, paths []path, reverse [][][4]reverse, queue []int) (pair, []int) {
 	left, right := &paths[a], &paths[b]
 	width := len(right.next)
 
@@ -266,43 +283,50 @@ func dist(a, b int, paths []path) pair {
 
 	goal := left.goal*width + right.goal
 	dist[goal] = 0
-	queue := make([]int, 1, len(dist))
-	queue[0] = goal
+	if cap(queue) < len(dist) {
+		queue = make([]int, 0, len(dist))
+	}
+	queue = append(queue[:0], goal)
 	// A predecessor can move in or stay against a wall; both staying is a self-loop.
 	for head := 0; head < len(queue); head++ {
 		i := queue[head]
 		x, y := i/width, i%width
-		nextDist := dist[i] + 1
+		next := dist[i] + 1
 
 		for d := range 4 {
-			a, b := left.next[x][(d+2)%4], right.next[y][(d+2)%4]
-			if a != x {
-				if b != y {
-					prev := a*width + b
+			a, b := reverse[a][x][d], reverse[b][y][d]
+			if a.from >= 0 {
+				if b.from >= 0 {
+					prev := a.from*width + b.from
+
 					if dist[prev] < 0 {
-						dist[prev] = nextDist
+						dist[prev] = next
 						queue = append(queue, prev)
 					}
 				}
-				if right.next[y][d] == y {
-					prev := a*width + y
+
+				if b.stay {
+					prev := a.from*width + y
+
 					if dist[prev] < 0 {
-						dist[prev] = nextDist
+						dist[prev] = next
 						queue = append(queue, prev)
 					}
 				}
 			}
-			if b != y && left.next[x][d] == x {
-				prev := x*width + b
+
+			if b.from >= 0 && a.stay {
+				prev := x*width + b.from
+
 				if dist[prev] < 0 {
-					dist[prev] = nextDist
+					dist[prev] = next
 					queue = append(queue, prev)
 				}
 			}
 		}
 	}
 
-	return pair{a: a, b: b, w: width, dist: dist}
+	return pair{a: a, b: b, w: width, dist: dist}, queue[:0]
 }
 
 type state[K any] struct {
@@ -327,6 +351,7 @@ func (q *queue[K]) push(s state[K]) {
 		if !(*q)[i].less((*q)[parent]) {
 			break
 		}
+
 		(*q)[i], (*q)[parent] = (*q)[parent], (*q)[i]
 		i = parent
 	}
@@ -336,17 +361,21 @@ func (q *queue[K]) pop() state[K] {
 	s := (*q)[0]
 	(*q)[0] = (*q)[len(*q)-1]
 	*q = (*q)[:len(*q)-1]
+
 	for i := 0; ; {
 		a, b := 2*i+1, 2*i+2
 		if a >= len(*q) {
 			break
 		}
+
 		if b < len(*q) && (*q)[b].less((*q)[a]) {
 			a = b
 		}
+
 		if !(*q)[a].less((*q)[i]) {
 			break
 		}
+
 		(*q)[i], (*q)[a] = (*q)[a], (*q)[i]
 		i = a
 	}
@@ -356,33 +385,10 @@ func (q *queue[K]) pop() state[K] {
 type buckets struct {
 	base, min, size int
 	items           [][]state[int]
-	heap            queue[int]
-	fallback        bool
 }
 
 func (q *buckets) push(s state[int]) {
-	if q.fallback {
-		q.heap.push(s)
-		return
-	}
-
 	i := s.cost - q.base
-
-	if i < 0 || i >= 1024 {
-		// Avoid allocating a large sparse bucket array.
-		q.fallback = true
-
-		for _, bucket := range q.items {
-			for _, item := range bucket {
-				q.heap.push(item)
-			}
-		}
-
-		q.items = nil
-		q.heap.push(s)
-
-		return
-	}
 
 	if i >= len(q.items) {
 		q.items = append(q.items, make([][]state[int], i+1-len(q.items))...)
@@ -397,10 +403,6 @@ func (q *buckets) push(s state[int]) {
 }
 
 func (q *buckets) pop() state[int] {
-	if q.fallback {
-		return q.heap.pop()
-	}
-
 	for len(q.items[q.min]) == 0 {
 		q.min++
 	}
@@ -414,20 +416,13 @@ func (q *buckets) pop() state[int] {
 }
 
 func search(left, right path, hint *scs) int {
-	mincmd := func(a, b int) int {
-		if hint != nil {
-			return hint.remaining(a, b)
-		}
-		return max(left.dist[a], right.dist[b])
-	}
-
 	width := len(left.next)
 
 	// Pair positions share a flat index; zero marks an unseen state.
-	best := make([]int, width*len(right.next))
+	best := make([]uint32, width*len(right.next))
 	best[0] = 1
 
-	initial := mincmd(0, 0)
+	initial := hint.remaining(0, 0)
 
 	q := buckets{base: initial}
 	q.push(state[int]{cost: initial})
@@ -435,7 +430,7 @@ func search(left, right path, hint *scs) int {
 	for {
 		cur := q.pop()
 
-		if best[cur.key] != cur.moves+1 {
+		if int(best[cur.key]) != cur.moves+1 {
 			continue
 		}
 
@@ -453,9 +448,9 @@ func search(left, right path, hint *scs) int {
 				continue
 			}
 
-			best[id] = moves + 1
+			best[id] = uint32(moves + 1)
 
-			q.push(state[int]{id, moves, moves + mincmd(x, y)})
+			q.push(state[int]{id, moves, moves + hint.remaining(x, y)})
 		}
 	}
 }
@@ -467,36 +462,31 @@ func all(paths []path) int {
 		routes = make([]route, len(paths))
 
 		for i, path := range paths {
-			var tree bool
-
-			routes[i], tree = path.route()
-
-			if !tree {
-				routes = nil
-				break
-			}
+			routes[i] = path.route()
 		}
 	}
 
 	if len(paths) == 2 {
-
-		if routes != nil {
-			hint := newSCS(0, 1, routes)
-			return search(paths[0], paths[1], &hint)
-		}
-
-		return search(paths[0], paths[1], nil)
+		hint := mkscs(0, 1, routes)
+		return search(paths[0], paths[1], &hint)
 	}
 
 	pairs := make([]pair, 0, len(paths)*(len(paths)-1)/2)
+	var reverse [][][4]reverse
+	if routes == nil {
+		reverse = reverseMoves(paths)
+	}
 
 	var bounds []scs
+	var scratch []int
 	for a := range paths {
 		for b := a + 1; b < len(paths); b++ {
 			if routes != nil {
-				bounds = append(bounds, newSCS(a, b, routes))
+				bounds = append(bounds, mkscs(a, b, routes))
 			} else {
-				pairs = append(pairs, dist(a, b, paths))
+				var p pair
+				p, scratch = dist(a, b, paths, reverse, scratch)
+				pairs = append(pairs, p)
 			}
 		}
 	}
@@ -513,9 +503,6 @@ func all(paths []path) int {
 			a := binary.LittleEndian.Uint32(state[4*pair.a : 4*pair.a+4])
 			b := binary.LittleEndian.Uint32(state[4*pair.b : 4*pair.b+4])
 			d := pair.dist[int(a)*pair.w+int(b)]
-			if d < 0 {
-				return -1
-			}
 			best = max(best, int(d))
 		}
 
@@ -560,10 +547,6 @@ func all(paths []path) int {
 			}
 
 			h := heuristic(next)
-			if h < 0 {
-				continue
-			}
-
 			key := string(next)
 			best[key] = moves
 			open.push(state[string]{key: key, moves: moves, cost: moves + h})

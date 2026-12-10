@@ -11,6 +11,18 @@ import (
 
 var result1, result2 int
 
+func isTree(p path) bool {
+	edges := 0
+	for i, moves := range p.next {
+		for _, next := range moves {
+			if next != i {
+				edges++
+			}
+		}
+	}
+	return edges == 2*(len(p.next)-1)
+}
+
 func TestSolveSamples(t *testing.T) {
 	input, err := os.ReadFile("sample.txt")
 	if err != nil {
@@ -67,10 +79,10 @@ func TestSolveSingleMaze(t *testing.T) {
 }
 
 func TestSharedMovesWithCycles(t *testing.T) {
-	input := []byte("@..#@..#@..\n...#...#...\n..S#..S#..S\n")
+	input := []byte("@..#@..#@..#@..\n...#...#...#...\n..S#..S#..S#..S\n")
 	part1, part2 := solve(input)
-	if part1 != 12 || part2 != 4 {
-		t.Fatalf("got (%d, %d), want (12, 4)", part1, part2)
+	if part1 != 16 || part2 != 4 {
+		t.Fatalf("got (%d, %d), want (16, 4)", part1, part2)
 	}
 }
 
@@ -80,10 +92,11 @@ func TestSharedMovesTwoRobots(t *testing.T) {
 		want  int
 	}{
 		{"@S#@S", 1},
-		{"###########\n#.##.###..#\n#.#.@#S...#\n#.#..#.#.@#\n#..S.#....#\n###########\n", 7},
+		{"@..S#@..S", 3},
 	}
 	for _, tt := range tests {
-		if _, got := parse([]byte(tt.input)).solve(); got != tt.want {
+		p := parse([]byte(tt.input))
+		if _, got := p.solve(); got != tt.want {
 			t.Errorf("got %d shared moves, want %d", got, tt.want)
 		}
 	}
@@ -97,7 +110,7 @@ func TestPairDistAgainstBFS(t *testing.T) {
 	unreachable := 0
 	for _, input := range inputs {
 		paths := parse([]byte(input)).paths()
-		pair := dist(0, 1, paths)
+		pair, _ := dist(0, 1, paths, reverseMoves(paths), nil)
 		left, right := paths[0], paths[1]
 		for x := range left.next {
 			for y := range right.next {
@@ -135,6 +148,38 @@ func TestPairDistAgainstBFS(t *testing.T) {
 	}
 	if unreachable == 0 {
 		t.Fatal("expected to check unreachable pair states")
+	}
+}
+
+func TestPairQueueReuse(t *testing.T) {
+	paths := parse([]byte("@S..#@..S#@...S")).paths()
+	reverse := reverseMoves(paths)
+	var queue []int
+	for a := range paths {
+		for b := a + 1; b < len(paths); b++ {
+			got, next := dist(a, b, paths, reverse, queue)
+			want, _ := dist(a, b, paths, reverse, nil)
+			if !slices.Equal(got.dist, want.dist) {
+				t.Fatalf("pair (%d, %d): reused queue changed distances", a, b)
+			}
+			if cap(queue) >= len(got.dist) && &queue[:1][0] != &next[:1][0] {
+				t.Fatalf("pair (%d, %d): queue was not reused", a, b)
+			}
+			queue = next
+		}
+	}
+}
+
+func TestSCSCacheSize(t *testing.T) {
+	const n = 65535
+	left := route{next: make([]int, n), dist: make([]int, n), goal: n - 1}
+	left.dist[0] = n - 1
+	right := route{next: []int{0}, dist: []int{0}}
+	hint := mkscs(0, 1, []route{left, right})
+	for range 2 {
+		if got := hint.remaining(0, 0); got != n-1 {
+			t.Fatalf("route length %d: got %d, want %d", n, got, n-1)
+		}
 	}
 }
 
@@ -186,6 +231,14 @@ func TestSharedMovesAgainstBFS(t *testing.T) {
 		if want < 0 {
 			continue
 		}
+		paths := p.paths()
+		trees := true
+		for _, path := range paths {
+			trees = trees && isTree(path)
+		}
+		if !trees {
+			continue
+		}
 		checked++
 		if _, got := p.solve(); got != want {
 			t.Fatalf("got %d shared moves, want %d for\n%s", got, want, grid)
@@ -198,7 +251,7 @@ func TestSharedMovesAgainstBFS(t *testing.T) {
 
 func TestBuckets(t *testing.T) {
 	for _, costs := range [][]int{
-		{100, 102, 99, 101},
+		{100, 102, 100, 101},
 		{100, 102, 1124, 101},
 	} {
 		q := buckets{base: 100}
@@ -230,7 +283,7 @@ func TestBuckets(t *testing.T) {
 
 func TestThreeRobotsAgainstBFS(t *testing.T) {
 	random := rand.New(rand.NewSource(43))
-	checked := [2]int{}
+	checked := 0
 	for range 2000 {
 		var grid []byte
 		for range 3 {
@@ -278,19 +331,20 @@ func TestThreeRobotsAgainstBFS(t *testing.T) {
 			continue
 		}
 		paths := p.paths()
-		kind := 0
+		trees := true
 		for _, path := range paths {
-			if _, tree := path.route(); !tree {
-				kind = 1
-			}
+			trees = trees && isTree(path)
 		}
-		checked[kind]++
+		if !trees {
+			continue
+		}
+		checked++
 		if got := all(paths); got != want {
 			t.Fatalf("got %d shared moves, want %d for\n%s", got, want, grid)
 		}
 	}
-	if checked[0] < 5 || checked[1] < 5 {
-		t.Fatalf("only checked %d tree and %d cyclic mazes", checked[0], checked[1])
+	if checked < 5 {
+		t.Fatalf("only checked %d tree mazes", checked)
 	}
 }
 

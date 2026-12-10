@@ -67,14 +67,14 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
 | [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.10% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.85% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.57% |
-| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.04% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.87% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.85% |
-| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      18.72% |
-| [day 10](#day-10-icy-expanse-)               |     1519.8 |      63.98% |
-| **Total**                                    | **2375.6** | **100.00%** |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.90% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.72% |
+| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.22% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.10% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.25% |
+| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      19.80% |
+| [day 10](#day-10-icy-expanse-)               |     1389.6 |      61.89% |
+| **Total**                                    | **2245.4** | **100.00%** |
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -89,7 +89,8 @@ Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.
 6. `$ make bench` to run Go benchmarks for all days (or run it in a day directory)
 7. `$ make test` to run Go tests for all days (or run it in a day directory)
 8. `$ make loc` to count Go source lines, excluding tests
-9. explore the other `Makefile` goals
+9. `$ make cyclo` to measure Go source complexity, excluding tests
+10. explore the other `Makefile` goals
 
 ## Day 1: [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
@@ -319,22 +320,22 @@ The full solve takes about 444 μs on my input.
   <small><a href="https://commons.wikimedia.org/wiki/File:Micromouse_Green_Giant_V1.3.jpg">Green Giant V1.3</a> by <a href="http://greenye.net/">Luzhou Ye</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
 </div>
 
-Today, I am a little bit disappointed. Neither I nor the sub can see any other way than BFS (part 1) and A* (part 2). I have given a lot to this solution, and a runtime of 1.5 ms should feel fantastic, but I was secretly hoping to have all my programs running in under a millisecond this year. It is what it is, and here's what I have:
+Today, I am a little bit disappointed. Neither I nor the sub can see any other way than BFS (part 1) and A* (part 2). I have given a lot to this solution, and a runtime of 1.4 ms should feel fantastic, but I was secretly hoping to have all my programs running in under a millisecond this year. It is what it is, and here's what I have:
 
 | Maze |    Size | Robots |   Part 2 |
 |------|--------:|-------:|---------:|
-|    1 |  33 × 9 |      4 |    91 μs |
-|    2 |  73 × 7 |     12 |   513 μs |
-|    3 |  41 × 9 |      5 |   183 μs |
-|    4 | 49 × 17 |      3 |   295 μs |
-|    5 | 97 × 49 |      2 | 1,202 μs |
+|    1 |  33 × 9 |      4 |    95 μs |
+|    2 |  73 × 7 |     12 |   480 μs |
+|    3 |  41 × 9 |      5 |   189 μs |
+|    4 | 49 × 17 |      3 |   299 μs |
+|    5 | 97 × 49 |      2 | 1,108 μs |
 
 And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
-- Stronger heuristic: pairwise distances or cached route supersequences estimate the remaining shared commands.
-- Dead-state pruning: pairwise distances identify states where a pair cannot reach both shelters.
-- Faster state handling: the two-robot search uses flat arrays and priority buckets instead of a hash map and heap.
-- Precomputed transitions: robot moves are looked up rather than recalculated.
+- Stronger heuristic: pairwise distances or compact cached route supersequences estimate the remaining shared commands.
+- Faster state handling: the two-robot search uses compact flat arrays and priority buckets instead of a hash map and heap.
+- Precomputed transitions: robot moves and reverse moves for pairwise distances are looked up rather than recalculated.
+- Queue reuse: pairwise breadth-first searches share a scratch queue.
 - Parallel execution.
 
 [Visualize the search](https://github.com/user-attachments/assets/4e3b3c01-cb75-4c07-8724-b4e16394e9bd)
