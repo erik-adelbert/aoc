@@ -27,6 +27,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-7-lava-flows-"><img src="./images/lava.png" alt="Day 7" width="80"/></a></td>
     <td><a href="#day-8-word-pass-"><img src="./images/robot.png" alt="Day 8" width="80"/></a></td>
     <td><a href="#day-9-peaceful-parlor-"><img src="./images/board.png" alt="Day 9" width="80"/></a></td>
+    <td><a href="#day-10-icy-expanse-"><img src="./images/mouse.png" alt="Day 10" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -38,6 +39,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td align="center">Day 7</td>
     <td align="center">Day 8</td>
     <td align="center">Day 9</td>
+    <td align="center">Day 10</td>
   </tr>
 </table>
 
@@ -52,6 +54,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 7:](#day-7-lava-flows-) Lava Flows
 - [Day 8:](#day-8-word-pass-) Word Pass
 - [Day 9:](#day-9-peaceful-parlor-) Peaceful Parlor
+- [Day 10:](#day-10-icy-expanse-) Icy Expanse
 
 ## Timings [↑](#summary)
 
@@ -59,18 +62,19 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
   <img src="./images/barchart.png" alt="The barchart of the table below" width="100%" />
 </div>
 
-| Day                                          | Time (μs) | % of Total  |
-| -------------------------------------------- | --------: | ----------: |
-| [day 8](#day-8-word-pass-)                   |       0.2 |       0.02% |
-| [day 2](#day-2-fulminating-farmland-)        |       0.3 |       0.04% |
-| [day 1](#day-1-dusty-shed-)                  |       2.3 |       0.27% |
-| [day 6](#day-6-obscured-airfield-)           |      20.2 |       2.36% |
-| [day 4](#day-4-perilous-pier-)               |      61.0 |       7.13% |
-| [day 7](#day-7-lava-flows-)                  |      72.3 |       8.45% |
-| [day 5](#day-5-rhythmic-factory-)            |      92.0 |      10.75% |
-| [day 3](#day-3-foggy-forest-)                |     162.8 |      19.02% |
-| [day 9](#day-9-peaceful-parlor-)             |     444.7 |      51.96% |
-| **Total**                                    | **855.8** |  **100.00%**|
+| Day                                          |  Time (μs) | % of Total  |
+| -------------------------------------------- | ---------: | ----------: |
+| [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
+| [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
+| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.10% |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.85% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.57% |
+| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.04% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.87% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.85% |
+| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      18.72% |
+| [day 10](#day-10-icy-expanse-)               |     1519.8 |      63.98% |
+| **Total**                                    | **2375.6** | **100.00%** |
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -306,3 +310,31 @@ The full solve takes about 444 μs on my input.
 **EDIT:** At first I tried a solution akin to [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one. It was able to achieve 500 μs while becoming really heavy. I wasn't satisfied and tried something simpler and I can see others went the [same way](https://www.reddit.com/r/adventofcode/s/wk8j9aFYxQ).
 
 [View the code](./9/aoc9.go)
+
+## Day 10: [Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
+
+<div align="center">
+  <a href="#summary"><img src="./images/mouse.png" alt="Green Giant micromouse robot" width="60%" /></a>
+  <br>
+  <small><a href="https://commons.wikimedia.org/wiki/File:Micromouse_Green_Giant_V1.3.jpg">Green Giant V1.3</a> by <a href="http://greenye.net/">Luzhou Ye</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+</div>
+
+Today, I am a little bit disappointed. Neither I nor the sub can see any other way than BFS (part 1) and A* (part 2). I have given a lot to this solution, and a runtime of 1.5 ms should feel fantastic, but I was secretly hoping to have all my programs running in under a millisecond this year. It is what it is, and here's what I have:
+
+| Maze |    Size | Robots |   Part 2 |
+|------|--------:|-------:|---------:|
+|    1 |  33 × 9 |      4 |    91 μs |
+|    2 |  73 × 7 |     12 |   513 μs |
+|    3 |  41 × 9 |      5 |   183 μs |
+|    4 | 49 × 17 |      3 |   295 μs |
+|    5 | 97 × 49 |      2 | 1,202 μs |
+
+And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
+
+- Stronger heuristic: pairwise distances or cached route supersequences estimate the remaining shared commands.
+- Dead-state pruning: pairwise distances identify states where a pair cannot reach both shelters.
+- Faster state handling: the two-robot search uses flat arrays and priority buckets instead of a hash map and heap.
+- Precomputed transitions: robot moves are looked up rather than recalculated.
+- Parallel execution.
+
+[View the code](./10/aoc10.go)

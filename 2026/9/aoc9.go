@@ -196,8 +196,7 @@ func (p *puzzle) solve() {
 	for i := range seen {
 		seen[i] = -1
 	}
-	// Only the two endpoints of a trace need up-to-date pair IDs.
-	var pairs [][2]int
+
 	trace := func(start, direction, id int) int {
 		i, k := start, direction
 		for {
@@ -215,6 +214,9 @@ func (p *puzzle) solve() {
 			k = bits.TrailingZeros8(e)
 		}
 	}
+
+	// Only the two endpoints of a trace need up-to-date pair IDs.
+	var pairs [][2]int
 
 	for i, m := range p.masks {
 		if m == 0 || m&(m-1) != 0 || seen[i] >= 0 {
