@@ -337,4 +337,6 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 - Precomputed transitions: robot moves are looked up rather than recalculated.
 - Parallel execution.
 
+[Visualize the search](https://github.com/user-attachments/assets/4e3b3c01-cb75-4c07-8724-b4e16394e9bd)
+
 [View the code](./10/aoc10.go)
