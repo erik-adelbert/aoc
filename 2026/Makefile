@@ -41,7 +41,7 @@ day:
 	echo "  - File: $$day/aoc$$day.go (with header)" && \
 	echo "  - File: $$day/Makefile"
 cyclo:
-	@gocyclo -ignore "download|images|header|runtime" -top 10 -avg .
+	@gocyclo -ignore 'download|images|header|runtime|_test\.go$$' -top 10 -avg .
 
 loc:
 	@find . -name '*go' \( -not -iname "main.go" \) -not -name '*_test.go' | grep -v 'v1' | xargs wc -l | sort
