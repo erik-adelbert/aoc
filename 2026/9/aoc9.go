@@ -301,6 +301,7 @@ func (p *puzzle) solve() {
 		} else { // undecided tile
 			for _, k := range [2]int{1, 2} {
 				neighbor := p.adj[i][k]
+
 				if neighbor < 0 {
 					continue
 				}
@@ -313,6 +314,8 @@ func (p *puzzle) solve() {
 				}
 
 				matched := false
+
+			search:
 				for a, first := range p.adj[i] {
 					if a == k || first < 0 || seen[first] < 0 {
 						continue
@@ -329,6 +332,7 @@ func (p *puzzle) solve() {
 
 						if commons[p.masks[second]]&(1<<((b+2)%4)) != 0 {
 							matched = true
+							break search
 						}
 					}
 				}
@@ -343,7 +347,6 @@ func (p *puzzle) solve() {
 
 			todo = append(todo, i)
 		}
-
 	}
 }
 
