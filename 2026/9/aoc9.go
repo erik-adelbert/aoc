@@ -36,11 +36,9 @@ func solve(input []byte) (int, int) {
 	return p1, p.score()
 }
 
-const shapes = "|-F7LJ"
-
-var shapeMasks = func() (table [256]uint8) {
-	for i := range len(shapes) {
-		table[shapes[i]] = 1 << i
+var shapes = func() (table [256]uint8) {
+	for i, s := range "|-F7LJ" {
+		table[s] = 1 << i
 	}
 	return
 }()
@@ -48,7 +46,7 @@ var shapeMasks = func() (table [256]uint8) {
 var ends = [6]uint8{0b0101, 0b1010, 0b0110, 0b1100, 0b0011, 0b1001}
 var costs = [6]int{2, 3, 5, 7, 11, 13}
 
-var allowed = func() (table [4][64]uint8) {
+var legal = func() (table [4][64]uint8) {
 	for k := range 4 {
 		for m := range 64 {
 			inward, outward := false, m == 0
@@ -87,7 +85,6 @@ var commons = func() (table [64]uint8) {
 
 		table[m] = e
 	}
-
 	return
 }()
 
@@ -135,7 +132,7 @@ func parse(input []byte) *puzzle {
 			case '#':
 				p.known[i] = true
 			default:
-				m := shapeMasks[c]
+				m := shapes[c]
 
 				p.masks[i] = m
 				p.known[i] = true
@@ -157,7 +154,7 @@ func (p *puzzle) propagate() {
 
 		for k, neighbor := range p.adj[i] {
 			if neighbor < 0 {
-				m &= allowed[k][0]
+				m &= legal[k][0]
 			}
 		}
 
@@ -183,7 +180,7 @@ func (p *puzzle) propagate() {
 				continue
 			}
 
-			m &= allowed[(k+2)%4][p.masks[i]]
+			m &= legal[(k+2)%4][p.masks[i]]
 
 			p.masks[j] = m
 			if m&(m-1) == 0 {
@@ -265,7 +262,7 @@ func (p *puzzle) solve() {
 					continue
 				}
 
-				p.masks[j] = old & allowed[(k+2)%4][mi]
+				p.masks[j] = old & legal[(k+2)%4][mi]
 			}
 
 			seen[i] = len(pairs)
@@ -337,8 +334,8 @@ func (p *puzzle) solve() {
 				}
 
 				if matched {
-					nmi := mi & allowed[k][0]
-					nmj := mj & allowed[(k+2)%4][0]
+					nmi := mi & legal[k][0]
+					nmj := mj & legal[(k+2)%4][0]
 
 					mi, p.masks[i], p.masks[j] = nmi, nmi, nmj
 				}
