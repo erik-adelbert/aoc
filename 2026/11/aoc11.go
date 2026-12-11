@@ -33,11 +33,8 @@ func solve(input []byte, target int) (int, int) {
 	bound, acc := target, target
 
 	for line := range bytes.SplitSeq(input, []byte{'\n'}) {
-		if len(line) == 0 {
-			continue
-		}
-
 		var fields [9][]byte
+
 		n := 0
 		for field := range bytes.FieldsSeq(line) {
 			if n == len(fields) {
@@ -150,6 +147,7 @@ func count(ops []op, bound, target int) int {
 			count += d.count
 		}
 	}
+
 	return count
 }
 
