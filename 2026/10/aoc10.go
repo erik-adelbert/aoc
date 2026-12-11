@@ -472,9 +472,9 @@ func all(paths []path) int {
 	}
 
 	pairs := make([]pair, 0, len(paths)*(len(paths)-1)/2)
-	var reverse [][][4]reverse
+	var revs [][][4]reverse
 	if routes == nil {
-		reverse = reverseMoves(paths)
+		revs = reverseMoves(paths)
 	}
 
 	var bounds []scs
@@ -485,7 +485,7 @@ func all(paths []path) int {
 				bounds = append(bounds, mkscs(a, b, routes))
 			} else {
 				var p pair
-				p, scratch = dist(a, b, paths, reverse, scratch)
+				p, scratch = dist(a, b, paths, revs, scratch)
 				pairs = append(pairs, p)
 			}
 		}

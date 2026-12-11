@@ -28,6 +28,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-8-word-pass-"><img src="./images/robot.png" alt="Day 8" width="80"/></a></td>
     <td><a href="#day-9-peaceful-parlor-"><img src="./images/board.png" alt="Day 9" width="80"/></a></td>
     <td><a href="#day-10-icy-expanse-"><img src="./images/mouse.png" alt="Day 10" width="80"/></a></td>
+    <td><a href="#day-11-sprawling-warehouse-"><img src="./images/warehouse.png" alt="Day 11" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -40,6 +41,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td align="center">Day 8</td>
     <td align="center">Day 9</td>
     <td align="center">Day 10</td>
+    <td align="center">Day 11</td>
   </tr>
 </table>
 
@@ -55,6 +57,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 8:](#day-8-word-pass-) Word Pass
 - [Day 9:](#day-9-peaceful-parlor-) Peaceful Parlor
 - [Day 10:](#day-10-icy-expanse-) Icy Expanse
+- [Day 11:](#day-11-sprawling-warehouse-) Sprawling Warehouse
 
 ## Timings [↑](#summary)
 
@@ -67,14 +70,15 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
 | [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.10% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.90% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.72% |
-| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.22% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.10% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.25% |
-| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      19.80% |
-| [day 10](#day-10-icy-expanse-)               |     1389.6 |      61.89% |
-| **Total**                                    | **2245.4** | **100.00%** |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.87% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.62% |
+| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.11% |
+| [day 11](#day-11-sprawling-warehouse-)       |       82.9 |       3.56% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.95% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.99% |
+| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      19.10% |
+| [day 10](#day-10-icy-expanse-)               |     1389.6 |      59.68% |
+| **Total**                                    | **2328.3** | **100.00%** |
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -341,3 +345,28 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 [Visualize the search](https://github.com/user-attachments/assets/4e3b3c01-cb75-4c07-8724-b4e16394e9bd)
 
 [View the code](./10/aoc10.go)
+
+## Day 11: [Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
+
+<div align="center">
+  <a href="#summary"><img src="./images/warehouse.png" alt="" width="60%" /></a>
+</div>
+
+The best way to illustrate the idea solving part2 is to run it by hand with the first command of today's sample:
+
+- The sum of the sample's absolute constants (see below) is 22821, so the initial bound is 2026 + 22821 = 24847 and we can reach values from `[-24847..24847] x1` (exactly one time) before any command has run.
+
+- `f: +48 if < 460` the first command, breaks the interval in 3:
+    - numbers from `[-24847..459] x1` will be incremented -> `[-24799..507] x1`
+    - numbers from `[460..24847] x1` will be left alone -> `[460..24847] x1`
+    - in `[460..507] x2`, the overlap, every number `n` can be reached from `n-48` or already there ex. `f(460) == 460 && f(412) == 460`
+    - hence the 3-way split: `[-24799..459] x1` (run), `[460..507] x2` (run+skip), `[508..24847] x1` (skip)
+
+- we repeat for each operation in the input and then find the count for our target span.
+
+About the sum 22821: First of all, each operation either leaves an `x` unchanged or transforms it into `x + c` or `c - x`. In either case, the bound changes at most by `|c|`. Across all operations, that bound can therefore decrease by at most `Σ|c|`.
+To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
+
+I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the first to have published this solution.
+
+[View the code](./11/aoc11.go)
