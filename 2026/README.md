@@ -70,15 +70,15 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
 | [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.10% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.87% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.62% |
-| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.11% |
-| [day 11](#day-11-sprawling-warehouse-)       |       82.9 |       3.56% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.95% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.99% |
-| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      19.10% |
-| [day 10](#day-10-icy-expanse-)               |     1389.6 |      59.68% |
-| **Total**                                    | **2328.3** | **100.00%** |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.89% |
+| [day 11](#day-11-sprawling-warehouse-)       |       23.0 |       1.01% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.69% |
+| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.19% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.06% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.18% |
+| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      19.60% |
+| [day 10](#day-10-icy-expanse-)               |     1389.6 |      61.26% |
+| **Total**                                    | **2268.4** | **100.00%** |
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -362,11 +362,11 @@ The best way to illustrate the idea solving part2 is to run it by hand with the 
     - in `[460..507] x2`, the overlap, every number `n` can be reached from `n-48` or already there ex. `f(460) == 460 && f(412) == 460`
     - hence the 3-way split: `[-24799..459] x1` (run), `[460..507] x2` (run+skip), `[508..24847] x1` (skip)
 
-- we repeat for each operation in the input and then find the count for our target span.
+- we repeat for each operation in the input and then find the count for our target value. The code stores changes in counts at interval boundaries rather than the intervals themselves; summing the changes up to the target gives its count.
 
 About the sum 22821: First of all, each operation either leaves an `x` unchanged or transforms it into `x + c` or `c - x`. In either case, the bound changes at most by `|c|`. Across all operations, that bound can therefore decrease by at most `Σ|c|`.
 To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
 
-I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the first to have published this solution.
+I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the first to have published this solution. And I can see `u/maneatingape` beat me to the speedup.
 
 [View the code](./11/aoc11.go)

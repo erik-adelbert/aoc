@@ -4,7 +4,7 @@ import (
 	"io"
 	"math/rand"
 	"os"
-	"slices"
+	"strings"
 	"testing"
 )
 
@@ -25,29 +25,28 @@ acc = acc + -359
 `
 
 func TestSolveSample(t *testing.T) {
-	if a, b := solve([]byte(sample)); a != 3545 || b != 40 {
+	if a, b := solve([]byte(sample), 2026); a != 3545 || b != 40 {
 		t.Fatalf("got (%d, %d), want (3545, 40)", a, b)
 	}
 }
 
-func TestMerge(t *testing.T) {
-	tests := []struct {
-		name        string
-		left, right []span
-		want        []span
-	}{
-		{"empty", nil, nil, nil},
-		{"one side", []span{{1, 3, 2}}, nil, []span{{1, 3, 2}}},
-		{"overlap", []span{{1, 3, 2}}, []span{{3, 5, 1}}, []span{{1, 2, 2}, {3, 3, 3}, {4, 5, 1}}},
-		{"gap", []span{{1, 2, 1}}, []span{{4, 5, 1}}, []span{{1, 2, 1}, {4, 5, 1}}},
-		{"adjacent", []span{{1, 2, 1}}, []span{{3, 5, 1}}, []span{{1, 5, 1}}},
+func TestSolveSampleWhitespace(t *testing.T) {
+	input := strings.ReplaceAll(strings.TrimSuffix(sample, "\n"), " ", "\t")
+	if a, b := solve([]byte(input), 2026); a != 3545 || b != 40 {
+		t.Fatalf("got (%d, %d), want (3545, 40)", a, b)
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if got := merge(nil, tt.left, tt.right); !slices.Equal(got, tt.want) {
-				t.Fatalf("got %v, want %v", got, tt.want)
-			}
-		})
+}
+
+func TestCountUnconditionalOperations(t *testing.T) {
+	ops := []op{
+		{sign: 1, c: 2, mode: '<', y: 0},
+		{sign: -1, c: 4},
+		{sign: 1, c: -2},
+	}
+	for _, tt := range []struct{ target, want int }{{-3, 1}, {0, 1}, {1, 2}, {2, 2}, {5, 1}, {6, 0}} {
+		if got := count(ops, 5, tt.target); got != tt.want {
+			t.Errorf("target %d: got %d, want %d", tt.target, got, tt.want)
+		}
 	}
 }
 
@@ -89,6 +88,41 @@ func TestPart2AgainstBruteForce(t *testing.T) {
 	}
 }
 
+func TestDeltasAgainstBruteForce(t *testing.T) {
+	random := rand.New(rand.NewSource(12))
+	for range 250 {
+		bound := 10
+		var ops []op
+		for range 12 {
+			o := op{sign: 1, c: random.Intn(17) - 8, y: random.Intn(31) - 15}
+			if random.Intn(2) == 0 {
+				o.sign = -1
+			}
+			switch random.Intn(3) {
+			case 1:
+				o.mode = '<'
+			case 2:
+				o.mode = '>'
+			}
+			ops = append(ops, o)
+		}
+
+		want := make(map[int]int)
+		for x := -bound; x <= bound; x++ {
+			value := x
+			for _, o := range ops {
+				value = o.eval(value)
+			}
+			want[value]++
+		}
+		for target := -30; target <= 30; target++ {
+			if got := count(ops, bound, target); got != want[target] {
+				t.Fatalf("target %d: got %d, want %d for %+v", target, got, want[target], ops)
+			}
+		}
+	}
+}
+
 func BenchmarkSolve(b *testing.B) {
 	input, err := os.ReadFile("input.txt")
 	if err != nil {
@@ -97,7 +131,7 @@ func BenchmarkSolve(b *testing.B) {
 
 	b.ReportAllocs()
 	for b.Loop() {
-		result1, result2 = solve(input)
+		result1, result2 = solve(input, 2026)
 	}
 }
 
