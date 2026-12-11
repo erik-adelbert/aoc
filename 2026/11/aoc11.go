@@ -25,11 +25,11 @@ func main() {
 }
 
 func solve(input []byte, target int) (int, int) {
-	const hintsz = 200
+	const hintsz = 180
 
 	input = bytes.TrimRight(input, "\n")
 
-	ops := make([]op, 0, 200)
+	ops := make([]op, 0, hintsz)
 	bound, acc := target, target
 
 	for line := range bytes.SplitSeq(input, []byte{'\n'}) {

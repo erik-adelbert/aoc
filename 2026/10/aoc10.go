@@ -27,7 +27,7 @@ func main() {
 }
 
 func solve(input []byte) (int, int) {
-	mazes := bytes.Split(bytes.Trim(input, "\n"), []byte{'\n', '\n'})
+	mazes := bytes.Split(input, []byte{'\n', '\n'})
 	res := make([][2]int, len(mazes))
 
 	var wg sync.WaitGroup
