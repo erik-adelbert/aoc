@@ -70,15 +70,15 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
 | [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.10% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.89% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       1.00% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.69% |
-| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.19% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.06% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.18% |
-| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      19.61% |
-| [day 10](#day-10-icy-expanse-)               |     1389.6 |      61.27% |
-| **Total**                                    | **2268.0** | **100.00%** |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.92% |
+| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       1.02% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.76% |
+| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.28% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.17% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.38% |
+| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      20.15% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      60.21% |
+| **Total**                                    | **2207.4** | **100.00%** |
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -332,7 +332,7 @@ Today, I am a little bit disappointed. Neither I nor the sub can see any other w
 |    2 |  73 × 7 |     12 |   480 μs |
 |    3 |  41 × 9 |      5 |   189 μs |
 |    4 | 49 × 17 |      3 |   299 μs |
-|    5 | 97 × 49 |      2 | 1,108 μs |
+|    5 | 97 × 49 |      2 |   954 μs |
 
 And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 

@@ -36,9 +36,8 @@ func solve(input []byte) (int, int) {
 
 	// parallelize solving all but the last maze
 	for i, maze := range mazes[:last] {
-		board := parse(maze)
-
 		wg.Go(func() {
+			board := parse(maze)
 			p1, p2 := board.solve()
 			res[i] = [2]int{p1, p2}
 		})
@@ -46,7 +45,6 @@ func solve(input []byte) (int, int) {
 
 	// solve the last maze separately in the main goroutine
 	board := parse(mazes[last])
-
 	p1, p2 := board.solve()
 	res[last] = [2]int{p1, p2}
 
@@ -70,7 +68,7 @@ type puzzle struct {
 func parse(input []byte) puzzle {
 	const bufsz = 12
 
-	lines := bytes.Split(bytes.Trim(input, "\n"), []byte{'\n'})
+	lines := bytes.Split(input, []byte{'\n'})
 	width := len(lines[0])
 
 	stride := width + 2
@@ -220,6 +218,14 @@ func mkscs(a, b int, routes []route) scs {
 	return scs{a, b, w, left, right, make([]uint16, len(left.next)*w)}
 }
 
+// Passing the cache index keeps the hit path small enough to inline.
+func (s *scs) cached(a, b, i int) int {
+	if d := s.dist[i]; d != 0 {
+		return int(d - 1)
+	}
+	return s.remaining(a, b)
+}
+
 // Each tree's unique route to its shelter must occur in the shared moves.
 func (s *scs) remaining(a, b int) int {
 	i := a*s.w + b
@@ -235,9 +241,11 @@ func (s *scs) remaining(a, b int) int {
 	case b == s.right.goal:
 		d = s.left.dist[a]
 	case s.left.dir[a] == s.right.dir[b]:
-		d = 1 + s.remaining(s.left.next[a], s.right.next[b])
+		x, y := s.left.next[a], s.right.next[b]
+		d = 1 + s.cached(x, y, x*s.w+y)
 	default:
-		d = 1 + min(s.remaining(s.left.next[a], b), s.remaining(a, s.right.next[b]))
+		x, y := s.left.next[a], s.right.next[b]
+		d = 1 + min(s.cached(x, b, x*s.w+b), s.cached(a, y, a*s.w+y))
 	}
 
 	s.dist[i] = uint16(d + 1)
@@ -450,7 +458,7 @@ func search(left, right path, hint *scs) int {
 
 			best[id] = uint32(moves + 1)
 
-			q.push(state[int]{id, moves, moves + hint.remaining(x, y)})
+			q.push(state[int]{id, moves, moves + hint.cached(x, y, x*hint.w+y)})
 		}
 	}
 }

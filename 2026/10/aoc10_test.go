@@ -183,6 +183,19 @@ func TestSCSCacheSize(t *testing.T) {
 	}
 }
 
+func TestSCSCached(t *testing.T) {
+	left := route{next: []int{1, 2, 2}, dir: []byte{0, 1, 0}, dist: []int{2, 1, 0}, goal: 2}
+	right := route{next: []int{1, 1}, dir: []byte{1, 0}, dist: []int{1, 0}, goal: 1}
+	hint := mkscs(0, 1, []route{left, right})
+	for range 2 {
+		for _, tt := range []struct{ a, b, want int }{{0, 0, 2}, {1, 0, 1}, {2, 1, 0}} {
+			if got := hint.cached(tt.a, tt.b, tt.a*hint.w+tt.b); got != tt.want {
+				t.Fatalf("(%d, %d): got %d, want %d", tt.a, tt.b, got, tt.want)
+			}
+		}
+	}
+}
+
 func TestSharedMovesAgainstBFS(t *testing.T) {
 	random := rand.New(rand.NewSource(42))
 	checked := 0
