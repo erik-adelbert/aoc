@@ -44,7 +44,7 @@ func TestMerge(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := merge(tt.left, tt.right, nil); !slices.Equal(got, tt.want) {
+			if got := merge(nil, tt.left, tt.right); !slices.Equal(got, tt.want) {
 				t.Fatalf("got %v, want %v", got, tt.want)
 			}
 		})

@@ -117,7 +117,7 @@ func count(ops []op, bound, target int) int {
 			}
 		}
 
-		nxt = merge(skip, run, nxt)
+		nxt = merge(nxt, skip, run)
 		spans, nxt = nxt, spans
 	}
 
@@ -145,7 +145,7 @@ func add(spans []span, lo, hi, count int) []span {
 	return append(spans, span{lo, hi, count})
 }
 
-func merge(left, right, out []span) []span {
+func merge(out, left, right []span) []span {
 	l, r := 0, 0       // indices for spans
 	cur := math.MaxInt // current position in the merged spans
 
