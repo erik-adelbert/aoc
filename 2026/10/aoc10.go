@@ -71,28 +71,19 @@ func parse(input []byte) puzzle {
 	lines := bytes.Split(input, []byte{'\n'})
 	width := len(lines[0])
 
-	stride := width + 2
-
-	board := make([]byte, stride*(len(lines)+2))
-	for i := range board {
-		board[i] = '#'
-	}
-
+	board := make([]byte, 0, width*len(lines))
 	robots := make([]int, 0, bufsz)
 
-	for y, line := range lines {
+	for _, line := range lines {
 		for x, char := range line {
-			i := (y+1)*stride + x + 1
-
 			if char == '@' {
-				robots = append(robots, i)
+				robots = append(robots, len(board)+x)
 			}
-
-			board[i] = char
 		}
+		board = append(board, line...)
 	}
 
-	return puzzle{board: board, robot: robots, w: stride}
+	return puzzle{board: board, robot: robots, w: width}
 }
 
 func (p puzzle) solve() (int, int) {
@@ -149,8 +140,8 @@ func (p puzzle) paths() []path {
 			}
 		}
 
-		for _, cell := range cells {
-			index[cell] = 0
+		for _, c := range cells {
+			index[c] = 0
 		}
 
 		path.dist = make([]int, len(cells))
@@ -211,11 +202,11 @@ type scs struct {
 	dist  []uint16
 }
 
-func mkscs(a, b int, routes []route) scs {
+func newSCS(a, b int, routes []route) *scs {
 	left, right := routes[a], routes[b]
 	w := len(right.next)
 
-	return scs{a, b, w, left, right, make([]uint16, len(left.next)*w)}
+	return &scs{a, b, w, left, right, make([]uint16, len(left.next)*w)}
 }
 
 // Passing the cache index keeps the hit path small enough to inline.
@@ -223,6 +214,7 @@ func (s *scs) cached(a, b, i int) int {
 	if d := s.dist[i]; d != 0 {
 		return int(d - 1)
 	}
+
 	return s.remaining(a, b)
 }
 
@@ -265,18 +257,22 @@ type reverse struct {
 
 func reverseMoves(paths []path) [][][4]reverse {
 	tables := make([][][4]reverse, len(paths))
+
 	for i, path := range paths {
 		tables[i] = make([][4]reverse, len(path.next))
+
 		for pos, moves := range path.next {
 			for d := range 4 {
 				from := moves[(d+2)%4]
 				if from == pos {
 					from = -1
 				}
+
 				tables[i][pos][d] = reverse{from, moves[d] == pos}
 			}
 		}
 	}
+
 	return tables
 }
 
@@ -303,6 +299,7 @@ func dist(a, b int, paths []path, reverse [][][4]reverse, queue []int) (pair, []
 
 		for d := range 4 {
 			a, b := reverse[a][x][d], reverse[b][y][d]
+
 			if a.from >= 0 {
 				if b.from >= 0 {
 					prev := a.from*width + b.from
@@ -354,6 +351,7 @@ type queue[K any] []state[K]
 
 func (q *queue[K]) push(s state[K]) {
 	*q = append(*q, s)
+
 	for i := len(*q) - 1; i > 0; {
 		parent := (i - 1) / 2
 		if !(*q)[i].less((*q)[parent]) {
@@ -387,6 +385,7 @@ func (q *queue[K]) pop() state[K] {
 		(*q)[i], (*q)[a] = (*q)[a], (*q)[i]
 		i = a
 	}
+
 	return s
 }
 
@@ -475,22 +474,23 @@ func all(paths []path) int {
 	}
 
 	if len(paths) == 2 {
-		hint := mkscs(0, 1, routes)
-		return search(paths[0], paths[1], &hint)
+		hint := newSCS(0, 1, routes)
+		return search(paths[0], paths[1], hint)
 	}
 
 	pairs := make([]pair, 0, len(paths)*(len(paths)-1)/2)
+
 	var revs [][][4]reverse
 	if routes == nil {
 		revs = reverseMoves(paths)
 	}
 
-	var bounds []scs
+	var bounds []*scs
 	var scratch []int
 	for a := range paths {
 		for b := a + 1; b < len(paths); b++ {
 			if routes != nil {
-				bounds = append(bounds, mkscs(a, b, routes))
+				bounds = append(bounds, newSCS(a, b, routes))
 			} else {
 				var p pair
 				p, scratch = dist(a, b, paths, revs, scratch)
@@ -515,11 +515,12 @@ func all(paths []path) int {
 		}
 
 		for i := range bounds {
-			bound := &bounds[i]
+			bound := bounds[i]
 			a := binary.LittleEndian.Uint32(state[4*bound.a : 4*bound.a+4])
 			b := binary.LittleEndian.Uint32(state[4*bound.b : 4*bound.b+4])
 			best = max(best, bound.remaining(int(a), int(b)))
 		}
+
 		return best
 	}
 

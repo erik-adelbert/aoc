@@ -11,6 +11,18 @@ import (
 
 var result1, result2 int
 
+func bordered(input []byte) []byte {
+	lines := bytes.Split(bytes.TrimSuffix(input, []byte{'\n'}), []byte{'\n'})
+	wall := bytes.Repeat([]byte{'#'}, len(lines[0])+2)
+	result := append(bytes.Clone(wall), '\n')
+	for _, line := range lines {
+		result = append(result, '#')
+		result = append(result, line...)
+		result = append(result, '#', '\n')
+	}
+	return append(result, wall...)
+}
+
 func isTree(p path) bool {
 	edges := 0
 	for i, moves := range p.next {
@@ -56,14 +68,8 @@ func TestSolveSamples(t *testing.T) {
 	}
 }
 
-func TestSolveUnbordered(t *testing.T) {
-	if got, _ := parse([]byte("@S")).solve(); got != 1 {
-		t.Fatalf("got %d moves, want 1", got)
-	}
-}
-
 func TestPathsReuseIndex(t *testing.T) {
-	paths := parse([]byte("@..S\n@...\n")).paths()
+	paths := parse(bordered([]byte("@..S\n@...\n"))).paths()
 	for i, want := range []int{3, 4} {
 		if got := paths[i].dist[0]; got != want {
 			t.Errorf("robot %d: got distance %d, want %d", i+1, got, want)
@@ -72,14 +78,14 @@ func TestPathsReuseIndex(t *testing.T) {
 }
 
 func TestSolveSingleMaze(t *testing.T) {
-	part1, part2 := solve([]byte("@S#@S\n"))
+	part1, part2 := solve(bordered([]byte("@S#@S\n")))
 	if part1 != 2 || part2 != 1 {
 		t.Fatalf("got (%d, %d), want (2, 1)", part1, part2)
 	}
 }
 
 func TestSharedMovesWithCycles(t *testing.T) {
-	input := []byte("@..#@..#@..#@..\n...#...#...#...\n..S#..S#..S#..S\n")
+	input := bordered([]byte("@..#@..#@..#@..\n...#...#...#...\n..S#..S#..S#..S\n"))
 	part1, part2 := solve(input)
 	if part1 != 16 || part2 != 4 {
 		t.Fatalf("got (%d, %d), want (16, 4)", part1, part2)
@@ -95,7 +101,7 @@ func TestSharedMovesTwoRobots(t *testing.T) {
 		{"@..S#@..S", 3},
 	}
 	for _, tt := range tests {
-		p := parse([]byte(tt.input))
+		p := parse(bordered([]byte(tt.input)))
 		if _, got := p.solve(); got != tt.want {
 			t.Errorf("got %d shared moves, want %d", got, tt.want)
 		}
@@ -109,7 +115,7 @@ func TestPairDistAgainstBFS(t *testing.T) {
 	}
 	unreachable := 0
 	for _, input := range inputs {
-		paths := parse([]byte(input)).paths()
+		paths := parse(bordered([]byte(input))).paths()
 		pair, _ := dist(0, 1, paths, reverseMoves(paths), nil)
 		left, right := paths[0], paths[1]
 		for x := range left.next {
@@ -152,7 +158,7 @@ func TestPairDistAgainstBFS(t *testing.T) {
 }
 
 func TestPairQueueReuse(t *testing.T) {
-	paths := parse([]byte("@S..#@..S#@...S")).paths()
+	paths := parse(bordered([]byte("@S..#@..S#@...S"))).paths()
 	reverse := reverseMoves(paths)
 	var queue []int
 	for a := range paths {
@@ -175,7 +181,7 @@ func TestSCSCacheSize(t *testing.T) {
 	left := route{next: make([]int, n), dist: make([]int, n), goal: n - 1}
 	left.dist[0] = n - 1
 	right := route{next: []int{0}, dist: []int{0}}
-	hint := mkscs(0, 1, []route{left, right})
+	hint := newSCS(0, 1, []route{left, right})
 	for range 2 {
 		if got := hint.remaining(0, 0); got != n-1 {
 			t.Fatalf("route length %d: got %d, want %d", n, got, n-1)
@@ -186,7 +192,7 @@ func TestSCSCacheSize(t *testing.T) {
 func TestSCSCached(t *testing.T) {
 	left := route{next: []int{1, 2, 2}, dir: []byte{0, 1, 0}, dist: []int{2, 1, 0}, goal: 2}
 	right := route{next: []int{1, 1}, dir: []byte{1, 0}, dist: []int{1, 0}, goal: 1}
-	hint := mkscs(0, 1, []route{left, right})
+	hint := newSCS(0, 1, []route{left, right})
 	for range 2 {
 		for _, tt := range []struct{ a, b, want int }{{0, 0, 2}, {1, 0, 1}, {2, 1, 0}} {
 			if got := hint.cached(tt.a, tt.b, tt.a*hint.w+tt.b); got != tt.want {
@@ -213,7 +219,7 @@ func TestSharedMovesAgainstBFS(t *testing.T) {
 		}
 		grid[0], grid[22] = '@', '@'
 		grid[18], grid[4] = 'S', 'S'
-		p := parse(grid)
+		p := parse(bordered(grid))
 		type item struct {
 			pos  [2]int
 			dist int
@@ -312,7 +318,7 @@ func TestThreeRobotsAgainstBFS(t *testing.T) {
 		for _, x := range []int{0, 4, 8} {
 			grid[x], grid[24+x+2] = '@', 'S'
 		}
-		p := parse(grid)
+		p := parse(bordered(grid))
 		type item struct {
 			pos  [3]int
 			dist int
