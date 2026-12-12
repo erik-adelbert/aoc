@@ -69,16 +69,16 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | -------------------------------------------- | ---------: | ----------: |
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
-| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.10% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.92% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       1.03% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.77% |
-| [day 7](#day-7-lava-flows-)                  |       66.8 |       3.03% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.18% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.39% |
-| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      20.20% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      60.36% |
-| **Total**                                    | **2201.9** | **100.00%** |
+| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.11% |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.93% |
+| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       1.04% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.81% |
+| [day 7](#day-7-lava-flows-)                  |       66.8 |       3.08% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.24% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.50% |
+| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      19.05% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      61.22% |
+| **Total**                                    | **2170.8** | **100.00%** |
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -307,12 +307,12 @@ TL;DR the point is to first extend the seed to 64B and then to map both ends of 
 
 Today's puzzle is a pipe loop. For me, solving it was worth solving any 3 or 4 of the previous days' puzzles: It's a small project in itself. Solvers are not my forte: they're incredible pieces of sofware with many moving parts. My solution is inspired by [`u/paul_sb76`](https://www.reddit.com/r/adventofcode/s/2NRzPooPyp) comment.
 
-It builds a representation of the board and solves it in two phases:
+It builds a representation of the board with a one-cell wall border and solves it in two phases:
 
 - Local Deduction – Each unknown tile starts with six possible pipe shapes. Fixed tiles and board edges eliminate incompatible shapes. Newly fixed tiles propagate their constraints. The resulting board gives Part 1.
 - Trace Pairs – Each connected path of fixed tiles is represented by its two endpoints. If connecting two undecided tiles would join the endpoints of the same path prematurely, that connection is eliminated. Newly fixed tiles extend or join paths. This continues until the loop closes.
 
-The full solve takes about 444 μs on my input.
+The full solve takes about 414 μs on my input.
 
 **EDIT:** At first I tried a solution akin to [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one. It was able to achieve 500 μs while becoming really heavy. I wasn't satisfied and tried something simpler and I can see others went the [same way](https://www.reddit.com/r/adventofcode/s/wk8j9aFYxQ).
 

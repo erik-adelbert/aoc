@@ -35,9 +35,13 @@ func TestTracePairs(t *testing.T) {
 	// 	t.Fatal("expected trace-pair deduction to solve the puzzle")
 	// }
 	checkLoop(t, p)
-	for i, m := range p.masks {
-		if (p.known[i] && original[i] != m) || (!p.known[i] && m == 0) {
-			t.Fatalf("invalid tile %d", i)
+	for y := 1; y < p.h-1; y++ {
+		for x := 1; x < p.w-1; x++ {
+			i := y*p.w + x
+			m := p.masks[i]
+			if (p.known[i] && original[i] != m) || (!p.known[i] && m == 0) {
+				t.Fatalf("invalid tile %d", i)
+			}
 		}
 	}
 	if got := p.score(); got != 662985 {
@@ -73,12 +77,12 @@ func checkLoop(t *testing.T, p *puzzle) {
 		seen[i] = true
 		count++
 		e := commons[p.masks[i]]
-		for k, neighbor := range p.adj[i] {
-			j := int(neighbor)
+		for k, offset := range [4]int{-p.w, 1, p.w, -1} {
+			j := i + offset
 			if e&(1<<k) == 0 {
 				continue
 			}
-			if j < 0 || p.masks[j] == 0 || commons[p.masks[j]]&(1<<((k+2)%4)) == 0 {
+			if p.masks[j] == 0 || commons[p.masks[j]]&(1<<((k+2)%4)) == 0 {
 				t.Fatalf("broken connection at tile %d, direction %d", i, k)
 			}
 			stack = append(stack, j)

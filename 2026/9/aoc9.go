@@ -92,39 +92,20 @@ type puzzle struct {
 	w, h  int
 	masks []uint8
 	known []bool
-	adj   [][4]int32
 }
 
 func parse(input []byte) *puzzle {
 	lines := bytes.Split(bytes.TrimSpace(input), []byte{'\n'})
 
-	p := &puzzle{w: len(lines[0]), h: len(lines)}
+	p := &puzzle{w: len(lines[0]) + 2, h: len(lines) + 2}
 	n := p.w * p.h
 
 	p.masks = make([]uint8, n)
 	p.known = make([]bool, n)
-	p.adj = make([][4]int32, n)
 
 	for y, line := range lines {
 		for x, c := range line {
-			i := y*p.w + x
-			p.adj[i] = [4]int32{-1, -1, -1, -1}
-
-			if y > 0 {
-				p.adj[i][0] = int32(i - p.w)
-			}
-
-			if x+1 < p.w {
-				p.adj[i][1] = int32(i + 1)
-			}
-
-			if y+1 < p.h {
-				p.adj[i][2] = int32(i + p.w)
-			}
-
-			if x > 0 {
-				p.adj[i][3] = int32(i - 1)
-			}
+			i := (y+1)*p.w + x + 1
 
 			switch c {
 			case '.':
@@ -145,22 +126,34 @@ func parse(input []byte) *puzzle {
 
 func (p *puzzle) propagate() {
 	var todo []int
+	offsets := [4]int{-p.w, 1, p.w, -1}
 
-	for i, m := range p.masks {
-		if p.known[i] {
-			todo = append(todo, i)
-			continue
-		}
-
-		for k, neighbor := range p.adj[i] {
-			if neighbor < 0 {
-				m &= legal[k][0]
+	for y := 1; y < p.h-1; y++ {
+		for x := 1; x < p.w-1; x++ {
+			i := y*p.w + x
+			m := p.masks[i]
+			if p.known[i] {
+				todo = append(todo, i)
+				continue
 			}
-		}
 
-		p.masks[i] = m
-		if m&(m-1) == 0 {
-			todo = append(todo, i)
+			if y == 1 {
+				m &= legal[0][0]
+			}
+			if x == p.w-2 {
+				m &= legal[1][0]
+			}
+			if y == p.h-2 {
+				m &= legal[2][0]
+			}
+			if x == 1 {
+				m &= legal[3][0]
+			}
+
+			p.masks[i] = m
+			if m&(m-1) == 0 {
+				todo = append(todo, i)
+			}
 		}
 	}
 
@@ -168,12 +161,8 @@ func (p *puzzle) propagate() {
 		i := todo[len(todo)-1]
 		todo = todo[:len(todo)-1]
 
-		for k, neighbor := range p.adj[i] {
-			if neighbor < 0 {
-				continue
-			}
-
-			j := int(neighbor)
+		for k, offset := range offsets {
+			j := i + offset
 
 			m := p.masks[j]
 			if m == 0 || m&(m-1) == 0 {
@@ -192,6 +181,7 @@ func (p *puzzle) propagate() {
 
 func (p *puzzle) solve() {
 	n := len(p.masks)
+	offsets := [4]int{-p.w, 1, p.w, -1}
 	seen := make([]int, n)
 	for i := range seen {
 		seen[i] = -1
@@ -201,7 +191,7 @@ func (p *puzzle) solve() {
 		i, k := start, direction
 		for {
 			seen[i] = id
-			nxt := int(p.adj[i][k])
+			nxt := i + offsets[k]
 
 			m := p.masks[nxt]
 			if m&(m-1) != 0 {
@@ -252,12 +242,8 @@ func (p *puzzle) solve() {
 		mi := p.masks[i]
 
 		if mi&(mi-1) == 0 { // fixed tile
-			for k, neighbor := range p.adj[i] {
-				if neighbor < 0 {
-					continue
-				}
-
-				j := int(neighbor)
+			for k, offset := range offsets {
+				j := i + offset
 
 				old := p.masks[j]
 				if old == 0 || old&(old-1) == 0 {
@@ -273,7 +259,7 @@ func (p *puzzle) solve() {
 			for e := commons[mi]; e != 0; e &= e - 1 {
 				k := bits.TrailingZeros8(e)
 
-				j := int(p.adj[i][k])
+				j := i + offsets[k]
 
 				if seen[j] < 0 {
 					continue
@@ -302,13 +288,7 @@ func (p *puzzle) solve() {
 			}
 		} else { // undecided tile
 			for _, k := range [2]int{1, 2} {
-				neighbor := p.adj[i][k]
-
-				if neighbor < 0 {
-					continue
-				}
-
-				j := int(neighbor)
+				j := i + offsets[k]
 
 				mj := p.masks[j]
 				if mj == 0 || mj&(mj-1) == 0 {
@@ -318,8 +298,9 @@ func (p *puzzle) solve() {
 				matched := false
 
 			search:
-				for a, first := range p.adj[i] {
-					if a == k || first < 0 || seen[first] < 0 {
+				for a, offset := range offsets {
+					first := i + offset
+					if a == k || seen[first] < 0 {
 						continue
 					}
 
@@ -327,8 +308,9 @@ func (p *puzzle) solve() {
 						continue
 					}
 
-					for b, second := range p.adj[j] {
-						if b == (k+2)%4 || second < 0 || seen[second] != seen[first] {
+					for b, offset := range offsets {
+						second := j + offset
+						if b == (k+2)%4 || seen[second] != seen[first] {
 							continue
 						}
 
@@ -355,7 +337,7 @@ func (p *puzzle) solve() {
 func (p *puzzle) score() (n int) {
 	for i, m := range p.masks {
 		if m != 0 && m&(m-1) == 0 {
-			n += costs[bits.TrailingZeros8(m)] * (1 + i/p.w + 1000*(i%p.w))
+			n += costs[bits.TrailingZeros8(m)] * (i/p.w + 1000*(i%p.w-1))
 		}
 	}
 
