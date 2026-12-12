@@ -501,11 +501,6 @@ func all(paths []path) int {
 
 	heuristic := func(state []byte) int {
 		best := 0
-		for i, path := range paths {
-			pos := binary.LittleEndian.Uint32(state[4*i : 4*i+4])
-			best = max(best, path.dist[pos])
-		}
-
 		// Each pair's exact remaining distance is a lower bound for all robots.
 		for _, pair := range pairs {
 			a := binary.LittleEndian.Uint32(state[4*pair.a : 4*pair.a+4])
@@ -538,7 +533,18 @@ func all(paths []path) int {
 		}
 
 		if cur.cost == cur.moves {
-			return cur.moves
+			done := true
+			for i, path := range paths {
+				goal := uint32(path.goal)
+				if binary.LittleEndian.Uint32([]byte(cur.key[4*i:4*i+4])) != goal {
+					done = false
+					break
+				}
+			}
+
+			if done {
+				return cur.moves
+			}
 		}
 
 		for dir := range 4 {

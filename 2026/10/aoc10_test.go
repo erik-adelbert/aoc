@@ -84,6 +84,13 @@ func TestSolveSingleMaze(t *testing.T) {
 	}
 }
 
+func TestSolveSingleRobot(t *testing.T) {
+	part1, part2 := solve(bordered([]byte("@..S")))
+	if part1 != 3 || part2 != 3 {
+		t.Fatalf("got (%d, %d), want (3, 3)", part1, part2)
+	}
+}
+
 func TestSharedMovesWithCycles(t *testing.T) {
 	input := bordered([]byte("@..#@..#@..#@..\n...#...#...#...\n..S#..S#..S#..S\n"))
 	part1, part2 := solve(input)
