@@ -408,7 +408,7 @@ I also had plenty of highs: I wrote many great pieces this year, and my favorite
 
 My point stands: fast compiled languages perform similarly. It's no wonder my Go code is on par with—or even faster than—published fast Rust or C implementations.
 
-Finally, regarding LLMs, I've been using agents to help with performance metacoding tasks. What's different this year is that I dig deeper into the specifics of our inputs when profiling and testing my solutions. I don't write the tests myself—I only read them when they break. I create context-free tasks backed by ad-hoc tooling and one-shot scripts. I really like the results because the process feels fast and robust.
+Finally, regarding LLMs, I've been using agents to help with performance metacoding tasks (I do code myself). What's different this year is that I dig deeper into the specifics of our inputs when profiling and testing my solutions. I don't write the tests myself—I only read them when they break. I create context-free tasks backed by ad-hoc tooling and one-shot scripts. I really like the results because the process feels fast and robust.
 
 Many thanks to the AoC team!
 Happy coding!
