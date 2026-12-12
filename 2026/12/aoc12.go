@@ -12,7 +12,6 @@ package main
 
 import (
 	"bytes"
-	"container/heap"
 	"io"
 	"os"
 	"strconv"
@@ -81,7 +80,7 @@ func parse(input []byte) workshop {
 	return w
 }
 
-func shortest(w workshop, expansions int) int64 {
+func shortest(w workshop, expansions uint) int64 {
 	var cur [256]distances
 
 	res := make([]distances, len(w.names))
@@ -101,38 +100,30 @@ func shortest(w workshop, expansions int) int64 {
 	}
 
 	var paths [256]routes
-	var cached [256]bool
 
 	rebuild := true
 	// Room T is already recursive before the requested expansions.
-	for level := range expansions + 1 {
+	for level := uint(0); ; level++ {
 		if rebuild {
 			for _, name := range w.names {
 				wg.Go(func() {
-					paths[name], cached[name] = findRoutes(w.rooms[name].recursive, w.width, &cur)
+					paths[name] = findRoutes(w.rooms[name].recursive, w.width, &cur)
 				})
 			}
+
 			wg.Wait()
 			rebuild = false
 		}
 
 		if level == expansions {
-			if cached['T'] {
-				return paths['T'].expand(&cur)[left][right]
-			}
-
-			return expand(w.rooms['T'].recursive, w.width, &cur)[left][right]
+			return paths['T'].expand(&cur)[left][right]
 		}
 
 		var nxt [256]distances
 
 		for i, name := range w.names {
 			wg.Go(func() {
-				if cached[name] {
-					res[i] = paths[name].expand(&cur)
-				} else {
-					res[i] = expand(w.rooms[name].recursive, w.width, &cur)
-				}
+				res[i] = paths[name].expand(&cur)
 			})
 		}
 
@@ -152,8 +143,6 @@ func shortest(w workshop, expansions int) int64 {
 
 		cur = nxt
 	}
-
-	panic("unreachable")
 }
 
 func mundane(grid []byte, n int) distances {
@@ -230,9 +219,122 @@ func (r routes) expand(prev *[256]distances) distances {
 	return res
 }
 
+// The room graph is assumed to be acyclic.
+func findRoutes(tiles []byte, n int, base *[256]distances) routes {
+	// A tile can be represented by one node when it has at most one
+	// connected group containing multiple doors.
+	var masks [256]uint8
+	var seen [256]bool
+
+	for _, name := range tiles {
+		if seen[name] {
+			continue
+		}
+		seen[name] = true
+
+		d := base[name]
+		for a := range 4 {
+
+			var group uint8
+
+			for b := range 4 {
+				if d[a][b] >= 0 {
+					group |= 1 << b
+				}
+			}
+
+			if group&(group-1) != 0 {
+				if masks[name] != 0 && masks[name] != group {
+					return findRoutesByDoor(tiles, n, base)
+				}
+				masks[name] = group
+			}
+		}
+	}
+
+	doors := [4]int{n / 2, n/2*n + n - 1, (n-1)*n + n/2, n / 2 * n}
+
+	var res routes
+
+	parent := make([]int32, len(tiles))
+	todo := make([]uint16, 0, len(tiles))
+
+	steps := [4][2]int{{0, -1}, {1, 0}, {0, 1}, {-1, 0}}
+
+	for a, start := range doors {
+		for b := range 4 {
+			if a != b {
+				res[a][b].steps = -1
+			}
+		}
+
+		for i := range parent {
+			parent[i] = -1
+		}
+
+		parent[start] = int32(start)
+		todo = append(todo[:0], uint16(start))
+		for head := 0; head < len(todo); head++ {
+			i := int(todo[head])
+			x, y := i%n, i/n
+
+			for dir, step := range steps {
+				if masks[tiles[i]]&(1<<dir) == 0 {
+					continue
+				}
+
+				nx, ny := x+step[0], y+step[1]
+				if nx < 0 || nx >= n || ny < 0 || ny >= n {
+					continue
+				}
+
+				j := ny*n + nx
+				if masks[tiles[j]]&(1<<((dir+2)%4)) != 0 && parent[j] < 0 {
+					parent[j] = int32(i)
+					todo = append(todo, uint16(j))
+				}
+			}
+		}
+
+		startOpen := masks[tiles[start]]&(1<<a) != 0
+		for b, end := range doors {
+			if a == b || !startOpen || parent[end] < 0 || masks[tiles[end]]&(1<<b) == 0 {
+				continue
+			}
+
+			path := &res[a][b]
+			path.steps = 0
+
+			i, to := end, b
+			for i != start {
+				j := int(parent[i])
+				from := 0
+
+				switch j {
+				case i - n:
+					from = up
+				case i + 1:
+					from = right
+				case i + n:
+					from = down
+				case i - 1:
+					from = left
+				}
+
+				path.hops = append(path.hops, hop{tiles[i], byte(from), byte(to)})
+				path.steps++
+
+				i, to = j, (from+2)%4
+			}
+			path.hops = append(path.hops, hop{tiles[i], byte(a), byte(to)})
+		}
+	}
+
+	return res
+}
+
 // Each connected set of a child room's doors is represented by a component node.
-// The resulting graph is assumed to be acyclic.
-func findRoutes(tiles []byte, n int, base *[256]distances) (routes, bool) {
+func findRoutesByDoor(tiles []byte, n int, base *[256]distances) routes {
 	ndoor := 4 * n * n
 
 	graph := make([][4]uint16, 2*ndoor)
@@ -335,113 +437,7 @@ func findRoutes(tiles []byte, n int, base *[256]distances) (routes, bool) {
 		}
 	}
 
-	return res, true
-}
-
-type edge struct {
-	to   int
-	cost int64
-}
-
-type item struct {
-	node int
-	dist int64
-}
-
-type queue []item
-
-func (q queue) Len() int           { return len(q) }
-func (q queue) Less(i, j int) bool { return q[i].dist < q[j].dist }
-func (q queue) Swap(i, j int)      { q[i], q[j] = q[j], q[i] }
-func (q *queue) Push(x any)        { *q = append(*q, x.(item)) }
-func (q *queue) Pop() any {
-	old := *q
-	x := old[len(old)-1]
-	*q = old[:len(old)-1]
-	return x
-}
-
-// Large room graphs use this fallback when their indices do not fit in uint16.
-func expand(tiles []byte, n int, previous *[256]distances) distances {
-	graph := make([][]edge, 4*n*n)
-
-	node := func(x, y, direction int) int {
-		return (y*n+x)*4 + direction
-	}
-
-	connect := func(a, b int, cost int64) {
-		graph[a] = append(graph[a], edge{b, cost})
-		graph[b] = append(graph[b], edge{a, cost})
-	}
-
-	for y := range n {
-		for x := range n {
-			d := previous[tiles[y*n+x]]
-
-			for a := range 4 {
-				for b := a + 1; b < 4; b++ {
-					if d[a][b] >= 0 {
-						connect(node(x, y, a), node(x, y, b), d[a][b])
-					}
-				}
-			}
-
-			if x > 0 {
-				connect(node(x-1, y, right), node(x, y, left), 1)
-			}
-
-			if y > 0 {
-				connect(node(x, y-1, down), node(x, y, up), 1)
-			}
-		}
-	}
-
-	doors := [4]int{
-		node(n/2, 0, up),
-		node(n-1, n/2, right),
-		node(n/2, n-1, down),
-		node(0, n/2, left),
-	}
-
-	var res distances
-	for dir, start := range doors {
-		d := dijkstra(graph, start)
-
-		for other, end := range doors {
-			res[dir][other] = d[end]
-		}
-	}
-
 	return res
-}
-
-func dijkstra(graph [][]edge, start int) []int64 {
-	dists := make([]int64, len(graph))
-	for i := range dists {
-		dists[i] = -1
-	}
-
-	dists[start] = 0
-
-	q := queue{{start, 0}}
-	for q.Len() > 0 {
-		cur := heap.Pop(&q).(item)
-
-		if cur.dist != dists[cur.node] {
-			continue
-		}
-
-		for _, e := range graph[cur.node] {
-			nxt := cur.dist + e.cost
-
-			if dists[e.to] < 0 || nxt < dists[e.to] {
-				dists[e.to] = nxt
-				heap.Push(&q, item{e.to, nxt})
-			}
-		}
-	}
-
-	return dists
 }
 
 func print(a int64) {

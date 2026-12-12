@@ -72,17 +72,17 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | -------------------------------------------- | ---------: | ----------: |
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
-| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.08% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.74% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.82% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.22% |
-| [day 7](#day-7-lava-flows-)                  |       66.8 |       2.43% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.35% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       5.93% |
-| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      15.07% |
-| [day 12](#day-12-unfathomable-workshop-)     |      574.3 |      20.92% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      48.41% |
-| **Total**                                    | **2745.1** | **100.00%** |
+| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.09% |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.81% |
+| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.90% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.44% |
+| [day 7](#day-7-lava-flows-)                  |       66.8 |       2.67% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.68% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.51% |
+| [day 12](#day-12-unfathomable-workshop-)     |      331.4 |      13.24% |
+| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.53% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      53.11% |
+| **Total**                                    | **2502.2** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -385,7 +385,7 @@ I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the
   <a href="#summary"><img src="./images/workshop.jpeg" alt="Workshop" width="60%" /></a>
 </div>
 
-The solution summarizes each recursive room by the shortest distances between its four central doors. Unique routes in room graphs are found once and reused at each level. The solver relies on the input properties that these room graphs are acyclic, their indices fit in 16 bits, and discarded boundary doors cannot connect to another boundary door. Instead of running a generic Dijkstra in 20ms+, this specialized solution clocks in at 574 μs.
+The solution summarizes each recursive room by the shortest distances between its four central doors. For rooms with at most one connected group of doors, it searches a graph with one node per tile; other rooms use a door-level graph. Unique routes are found once and reused at each level. The solver relies on the input properties that these room graphs are acyclic, their indices fit in 16 bits, and discarded boundary doors cannot connect to another boundary door. The `solve` benchmark runs in about 330 μs.
 
 Let's declare mission complete!
 
