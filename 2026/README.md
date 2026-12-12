@@ -346,6 +346,8 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
 [Visualize the search](https://github.com/user-attachments/assets/4e3b3c01-cb75-4c07-8724-b4e16394e9bd)
 
+[Discover Micromouse racing](https://youtu.be/ZMQbHMgK2rw?si=z34MV_G7yPfPaEYg)
+
 [View the code](./10/aoc10.go)
 
 ## Day 11: [Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
@@ -364,7 +366,7 @@ The best way to illustrate the idea solving part2 is to run it by hand with the 
     - in `[460..507] x2`, the overlap, every number `n` can be reached from `n-48` or already there ex. `f(460) == 460 && f(412) == 460`
     - hence the 3-way split: `[-24799..459] x1` (run), `[460..507] x2` (run+skip), `[508..24847] x1` (skip)
 
-- we repeat for each operation in the input and then find the count for our target value. The code stores changes in counts at interval boundaries rather than the intervals themselves; summing the changes up to the target gives its count.
+- We then apply each operation in the input to the current set of spans and then find the count for our target value. The code stores changes in counts at interval boundaries rather than the intervals themselves; summing the changes up to the target gives its count.
 
 About the sum 22821: First of all, each operation either leaves an `x` unchanged or transforms it into `x + c` or `c - x`. In either case, the bound changes at most by `|c|`. Across all operations, that bound can therefore decrease by at most `Σ|c|`.
 To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
