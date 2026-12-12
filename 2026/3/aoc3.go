@@ -35,9 +35,6 @@ func solve(in []byte) (int, int) {
 	points := make([]point, 0, pointsz)
 
 	w := bytes.IndexByte(in, '\n')
-	if w < 0 {
-		return 0, 0
-	}
 
 	stride := w + 1
 	index := make([]int, 0, len(in)+1)

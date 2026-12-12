@@ -11,12 +11,12 @@
 package main
 
 import (
+	"bytes"
 	"io"
 	"math"
 	"os"
 	"slices"
 	"strconv"
-	"strings"
 )
 
 func main() {
@@ -27,9 +27,9 @@ func main() {
 }
 
 func solve(input []byte) (point, point) {
-	pts, rules := parse(string(input))
+	pts, rules := parse(input)
 
-	shovel, X := hash("SHOVEL"), hash("X")
+	shovel, X := hash([]byte("SHOVEL")), hash([]byte("X"))
 
 	points := make([]int, 0, len(pts))
 
@@ -145,12 +145,12 @@ type constraint struct {
 
 const datasz = 1024
 
-func parse(input string) ([]node, []constraint) {
+func parse(input []byte) ([]node, []constraint) {
 	index := make(map[uint32]int, datasz)
 	rules := make([]constraint, 0, datasz)
 	nodes := make([]node, 0, datasz)
 
-	intern := func(name string) int {
+	intern := func(name []byte) int {
 		id := hash(name)
 
 		if i, ok := index[id]; ok {
@@ -165,11 +165,11 @@ func parse(input string) ([]node, []constraint) {
 		return i
 	}
 
-	for line := range strings.SplitSeq(input[:len(input)-1], "\n") {
-		name, tail, _ := strings.Cut(line, " is ")
+	for line := range bytes.SplitSeq(input[:len(input)-1], []byte{'\n'}) {
+		name, tail, _ := bytes.Cut(line, []byte(" is "))
 		id := intern(name)
 
-		if xy, ok := strings.CutPrefix(tail, "at "); ok {
+		if xy, ok := bytes.CutPrefix(tail, []byte("at ")); ok {
 			x, y := coords(xy)
 			nodes[id].point = point{x: x, y: y, known: true}
 
@@ -178,13 +178,13 @@ func parse(input string) ([]node, []constraint) {
 
 		r := constraint{points: [3]int{id}}
 
-		if tail, ok := strings.CutPrefix(tail, "between "); ok {
-			left, right, _ := strings.Cut(tail, " and ")
+		if tail, ok := bytes.CutPrefix(tail, []byte("between ")); ok {
+			left, right, _ := bytes.Cut(tail, []byte(" and "))
 
 			r.kind = midConstraint
 			r.points[1], r.points[2] = intern(left), intern(right)
 		} else {
-			xy, src, _ := strings.Cut(tail, " from ")
+			xy, src, _ := bytes.Cut(tail, []byte(" from "))
 
 			x, y := coords(xy)
 
@@ -289,7 +289,7 @@ func gauss(basis []*equation, row *equation) {
 	}
 }
 
-func hash(name string) uint32 {
+func hash(name []byte) uint32 {
 	var id uint32
 
 	// five bits per letter preserve lexical order, with zero padding for short names
@@ -300,12 +300,12 @@ func hash(name string) uint32 {
 	return id
 }
 
-func coords(coords string) (int, int) {
-	x, y, _ := strings.Cut(coords, ",")
+func coords(coords []byte) (int, int) {
+	x, y, _ := bytes.Cut(coords, []byte{','})
 	return atoi(x), atoi(y)
 }
 
-func atoi(s string) int {
+func atoi(s []byte) int {
 	sign := 1
 
 	switch s[0] {

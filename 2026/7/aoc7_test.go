@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"io"
 	"math"
 	"os"
@@ -12,7 +13,7 @@ func TestHash(t *testing.T) {
 	names := []string{"A", "AA", "AAAAAA", "AAAAAB", "AAAAAZ", "AAAAB", "AAZ", "AB", "AZ", "B", "SHOVEL", "X", "Z", "ZZZZZZ"}
 	var previous uint32
 	for _, name := range names {
-		id := hash(name)
+		id := hash([]byte(name))
 		if id <= previous {
 			t.Errorf("hash(%q) = %d, not greater than %d", name, id, previous)
 		}
@@ -21,16 +22,17 @@ func TestHash(t *testing.T) {
 }
 
 func TestParse(t *testing.T) {
-	input := "B is +17,-161 from A\nD is between E and B\nA is at 10606,13707\nE is at 0,0\n" +
-		"F is +0,+0 from A\nG is between A and A\n"
+	input := []byte("B is +17,-161 from A\nD is between E and B\nA is at 10606,13707\nE is at 0,0\n" +
+		"F is +0,+0 from A\nG is between A and A\n")
+	original := bytes.Clone(input)
 	points, constraints := parse(input)
 	wantPoints := []node{
-		{id: hash("B")},
-		{id: hash("A"), point: point{x: 10606, y: 13707, known: true}},
-		{id: hash("D")},
-		{id: hash("E"), point: point{known: true}},
-		{id: hash("F")},
-		{id: hash("G")},
+		{id: hash([]byte("B"))},
+		{id: hash([]byte("A")), point: point{x: 10606, y: 13707, known: true}},
+		{id: hash([]byte("D"))},
+		{id: hash([]byte("E")), point: point{known: true}},
+		{id: hash([]byte("F"))},
+		{id: hash([]byte("G"))},
 	}
 	wantConstraints := []constraint{
 		{kind: offConstraint, points: [3]int{0, 1}, δx: 17, δy: -161},
@@ -41,6 +43,9 @@ func TestParse(t *testing.T) {
 	if !reflect.DeepEqual(points, wantPoints) || !reflect.DeepEqual(constraints, wantConstraints) {
 		t.Fatalf("parse = (%v, %v); want (%v, %v)", points, constraints, wantPoints, wantConstraints)
 	}
+	if !bytes.Equal(input, original) {
+		t.Fatal("parse modified its input")
+	}
 }
 
 func TestParseInput(t *testing.T) {
@@ -48,13 +53,13 @@ func TestParseInput(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	points, constraints := parse(string(input))
+	points, constraints := parse(input)
 	if len(constraints) != 670 {
 		t.Errorf("got %d constraints, want 670", len(constraints))
 	}
 	found := false
 	for _, p := range points {
-		if p.id == hash("SHOVEL") {
+		if p.id == hash([]byte("SHOVEL")) {
 			found = true
 			break
 		}

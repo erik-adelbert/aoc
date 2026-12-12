@@ -71,14 +71,14 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
 | [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.10% |
 | [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.92% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       1.02% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.76% |
-| [day 7](#day-7-lava-flows-)                  |       72.3 |       3.28% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.17% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.38% |
-| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      20.15% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      60.21% |
-| **Total**                                    | **2207.4** | **100.00%** |
+| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       1.03% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.77% |
+| [day 7](#day-7-lava-flows-)                  |       66.8 |       3.03% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.18% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.39% |
+| [day 9](#day-9-peaceful-parlor-)             |      444.7 |      20.20% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      60.36% |
+| **Total**                                    | **2201.9** | **100.00%** |
 
 Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -281,6 +281,8 @@ There may still be room for improvement in the parsing, but I'm happy with the 1
 With today's solution I've passed the 1K LoC (1192) milestone.
 
 **EDIT:** The code preallocates storage for the equations it runs in under 123 μs now. I have interned the point id to limit the map access new timing is 89.5 μs. I had a useless call in the core loop, now it clocks in at 72.3μs. The code exceeds my expectations, when composing a program that turns out like this one, I kinda have the privilege of seing it first.
+
+Byte-based parsing brings it to 66.8 μs.
 
 [View the code](./7/aoc7.go)
 
