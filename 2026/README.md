@@ -1,6 +1,6 @@
 # Summary
 
-This repository contains optimized solutions for Advent of Code 2026, implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and both puzzle parts.
+This repository contains optimized solutions for Advent of Code 2026, implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and all puzzle parts.
 
 
 <table align="center">
@@ -29,6 +29,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td><a href="#day-9-peaceful-parlor-"><img src="./images/board.png" alt="Day 9" width="80"/></a></td>
     <td><a href="#day-10-icy-expanse-"><img src="./images/mouse.png" alt="Day 10" width="80"/></a></td>
     <td><a href="#day-11-sprawling-warehouse-"><img src="./images/warehouse.png" alt="Day 11" width="80"/></a></td>
+    <td><a href="#day-12-unfathomable-workshop-"><img src="./images/workshop.jpeg" alt="Day 12" width="80"/></a></td>
   </tr>
   <tr>
     <td align="center">Day 1</td>
@@ -42,6 +43,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
     <td align="center">Day 9</td>
     <td align="center">Day 10</td>
     <td align="center">Day 11</td>
+    <td align="center">Day 12</td>
   </tr>
 </table>
 
@@ -58,6 +60,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 9:](#day-9-peaceful-parlor-) Peaceful Parlor
 - [Day 10:](#day-10-icy-expanse-) Icy Expanse
 - [Day 11:](#day-11-sprawling-warehouse-) Sprawling Warehouse
+- [Day 12:](#day-12-unfathomable-workshop-) Unfathomable Workshop
 
 ## Timings [↑](#summary)
 
@@ -69,18 +72,19 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | -------------------------------------------- | ---------: | ----------: |
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
-| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.11% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.93% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       1.04% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.81% |
-| [day 7](#day-7-lava-flows-)                  |       66.8 |       3.08% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       4.24% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       7.50% |
-| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      19.05% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      61.22% |
-| **Total**                                    | **2170.8** | **100.00%** |
+| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.08% |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.74% |
+| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.82% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.22% |
+| [day 7](#day-7-lava-flows-)                  |       66.8 |       2.43% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.35% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       5.93% |
+| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      15.07% |
+| [day 12](#day-12-unfathomable-workshop-)     |      574.3 |      20.92% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      48.41% |
+| **Total**                                    | **2745.1** | **100.00%** |
 
-Go benchmark for input parsing and part1&2 in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
+Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
 ## Installation and benchmark [↑](#summary)
 
@@ -374,3 +378,34 @@ To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
 I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the first to have published this solution. And I can see `u/maneatingape` beat me to the speedup.
 
 [View the code](./11/aoc11.go)
+
+## Day 12: [Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
+
+<div align="center">
+  <a href="#summary"><img src="./images/workshop.jpeg" alt="Workshop" width="60%" /></a>
+</div>
+
+The solution summarizes each recursive room by the shortest distances between its four central doors. Unique routes in room graphs are found once and reused at each level. The solver relies on the input properties that these room graphs are acyclic, their indices fit in 16 bits, and discarded boundary doors cannot connect to another boundary door. Instead of running a generic Dijkstra in 20ms+, this specialized solution clocks in at 574 μs.
+
+Let's declare mission complete!
+
+[View the code](./12/aoc12.go)
+
+## How was it? [↑](#summary)
+
+<div align="center">
+  <a href="#summary"><img src="./images/bullet.jpeg" alt="Bullet Train" width="60%" /></a>
+</div>
+
+This edition is over! It was fantastic.
+
+I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal).
+
+I also had plenty of highs: I wrote many great pieces this year, and my favorite is Day 7. My Day 10 solution is a solid program with plenty of efficient enhancements. It's pretty rare to build a program that does something meaningful in about 250 ns, and Day 2 is proof I had fun that day.
+
+My point stands: fast compiled languages perform similarly. It's no wonder my Go code is on par with—or even faster than—published fast Rust or C implementations.
+
+Finally, regarding LLMs, I've been using agents to help with performance metacoding tasks. What's different this year is that I dig deeper into the specifics of our inputs when profiling and testing my solutions. I don't write the tests myself—I only read them when they break. I create context-free tasks backed by ad-hoc tooling and one-shot scripts. I really like the results because the process feels fast and robust.
+
+Many thanks to the AoC team!
+Happy coding!
