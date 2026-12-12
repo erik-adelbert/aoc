@@ -412,3 +412,8 @@ Finally, regarding LLMs, I've been using agents to help with performance metacod
 
 Many thanks to the AoC team!
 Happy coding!
+
+<br>
+<div align="center">
+  <a href="#summary"><img src="./images/calendar.png" alt="Calendar" width="60%" /></a>
+</div>
