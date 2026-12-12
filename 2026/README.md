@@ -53,14 +53,17 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 2:](#day-2-fulminating-farmland-) Fulminating Farmland
 - [Day 3:](#day-3-foggy-forest-) Foggy Forest
 - [Day 4:](#day-4-perilous-pier-) Perilous Pier
+- [How is it going?](#how-is-it-going-)
 - [Day 5:](#day-5-rhythmic-factory-) Rhythmic Factory
 - [Day 6:](#day-6-obscured-airfield-) Obscured Airfield
+- [On the 6th day](#on-the-6th-day)
 - [Day 7:](#day-7-lava-flows-) Lava Flows
 - [Day 8:](#day-8-word-pass-) Word Pass
 - [Day 9:](#day-9-peaceful-parlor-) Peaceful Parlor
 - [Day 10:](#day-10-icy-expanse-) Icy Expanse
 - [Day 11:](#day-11-sprawling-warehouse-) Sprawling Warehouse
 - [Day 12:](#day-12-unfathomable-workshop-) Unfathomable Workshop
+- [How was it?](#how-was-it-)
 
 ## Timings [↑](#summary)
 

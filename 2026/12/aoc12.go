@@ -103,7 +103,8 @@ func shortest(w workshop, expansions uint) int64 {
 
 	rebuild := true
 	// Room T is already recursive before the requested expansions.
-	for level := uint(0); ; level++ {
+	var level uint
+	for {
 		if rebuild {
 			for _, name := range w.names {
 				wg.Go(func() {
@@ -142,6 +143,7 @@ func shortest(w workshop, expansions uint) int64 {
 		}
 
 		cur = nxt
+		level++
 	}
 }
 
