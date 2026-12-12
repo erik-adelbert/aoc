@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72">
+  <rect x="1" y="1" width="62" height="70" rx="6" fill="#fff" stroke="#bbb" stroke-width="2"/>
+  <path d="M7 2h50a5 5 0 0 1 5 5v17H2V7a5 5 0 0 1 5-5" fill="#b83131"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle"><text x="32" y="18" font-size="13" fill="#fff">DEC</text><text x="32" y="59" font-size="34" font-weight="bold" fill="#222">9</text></g>
+</svg>

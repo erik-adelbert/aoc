@@ -18,32 +18,21 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 <table>
   <tr>
-    <td><a href="#day-1-dusty-shed-"><img src="./images/trainshed.png" alt="Day 1" width="80"/></a></td>
-    <td><a href="#day-2-fulminating-farmland-"><img src="./images/gps.png" alt="Day 2" width="80"/></a></td>
-    <td><a href="#day-3-foggy-forest-"><img src="./images/forest.png" alt="Day 3" width="80"/></a></td>
-    <td><a href="#day-4-perilous-pier-"><img src="./images/aoc4.png" alt="Day 4" width="60"/></a></td>
-    <td><a href="#day-5-rhythmic-factory-"><img src="./images/microwave.png" alt="Day 5" width="80"/></a></td>
-    <td><a href="#day-6-obscured-airfield-"><img src="./images/mosaic.png" alt="Day 6" width="80"/></a></td>
-    <td><a href="#day-7-lava-flows-"><img src="./images/lava.png" alt="Day 7" width="80"/></a></td>
-    <td><a href="#day-8-word-pass-"><img src="./images/robot.png" alt="Day 8" width="80"/></a></td>
-    <td><a href="#day-9-peaceful-parlor-"><img src="./images/board.png" alt="Day 9" width="80"/></a></td>
-    <td><a href="#day-10-icy-expanse-"><img src="./images/mouse.png" alt="Day 10" width="80"/></a></td>
-    <td><a href="#day-11-sprawling-warehouse-"><img src="./images/warehouse.png" alt="Day 11" width="80"/></a></td>
-    <td><a href="#day-12-unfathomable-workshop-"><img src="./images/workshop.jpeg" alt="Day 12" width="80"/></a></td>
-  </tr>
-  <tr>
-    <td align="center">Day 1</td>
-    <td align="center">Day 2</td>
-    <td align="center">Day 3</td>
-    <td align="center">Day 4</td>
-    <td align="center">Day 5</td>
-    <td align="center">Day 6</td>
-    <td align="center">Day 7</td>
-    <td align="center">Day 8</td>
-    <td align="center">Day 9</td>
-    <td align="center">Day 10</td>
-    <td align="center">Day 11</td>
-    <td align="center">Day 12</td>
+    <td><a href="#day-1-dusty-shed-"><img src="./images/day-1.svg" alt="December 1" width="48"/></a></td>
+    <td><a href="#day-2-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a></td>
+    <td><a href="#day-3-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a></td>
+    <td><a href="#day-4-perilous-pier-"><img src="./images/day-4.svg" alt="December 4" width="48"/></a></td>
+    <td><a href="#how-is-it-going-"><img src="./images/settings.svg" alt="How is it going?" width="48"/></a></td>
+    <td><a href="#day-5-rhythmic-factory-"><img src="./images/day-5.svg" alt="December 5" width="48"/></a></td>
+    <td><a href="#day-6-obscured-airfield-"><img src="./images/day-6.svg" alt="December 6" width="48"/></a></td>
+    <td><a href="#on-the-6th-day"><img src="./images/settings.svg" alt="On the 6th day" width="48"/></a></td>
+    <td><a href="#day-7-lava-flows-"><img src="./images/day-7.svg" alt="December 7" width="48"/></a></td>
+    <td><a href="#day-8-word-pass-"><img src="./images/day-8.svg" alt="December 8" width="48"/></a></td>
+    <td><a href="#day-9-peaceful-parlor-"><img src="./images/day-9.svg" alt="December 9" width="48"/></a></td>
+    <td><a href="#day-10-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a></td>
+    <td><a href="#day-11-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a></td>
+    <td><a href="#day-12-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a></td>
+    <td><a href="#how-was-it-"><img src="./images/finish.svg" alt="How was it?" width="48"/></a></td>
   </tr>
 </table>
 
@@ -103,11 +92,9 @@ Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.
 9. `$ make cyclo` to measure Go source complexity, excluding tests
 10. explore the other `Makefile` goals
 
-## Day 1: [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
+<a id="day-1-dusty-shed-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/trainshed.png" alt="" width="60%" /></a>
-</div>
+## <img src="./images/day-1.svg" alt="December 1" width="32" /> [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
 Hi everyone!
 
@@ -121,11 +108,9 @@ Happy coding!
 
 [View the code](./1/aoc1.go)
 
-## Day 2: [Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
+<a id="day-2-fulminating-farmland-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/gps.png" alt="" width="60%" /></a>
-</div>
+## <img src="./images/day-2.svg" alt="December 2" width="32" /> [Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
 
 Today's solution runs in under **280ns**! It uses a bitset, a lookup table and loop unrolling, which gives it the extra boost needed to jump ahead of the runtime pack.
 
@@ -160,11 +145,9 @@ func solve(in []byte) (int, int) {
 
 [View the code](./2/aoc2.go)
 
-## Day 3: [Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
+<a id="day-3-foggy-forest-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/forest.png" alt="" width="60%" /></a>
-</div>
+## <img src="./images/day-3.svg" alt="December 3" width="32" /> [Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
@@ -174,11 +157,9 @@ With row-index pruning, a local benchmark measured 162–165 μs.
 
 [View the code](./3/aoc3.go)
 
-## Day 4: [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
+<a id="day-4-perilous-pier-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/aoc4.png" alt="" width="40%" /></a>
-</div>
+## <img src="./images/day-4.svg" alt="December 4" width="32" /> [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
 We are tasked with finding the shortest period with wildcards for various patterns. As of yesterday, I brute-forced the search: for each candidate period k, the program checks whether characters at positions with the same remainder modulo k are compatible.
 
@@ -194,11 +175,9 @@ checking the rest of each congruence class.
 
 [View the code](./4/aoc4.go)
 
-## How is it going? [↑](#summary)
+<a id="how-is-it-going-"></a>
 
-<div align="center">
-  <img src="./images/letterman.png" alt="" width="60%" />
-</div>
+## <img src="./images/settings.svg" alt="System settings" width="32" /> How is it going? [↑](#summary)
 
 Every year, as we work through the challenges, we discover a common technical thread running throughout the journey: a recurring data structure, a programming technique, or some clever trick that can make your day.
 
@@ -216,12 +195,14 @@ There's an invisible Easter egg in Day 6: You have to print it, otherwise it'll 
 On day 7 we use the Gaussian elimination technique, and on day 8 the triangular number formula — which, although it doesn't bear the name, is also connected to Karl Gauss.
 
 </details>
-
-## Day 5: [Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
-
 <div align="center">
-  <a href="#summary"><img src="./images/microwave.png" alt="" width="60%" /></a>
+  <img src="./images/aoc4.png" alt="" width="40%" />
 </div>
+
+
+<a id="day-5-rhythmic-factory-"></a>
+
+## <img src="./images/day-5.svg" alt="December 5" width="32" /> [Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
 
 This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. The transitions are precomputed, then a single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
 
@@ -229,11 +210,9 @@ Precomputation and search take O(VB) time and O(VB) space, where B is the number
 
 [View the code](./5/aoc5.go)
 
-## Day 6: [Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
+<a id="day-6-obscured-airfield-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/mosaic.png" alt="" width="60%" /></a>
-</div>
+## <img src="./images/day-6.svg" alt="December 6" width="32" /> [Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
 
 I’m in awe. Today's challenge is fantastic! The solution is akin to a jigsaw puzzle-solving strategy. First it finds a corner (two neighbors), follows the boundary to an adjacent corner, then fills the grid row by row. The center is the middle cell; the three anchors orient and translate the grid coordinates.
 
@@ -245,7 +224,9 @@ I have been asked about the vector math in the solution: it uses [Cramer's rule]
 
 [View the code](./6/aoc6.go)
 
-## On the 6th day
+<a id="on-the-6th-day"></a>
+
+## <img src="./images/settings.svg" alt="System settings" width="32" /> On the 6th day [↑](#summary)
 
 Surely, this year my collection is more about achieving the smallest runtime than anything else. I believe studying these solutions will benefit the most for fairly experienced coders.
 
@@ -272,11 +253,9 @@ Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking goo
 Average: 4.96
 ```
 
-## Day 7: [Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
+<a id="day-7-lava-flows-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/lava.png" alt="" width="60%" /></a>
-</div>
+## <img src="./images/day-7.svg" alt="December 7" width="32" /> [Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
 
 As many coders have noticed, the problem describes a system of linear equations that we are tasked with [solving for two variables](https://youtu.be/4_J2EsfVAv0). Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as say a big.Rat one.
 
@@ -293,11 +272,9 @@ Byte-based parsing brings it to 66.8 μs.
 
 [View the code](./7/aoc7.go)
 
-## Day 8: [Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
+<a id="day-8-word-pass-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/robot.png" alt="" width="60%" /></a>
-</div>
+## <img src="./images/day-8.svg" alt="December 8" width="32" /> [Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
 
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
 
@@ -306,11 +283,9 @@ TL;DR the point is to first extend the seed to 64B and then to map both ends of 
 
 [View the code](./8/aoc8.go)
 
-## Day 9: [Peaceful Parlor](https://adventofcode.com/2026/day/9) [↑](#summary)
+<a id="day-9-peaceful-parlor-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/board.png" alt="The solved board" width="60%" /></a>
-</div>
+## <img src="./images/day-9.svg" alt="December 9" width="32" /> [Peaceful Parlor](https://adventofcode.com/2026/day/9) [↑](#summary)
 
 Today's puzzle is a pipe loop. For me, solving it was worth solving any 3 or 4 of the previous days' puzzles: It's a small project in itself. Solvers are not my forte: they're incredible pieces of sofware with many moving parts. My solution is inspired by [`u/paul_sb76`](https://www.reddit.com/r/adventofcode/s/2NRzPooPyp) comment.
 
@@ -323,15 +298,15 @@ The full solve takes about 414 μs on my input.
 
 **EDIT:** At first I tried a solution akin to [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one. It was able to achieve 500 μs while becoming really heavy. I wasn't satisfied and tried something simpler and I can see others went the [same way](https://www.reddit.com/r/adventofcode/s/wk8j9aFYxQ).
 
+<div align="center">
+  <img src="./images/pipe.png" alt="" width="40%" />
+</div>
+
 [View the code](./9/aoc9.go)
 
-## Day 10: [Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
+<a id="day-10-icy-expanse-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/mouse.png" alt="Green Giant micromouse robot" width="60%" /></a>
-  <br>
-  <small><a href="https://commons.wikimedia.org/wiki/File:Micromouse_Green_Giant_V1.3.jpg">Green Giant V1.3</a> by <a href="http://greenye.net/">Luzhou Ye</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
-</div>
+## <img src="./images/day-10.svg" alt="December 10" width="32" /> [Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
 
 Today, I am a little bit disappointed. Neither I nor the sub can see any other way than BFS (part 1) and A* (part 2). I have given a lot to this solution, and a runtime of 1.4 ms should feel fantastic, but I was secretly hoping to have all my programs running in under a millisecond this year. It is what it is, and here's what I have:
 
@@ -353,15 +328,19 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
 [Visualize the search](https://github.com/user-attachments/assets/4e3b3c01-cb75-4c07-8724-b4e16394e9bd)
 
+<div align="center">
+  <img src="./images/mouse.png" alt="Green Giant micromouse robot" width="40%" />
+  <br>
+  <small><a href="https://commons.wikimedia.org/wiki/File:Micromouse_Green_Giant_V1.3.jpg">Green Giant V1.3</a> by <a href="http://greenye.net/">Luzhou Ye</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+</div>
+
 [Discover Micromouse racing](https://youtu.be/ZMQbHMgK2rw?si=z34MV_G7yPfPaEYg)
 
 [View the code](./10/aoc10.go)
 
-## Day 11: [Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
+<a id="day-11-sprawling-warehouse-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/warehouse.png" alt="" width="60%" /></a>
-</div>
+## <img src="./images/day-11.svg" alt="December 11" width="32" /> [Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
 
 The best way to illustrate the idea solving part2 is to run it by hand with the first command of today's sample:
 
@@ -382,11 +361,9 @@ I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the
 
 [View the code](./11/aoc11.go)
 
-## Day 12: [Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
+<a id="day-12-unfathomable-workshop-"></a>
 
-<div align="center">
-  <a href="#summary"><img src="./images/workshop.jpeg" alt="Workshop" width="60%" /></a>
-</div>
+## <img src="./images/day-12.svg" alt="December 12" width="32" /> [Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
 
 The solution summarizes each recursive room by the shortest distances between its four central doors. For rooms with at most one connected group of doors, it searches a graph with one node per tile; other rooms use a door-level graph. Unique routes are found once and reused at each level. The solver relies on the input properties that these room graphs are acyclic, their indices fit in 16 bits, and discarded boundary doors cannot connect to another boundary door. The `solve` benchmark runs in about 330 μs.
 
@@ -394,10 +371,12 @@ Let's declare mission complete!
 
 [View the code](./12/aoc12.go)
 
-## How was it? [↑](#summary)
+<a id="how-was-it-"></a>
+
+## <img src="./images/finish.svg" alt="Racing finish flag" width="32" /> How was it? [↑](#summary)
 
 <div align="center">
-  <a href="#summary"><img src="./images/bullet.jpeg" alt="Bullet Train" width="60%" /></a>
+  <img src="./images/bullet.png" alt="" width="60%" />
 </div>
 
 This edition is over! It was fantastic.
