@@ -385,9 +385,19 @@ I found the last few days of this year's edition pretty rough, and I was disappo
 
 I also had plenty of highs: I wrote many great pieces this year, and my favorite is Day 7. My Day 10 solution is a solid program with plenty of efficient enhancements. It's pretty rare to build a program that does something meaningful in about 250 ns, and Day 2 is proof I had fun that day.
 
-My point stands: fast compiled languages perform similarly. It's no wonder my Go code is on par with—or even faster than—published fast Rust or C implementations.
+My point stands: At the scale of AoC (and even broadly) fast compiled languages perform similarly. It's no wonder my Go code is on par with—or even faster than—published fast Rust or C implementations. Just take the GC example: It's Go that depends on the GC for various (robust) design choices, not the hot-path of any program implemented with It.
 
-Finally, regarding LLMs, I've been using agents to help with performance metacoding tasks (I do code myself). What's different this year is that I dig deeper into the specifics of our inputs when profiling and testing my solutions. I don't write the tests myself—I only read them when they break. I create context-free tasks backed by ad-hoc tooling and one-shot scripts. I really like the results because the process feels fast and robust.
+Finally, regarding LLMs: I've been using agents to help with performance metacoding tasks this year. What's different is that I dig deeper into the specifics of our inputs when profiling and testing my solutions without wearing myself out. Here is what I found **in the context of AoC**:
+
+I don't write the unit tests myself (I never did for AoC)—I only read them when they break to narrow my understanding of what I'm actually doing. I've found that unit tests are the perfect spot for LLMs to store useful progress as code in between sessions. Doing so also keeps the generative craziness outside of the solution code: I don't care if the test file is 10k LoC or named in Klingon.
+
+Although they sometimes sneak in suggestions of their own, LLMs do not code the solution unsupervised—I do, and yes, mostly hand-typed. I'm also using smart autocompletion, which lets me confidently go for more (lookup) depth in the source code.
+
+During optimization/tuning of the solution, I create context-free profiling/testing/data analysis tasks backed by ad-hoc tooling and/or generated one-shot scripts, and ask for pre-digested reports. This is where LLMs shine: it's easy for them, and it really takes the load off me and enhances what I can do in a single session.
+
+I don't have to prompt a lot, and I don't need to crunch a lot of tokens. Usually, copy-pasting a failed test error message will be correctly interpreted in the context of the session and produce in return a useful artefact based on the current set of scripts—whether it's a browser with an interactive sampled profile, a table summarizing benchmark times, or even a disassembled section of source.
+
+The one thing really different from work is that I don't debug much or at all; I mean, inputs are designed to be straightforwardly solvable. Getting a reference implementation right the first time is not so difficult anymore (smart completion again) and usually faster than prompting. I really like the results because the process feels fast and robust.
 
 Many thanks to the AoC team!
 Happy coding!
