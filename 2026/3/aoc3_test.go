@@ -10,12 +10,15 @@ import (
 )
 
 func TestSolveParallel(t *testing.T) {
-	previous := runtime.GOMAXPROCS(4)
+	previous := runtime.GOMAXPROCS(0)
 	defer runtime.GOMAXPROCS(previous)
 
 	grid := []byte(strings.Repeat(strings.Repeat("#", 16)+"\n", 16))
-	if aligned, total := solve(grid); aligned != 1240 || total != 5440 {
-		t.Fatalf("solve() = (%d, %d), want (1240, 5440)", aligned, total)
+	for _, procs := range []int{1, 4, 6, 10} {
+		runtime.GOMAXPROCS(procs)
+		if aligned, total := solve(grid); aligned != 1240 || total != 5440 {
+			t.Fatalf("GOMAXPROCS=%d: solve() = (%d, %d), want (1240, 5440)", procs, aligned, total)
+		}
 	}
 }
 

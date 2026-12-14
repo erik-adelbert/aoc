@@ -66,15 +66,15 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
 | [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.09% |
 | [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.83% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.92% |
+| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.93% |
 | [day 4](#day-4-perilous-pier-)               |       61.0 |       2.50% |
 | [day 7](#day-7-lava-flows-)                  |       64.9 |       2.66% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.76% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.66% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.77% |
+| [day 3](#day-3-foggy-forest-)                |      162.0 |       6.63% |
 | [day 12](#day-12-unfathomable-workshop-)     |      274.9 |      11.25% |
-| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.92% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      54.38% |
-| **Total**                                    | **2443.8** | **100.00%** |
+| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.93% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      54.40% |
+| **Total**                                    | **2443.0** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -399,7 +399,7 @@ Although they sometimes sneak in suggestions of their own, LLMs do not code the 
 
 During optimization/tuning of the solution, I create context-free profiling/testing/data analysis tasks backed by ad-hoc tooling and/or generated one-shot scripts, and ask for pre-digested reports. This is where LLMs shine: it's easy for them, and it really takes the load off me and enhances what I can do in a single session.
 
-I don't have to prompt a lot, and I don't need to crunch a lot of tokens. Usually, copy-pasting a failed test error message will be correctly interpreted in the context of the session and produce in return a useful artefact based on the current set of scripts—whether it's a browser with an interactive sampled profile, a table summarizing benchmark times, or even a disassembled section of source.
+I don't have to prompt a lot, and I don't need to crunch a lot of tokens. Usually, copy-pasting a failed test error message will be correctly interpreted in the context of the session and produce in return a useful artifact based on the current set of scripts—whether it's a browser with an interactive sampled profile, a table summarizing benchmark times, or even a disassembled section of source.
 
 The one thing really different from work is that I don't debug much or at all; I mean, inputs are designed to be straightforwardly solvable. Getting a reference implementation right the first time is not so difficult anymore (smart completion again) and usually faster than prompting. I really like the results because the process feels fast and robust.
 

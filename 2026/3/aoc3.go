@@ -94,9 +94,9 @@ func solve(in []byte) (int, int) {
 
 	type counts struct{ nalign, nsquare int }
 
-	nwork := runtime.GOMAXPROCS(0)
+	nworker := min(6, runtime.GOMAXPROCS(0))
 
-	res := make([]counts, nwork)
+	res := make([]counts, nworker)
 
 	const chksz = 4
 
@@ -124,12 +124,12 @@ func solve(in []byte) (int, int) {
 	var wg sync.WaitGroup
 
 	// map
-	for id := range nwork - 1 {
+	for id := range nworker - 1 {
 		wg.Go(func() {
 			chunker(id)
 		})
 	}
-	chunker(nwork - 1) // run the last chunk in the main goroutine
+	chunker(nworker - 1) // run the last chunk in the main goroutine
 
 	wg.Wait()
 
