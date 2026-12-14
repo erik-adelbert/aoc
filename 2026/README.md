@@ -16,25 +16,23 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 ## Quick Navigation
 
-<table>
-  <tr>
-    <td><a href="#-dusty-shed-"><img src="./images/day-1.svg" alt="December 1" width="48"/></a></td>
-    <td><a href="#-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a></td>
-    <td><a href="#-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a></td>
-    <td><a href="#-perilous-pier-"><img src="./images/day-4.svg" alt="December 4" width="48"/></a></td>
-    <td><a href="#how-is-it-going-"><img src="./images/settings.svg" alt="How is it going?" width="48"/></a></td>
-    <td><a href="#-rhythmic-factory-"><img src="./images/day-5.svg" alt="December 5" width="48"/></a></td>
-    <td><a href="#-obscured-airfield-"><img src="./images/day-6.svg" alt="December 6" width="48"/></a></td>
-    <td><a href="#on-the-6th-day"><img src="./images/settings.svg" alt="On the 6th day" width="48"/></a></td>
-    <td><a href="#-lava-flows-"><img src="./images/day-7.svg" alt="December 7" width="48"/></a></td>
-    <td><a href="#-word-pass-"><img src="./images/day-8.svg" alt="December 8" width="48"/></a></td>
-    <td><a href="#-peaceful-parlor-"><img src="./images/day-9.svg" alt="December 9" width="48"/></a></td>
-    <td><a href="#-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a></td>
-    <td><a href="#-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a></td>
-    <td><a href="#-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a></td>
-    <td><a href="#how-was-it-"><img src="./images/finish.svg" alt="How was it?" width="48"/></a></td>
-  </tr>
-</table>
+<p>
+  <a href="#-dusty-shed-"><img src="./images/day-1.svg" alt="December 1" width="48"/></a>
+  <a href="#-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a>
+  <a href="#-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a>
+  <a href="#-perilous-pier-"><img src="./images/day-4.svg" alt="December 4" width="48"/></a>
+  <a href="#how-is-it-going-"><img src="./images/settings.svg" alt="How is it going?" width="48"/></a>
+  <a href="#-rhythmic-factory-"><img src="./images/day-5.svg" alt="December 5" width="48"/></a>
+  <a href="#-obscured-airfield-"><img src="./images/day-6.svg" alt="December 6" width="48"/></a>
+  <a href="#on-the-6th-day"><img src="./images/settings.svg" alt="On the 6th day" width="48"/></a>
+  <a href="#-lava-flows-"><img src="./images/day-7.svg" alt="December 7" width="48"/></a>
+  <a href="#-word-pass-"><img src="./images/day-8.svg" alt="December 8" width="48"/></a>
+  <a href="#-peaceful-parlor-"><img src="./images/day-9.svg" alt="December 9" width="48"/></a>
+  <a href="#-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a>
+  <a href="#-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a>
+  <a href="#-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a>
+  <a href="#how-was-it-"><img src="./images/finish.svg" alt="How was it?" width="48"/></a>
+</p>
 
 - [Timings](#timings-)
 - [Installation and Benchmark](#installation-and-benchmark-)
@@ -62,18 +60,18 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          |  Time (μs) | % of Total  |
 | -------------------------------------------- | ---------: | ----------: |
-| [day 8](#-word-pass-)                         |        0.2 |       0.01% |
-| [day 2](#-fulminating-farmland-)               |        0.3 |       0.01% |
-| [day 1](#-dusty-shed-)                        |        2.3 |       0.09% |
-| [day 6](#-obscured-airfield-)                 |       20.2 |       0.83% |
+| [day 8](#-word-pass-)                        |        0.2 |       0.01% |
+| [day 2](#-fulminating-farmland-)             |        0.3 |       0.01% |
+| [day 1](#-dusty-shed-)                       |        2.3 |       0.09% |
+| [day 6](#-obscured-airfield-)                |       20.2 |       0.83% |
 | [day 11](#-sprawling-warehouse-)             |       22.6 |       0.93% |
-| [day 4](#-perilous-pier-)                     |       61.0 |       2.50% |
-| [day 7](#-lava-flows-)                        |       64.9 |       2.66% |
-| [day 5](#-rhythmic-factory-)                  |       92.0 |       3.77% |
-| [day 3](#-foggy-forest-)                      |      162.0 |       6.63% |
-| [day 12](#-unfathomable-workshop-)            |      274.9 |      11.25% |
-| [day 9](#-peaceful-parlor-)                   |      413.6 |      16.93% |
-| [day 10](#-icy-expanse-)                      |     1329.0 |      54.40% |
+| [day 4](#-perilous-pier-)                    |       61.0 |       2.50% |
+| [day 7](#-lava-flows-)                       |       64.9 |       2.66% |
+| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.77% |
+| [day 3](#-foggy-forest-)                     |      162.0 |       6.63% |
+| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.25% |
+| [day 9](#-peaceful-parlor-)                  |      413.6 |      16.93% |
+| [day 10](#-icy-expanse-)                     |     1329.0 |      54.40% |
 | **Total**                                    | **2443.0** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
