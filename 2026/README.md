@@ -179,7 +179,7 @@ This year, not only are characters the stars of the show, but there's also a [fi
 
 I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute ton of fun!
 
-**EDIT:** The [day 8 solution](#-word-pass-) even has us contemplate hundreds of trillions of characters — without ever materializing them in the machine!
+**EDIT:** The [day 8 solution](#-word-pass-) even has us contemplate hundreds of trillions of characters — without ever materializing them in the machine! And [why not crossing](https://www.reddit.com/r/adventofcode/s/Jf75Fq2Uiu) a workshop containing 104 sextillion ([19¹⁸](https://en.wikipedia.org/wiki/Go_equipment#Board)) cells on [day 12](#-unfathomable-workshop-) ?
 
 <details>
 <summary>Spoiler</summary>
