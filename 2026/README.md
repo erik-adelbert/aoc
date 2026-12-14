@@ -1,3 +1,5 @@
+<a id="summary"></a>
+
 # Summary
 
 This repository contains optimized solutions for [Advent of Code 2026](https://adventofcode.com/2026), implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and all puzzle parts.
@@ -70,16 +72,18 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
 | [day 1](#-dusty-shed-)                       |        2.3 |       0.09% |
 | [day 6](#-obscured-airfield-)                |       20.2 |       0.83% |
 | [day 11](#-sprawling-warehouse-)             |       22.6 |       0.93% |
-| [day 4](#-perilous-pier-)                    |       61.0 |       2.50% |
-| [day 7](#-lava-flows-)                       |       64.9 |       2.66% |
-| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.77% |
-| [day 3](#-foggy-forest-)                     |      162.0 |       6.63% |
-| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.25% |
-| [day 9](#-peaceful-parlor-)                  |      413.6 |      16.93% |
-| [day 10](#-icy-expanse-)                     |     1329.0 |      54.40% |
-| **Total**                                    | **2443.0** | **100.00%** |
+| [day 4](#-perilous-pier-)                    |       49.3 |       2.03% |
+| [day 7](#-lava-flows-)                       |       64.9 |       2.67% |
+| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.78% |
+| [day 3](#-foggy-forest-)                     |      162.0 |       6.66% |
+| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.31% |
+| [day 9](#-peaceful-parlor-)                  |      413.6 |      17.01% |
+| [day 10](#-icy-expanse-)                     |     1329.0 |      54.66% |
+| **Total**                                    | **2431.3** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
+
+<a id="installation-and-benchmark-"></a>
 
 ## Installation and benchmark [↑](#summary)
 
@@ -95,6 +99,8 @@ Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.
 9. `$ make cyclo` to measure Go source complexity, excluding tests
 10. explore the other `Makefile` goals
 
+<a id="-dusty-shed-"></a>
+
 ## [<img src="./images/day-1.svg" alt="December 1" width="32" /> Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
 Hi everyone!
@@ -108,6 +114,8 @@ This year, I'll be using Go benchmarks to measure average runtimes. At an averag
 Happy coding!
 
 [View the code](./1/aoc1.go)
+
+<a id="-fulminating-farmland-"></a>
 
 ## [<img src="./images/day-2.svg" alt="December 2" width="32" /> Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
 
@@ -144,6 +152,8 @@ func solve(in []byte) (int, int) {
 
 [View the code](./2/aoc2.go)
 
+<a id="-foggy-forest-"></a>
+
 ## [<img src="./images/day-3.svg" alt="December 3" width="32" /> Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
@@ -154,19 +164,20 @@ With row-index pruning, a local benchmark measured 162–165 μs.
 
 [View the code](./3/aoc3.go)
 
+<a id="-perilous-pier-"></a>
+
 ## [<img src="./images/day-4.svg" alt="December 4" width="32" /> Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
 We are tasked with finding the shortest period with wildcards for various patterns. As of yesterday, I brute-forced the search: for each candidate period k, the program checks whether characters at positions with the same remainder modulo k are compatible.
 
 I believe the worst case to be O(n²): aaaaaaab. Every candidate period below the full length fails. For many candidates, it scans much of the word before bailing out. The best case, obviously, is O(n): a?a? will succeed after one scan.
 
-Anyway, I'll call it a day for now — ~~118 μs~~ ~~75.2 μs~~ 61 μs is perfectly fine.
+Anyway, I'll call it a day for now — ~~118~~ ~~75.2~~ ~~61~~ 49 μs is perfectly fine.
 
-**EDIT:** part1&2 are computed in parallel now.
-
-Part 2 removes newlines in one pass into a separate buffer while part 1 reads
-the original input. The period search finds the first known color before
-checking the rest of each congruence class.
+**EDIT:** Both parts now reuse one color-mask buffer with line-end offsets.
+Each color is one bit, and a wildcard allows all six colors. The period search
+intersects eight byte lanes at a time; a zero byte rejects the candidate period.
+Both parts run sequentially. This technique has been published by [`u/p88h`](https://www.reddit.com/r/adventofcode/s/Lyf5seaMNf)
 
 <div align="center">
   <img src="./images/aoc4.png" alt="" width="40%" />
@@ -195,6 +206,8 @@ On day 7 we use the Gaussian elimination technique, and on day 8 the triangular 
 
 </details>
 
+<a id="-rhythmic-factory-"></a>
+
 ## [<img src="./images/day-5.svg" alt="December 5" width="32" /> Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
 
 This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. The transitions are precomputed, then a single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
@@ -202,6 +215,8 @@ This solution is also brute-fortish. The microwave is a small state graph: each 
 Precomputation and search take O(VB) time and O(VB) space, where B is the number of buttons and V is 10,000 the displayable values.
 
 [View the code](./5/aoc5.go)
+
+<a id="-obscured-airfield-"></a>
 
 ## [<img src="./images/day-6.svg" alt="December 6" width="32" /> Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
 
@@ -244,6 +259,8 @@ Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking goo
 Average: 4.96
 ```
 
+<a id="-lava-flows-"></a>
+
 ## [<img src="./images/day-7.svg" alt="December 7" width="32" /> Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
 
 As many coders have noticed, the problem describes a system of linear equations that we are tasked with [solving for two variables](https://youtu.be/4_J2EsfVAv0). Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as say a big.Rat one.
@@ -261,6 +278,8 @@ Byte-based parsing brings it to 66.8 μs.
 
 [View the code](./7/aoc7.go)
 
+<a id="-word-pass-"></a>
+
 ## [<img src="./images/day-8.svg" alt="December 8" width="32" /> Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
 
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
@@ -269,6 +288,8 @@ What happened today in the [solution thread](https://www.reddit.com/r/adventofco
 TL;DR the point is to first extend the seed to 64B and then to map both ends of the requested range through one reversal (fallback on block crossing). I believe this day to be mirrorring [day 3](#-foggy-forest-) because it's unusual to encouter a strict O(n²) and then an opposite –and even rarer– O(n log log n) problem.
 
 [View the code](./8/aoc8.go)
+
+<a id="-peaceful-parlor-"></a>
 
 ## [<img src="./images/day-9.svg" alt="December 9" width="32" /> Peaceful Parlor](https://adventofcode.com/2026/day/9) [↑](#summary)
 
@@ -288,6 +309,8 @@ The full solve takes about 414 μs on my input.
 </div>
 
 [View the code](./9/aoc9.go)
+
+<a id="-icy-expanse-"></a>
 
 ## [<img src="./images/day-10.svg" alt="December 10" width="32" /> Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
 
@@ -321,6 +344,8 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
 [View the code](./10/aoc10.go)
 
+<a id="-sprawling-warehouse-"></a>
+
 ## [<img src="./images/day-11.svg" alt="December 11" width="32" /> Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
 
 The best way to illustrate the idea solving part2 is to run it by hand with the first command of today's sample:
@@ -343,6 +368,8 @@ To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
 I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the first to have published this solution. And I can see `u/maneatingape` beat me to the speedup.
 
 [View the code](./11/aoc11.go)
+
+<a id="-unfathomable-workshop-"></a>
 
 ## [<img src="./images/day-12.svg" alt="December 12" width="32" /> Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
 

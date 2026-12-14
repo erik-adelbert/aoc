@@ -11,11 +11,11 @@
 package main
 
 import (
-	"bytes"
+	"encoding/binary"
 	"io"
+	"math"
 	"os"
 	"strconv"
-	"sync"
 )
 
 func main() {
@@ -26,55 +26,69 @@ func main() {
 }
 
 func solve(in []byte) (int, int) {
-	var (
-		wg         sync.WaitGroup
-		acc1, acc2 int
-	)
+	const nline = 4000
 
-	// part 2 - period length for the entire input as a single sequence
-	wg.Go(func() {
-		mono := make([]byte, len(in))
-		n := 0
-		for _, c := range in {
-			mono[n] = c
-			if c != '\n' {
-				n++
-			}
+	masks := make([]byte, len(in)+8)
+	ends := make([]int, 0, nline+1)
+
+	n := 0
+	for _, c := range in {
+		if c == '\n' {
+			ends = append(ends, n)
+			continue
 		}
-		acc2 = period(mono[:n])
-	})
 
-	// part 1 - sum of period lengths for each line
-	for pat := range bytes.SplitSeq(in, []byte{'\n'}) {
-		acc1 += period(pat)
+		masks[n] = colors[c]
+		n++
 	}
 
-	wg.Wait()
+	if len(ends) == 0 || ends[len(ends)-1] < n {
+		ends = append(ends, n)
+	}
 
-	return acc1, acc2
+	acc1, start := 0, 0
+	for _, end := range ends {
+		acc1 += period(masks[start:], end-start)
+		start = end
+	}
+
+	return acc1, period(masks, n)
 }
 
-func period(pat []byte) int {
-	plen := len(pat)
+var colors = func() [256]byte {
+	var masks [256]byte
 
-patscan:
-	for k := range pat {
-		k := k + 1 // 1-indexed period
+	for i, c := range []byte("roygbv") {
+		masks[c] = 1 << i
+	}
 
-		for j := range k {
-			i := j
-			for i < plen && (pat[i] == '?' || pat[i] == 0) {
-				i += k
-			}
+	masks['?'] = 63
 
-			if i >= plen {
-				continue
-			}
+	return masks
+}()
 
-			want := pat[i]
-			for i += k; i < plen; i += k {
-				if pat[i] != '?' && pat[i] != want {
-					continue patscan
+// period requires eight readable padding bytes after the pattern.
+func period(masks []byte, n int) int {
+	const maxUint64 uint64 = math.MaxUint64
+
+search:
+	for k := 1; k <= n; k++ {
+		for j := 0; j < k; j += 8 {
+
+			fits := maxUint64
+
+			for i := j; i < n; i += k {
+				mask := binary.LittleEndian.Uint64(masks[i : i+8])
+
+				if i+8 > n {
+					mask |= maxUint64 << (8 * (n - i))
+				}
+
+				fits &= mask
+
+				// A zero byte means one residue class has no compatible color.
+				if (fits-0x0101010101010101)&^fits&0x8080808080808080 != 0 {
+					continue search
 				}
 			}
 		}
