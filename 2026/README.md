@@ -388,6 +388,11 @@ Happy coding!
 
 ## <img src="./images/settings.svg" alt="System settings" width="32" /> More Metrics [↑](#summary)
 
+<br>
+<div align="center">
+  <a href="#summary"><img src="./images/calendar.png" alt="Calendar" width="60%" /></a>
+</div>
+
 ### Inputs
 
 | Day | Lines | Chars | Type    |
@@ -460,8 +465,3 @@ Solutions only, excluding tests.
 11 main solve 7/aoc7.go:29:1
 Average: 5.29
 ```
-
-<br>
-<div align="center">
-  <a href="#summary"><img src="./images/calendar.png" alt="Calendar" width="60%" /></a>
-</div>
