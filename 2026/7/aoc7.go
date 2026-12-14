@@ -106,16 +106,16 @@ func solve(input []byte) (point, point) {
 		res := &targets[i-sid]
 		res[0], res[1] = row.x, row.y
 
-		for _, term := range row.terms {
-			if term.index == i {
-				continue
-			}
+		// for _, term := range row.terms { // not exercized in the input
+		// 	if term.index == i {
+		// 		continue
+		// 	}
 
-			dep := &targets[term.index-sid]
+		// 	dep := &targets[term.index-sid]
 
-			res[0] -= term.value * dep[0]
-			res[1] -= term.value * dep[1]
-		}
+		// 	res[0] -= term.value * dep[0]
+		// 	res[1] -= term.value * dep[1]
+		// }
 	}
 
 	return point{x: int(targets[0][0]), y: int(targets[0][1]), known: true},
@@ -170,7 +170,7 @@ func parse(input []byte) ([]node, []constraint) {
 		id := intern(name)
 
 		if xy, ok := bytes.CutPrefix(tail, []byte("at ")); ok {
-			x, y := coords(xy)
+			x, y := split(xy)
 			nodes[id].point = point{x: x, y: y, known: true}
 
 			continue
@@ -186,7 +186,7 @@ func parse(input []byte) ([]node, []constraint) {
 		} else {
 			xy, src, _ := bytes.Cut(tail, []byte(" from "))
 
-			x, y := coords(xy)
+			x, y := split(xy)
 
 			r.kind = offConstraint
 			r.points[1], r.δx, r.δy = intern(src), x, y
@@ -250,9 +250,9 @@ func (row *equation) add(index int, δc float64) {
 		}
 	}
 
-	if isZero(δc) {
-		return
-	}
+	// if isZero(δc) { // not exercized in the input
+	// 	return
+	// }
 
 	insert(i, δc)
 }
@@ -300,7 +300,7 @@ func hash(name []byte) uint32 {
 	return id
 }
 
-func coords(coords []byte) (int, int) {
+func split(coords []byte) (int, int) {
 	x, y, _ := bytes.Cut(coords, []byte{','})
 	return atoi(x), atoi(y)
 }

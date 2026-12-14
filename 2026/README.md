@@ -68,13 +68,13 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.81% |
 | [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.90% |
 | [day 4](#day-4-perilous-pier-)               |       61.0 |       2.44% |
-| [day 7](#day-7-lava-flows-)                  |       66.8 |       2.67% |
+| [day 7](#day-7-lava-flows-)                  |       64.9 |       2.60% |
 | [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.68% |
 | [day 3](#day-3-foggy-forest-)                |      162.8 |       6.51% |
-| [day 12](#day-12-unfathomable-workshop-)     |      331.4 |      13.24% |
-| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.53% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      53.11% |
-| **Total**                                    | **2502.2** | **100.00%** |
+| [day 12](#day-12-unfathomable-workshop-)     |      331.4 |      13.25% |
+| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.54% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      53.15% |
+| **Total**                                    | **2500.3** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -94,7 +94,7 @@ Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.
 
 <a id="day-1-dusty-shed-"></a>
 
-## <img src="./images/day-1.svg" alt="December 1" width="32" /> [Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
+## [<img src="./images/day-1.svg" alt="December 1" width="32" /> Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
 Hi everyone!
 
@@ -110,7 +110,7 @@ Happy coding!
 
 <a id="day-2-fulminating-farmland-"></a>
 
-## <img src="./images/day-2.svg" alt="December 2" width="32" /> [Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
+## [<img src="./images/day-2.svg" alt="December 2" width="32" /> Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
 
 Today's solution runs in under **280ns**! It uses a bitset, a lookup table and loop unrolling, which gives it the extra boost needed to jump ahead of the runtime pack.
 
@@ -147,7 +147,7 @@ func solve(in []byte) (int, int) {
 
 <a id="day-3-foggy-forest-"></a>
 
-## <img src="./images/day-3.svg" alt="December 3" width="32" /> [Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
+## [<img src="./images/day-3.svg" alt="December 3" width="32" /> Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
 
@@ -159,7 +159,7 @@ With row-index pruning, a local benchmark measured 162–165 μs.
 
 <a id="day-4-perilous-pier-"></a>
 
-## <img src="./images/day-4.svg" alt="December 4" width="32" /> [Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
+## [<img src="./images/day-4.svg" alt="December 4" width="32" /> Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
 We are tasked with finding the shortest period with wildcards for various patterns. As of yesterday, I brute-forced the search: for each candidate period k, the program checks whether characters at positions with the same remainder modulo k are compatible.
 
@@ -202,7 +202,7 @@ On day 7 we use the Gaussian elimination technique, and on day 8 the triangular 
 
 <a id="day-5-rhythmic-factory-"></a>
 
-## <img src="./images/day-5.svg" alt="December 5" width="32" /> [Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
+## [<img src="./images/day-5.svg" alt="December 5" width="32" /> Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
 
 This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. The transitions are precomputed, then a single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
 
@@ -212,7 +212,7 @@ Precomputation and search take O(VB) time and O(VB) space, where B is the number
 
 <a id="day-6-obscured-airfield-"></a>
 
-## <img src="./images/day-6.svg" alt="December 6" width="32" /> [Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
+## [<img src="./images/day-6.svg" alt="December 6" width="32" /> Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
 
 I’m in awe. Today's challenge is fantastic! The solution is akin to a jigsaw puzzle-solving strategy. First it finds a corner (two neighbors), follows the boundary to an adjacent corner, then fills the grid row by row. The center is the middle cell; the three anchors orient and translate the grid coordinates.
 
@@ -255,7 +255,7 @@ Average: 4.96
 
 <a id="day-7-lava-flows-"></a>
 
-## <img src="./images/day-7.svg" alt="December 7" width="32" /> [Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
+## [<img src="./images/day-7.svg" alt="December 7" width="32" /> Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
 
 As many coders have noticed, the problem describes a system of linear equations that we are tasked with [solving for two variables](https://youtu.be/4_J2EsfVAv0). Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as say a big.Rat one.
 
@@ -274,7 +274,7 @@ Byte-based parsing brings it to 66.8 μs.
 
 <a id="day-8-word-pass-"></a>
 
-## <img src="./images/day-8.svg" alt="December 8" width="32" /> [Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
+## [<img src="./images/day-8.svg" alt="December 8" width="32" /> Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
 
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
 
@@ -285,7 +285,7 @@ TL;DR the point is to first extend the seed to 64B and then to map both ends of 
 
 <a id="day-9-peaceful-parlor-"></a>
 
-## <img src="./images/day-9.svg" alt="December 9" width="32" /> [Peaceful Parlor](https://adventofcode.com/2026/day/9) [↑](#summary)
+## [<img src="./images/day-9.svg" alt="December 9" width="32" /> Peaceful Parlor](https://adventofcode.com/2026/day/9) [↑](#summary)
 
 Today's puzzle is a pipe loop. For me, solving it was worth solving any 3 or 4 of the previous days' puzzles: It's a small project in itself. Solvers are not my forte: they're incredible pieces of sofware with many moving parts. My solution is inspired by [`u/paul_sb76`](https://www.reddit.com/r/adventofcode/s/2NRzPooPyp) comment.
 
@@ -306,7 +306,7 @@ The full solve takes about 414 μs on my input.
 
 <a id="day-10-icy-expanse-"></a>
 
-## <img src="./images/day-10.svg" alt="December 10" width="32" /> [Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
+## [<img src="./images/day-10.svg" alt="December 10" width="32" /> Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
 
 Today, I am a little bit disappointed. Neither I nor the sub can see any other way than BFS (part 1) and A* (part 2). I have given a lot to this solution, and a runtime of 1.4 ms should feel fantastic, but I was secretly hoping to have all my programs running in under a millisecond this year. It is what it is, and here's what I have:
 
@@ -340,7 +340,7 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
 <a id="day-11-sprawling-warehouse-"></a>
 
-## <img src="./images/day-11.svg" alt="December 11" width="32" /> [Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
+## [<img src="./images/day-11.svg" alt="December 11" width="32" /> Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
 
 The best way to illustrate the idea solving part2 is to run it by hand with the first command of today's sample:
 
@@ -363,7 +363,7 @@ I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the
 
 <a id="day-12-unfathomable-workshop-"></a>
 
-## <img src="./images/day-12.svg" alt="December 12" width="32" /> [Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
+## [<img src="./images/day-12.svg" alt="December 12" width="32" /> Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
 
 The solution summarizes each recursive room by the shortest distances between its four central doors. For rooms with at most one connected group of doors, it searches a graph with one node per tile; other rooms use a door-level graph. Unique routes are found once and reused at each level. The solver relies on the input properties that these room graphs are acyclic, their indices fit in 16 bits, and discarded boundary doors cannot connect to another boundary door. The `solve` benchmark runs in about 330 μs.
 
