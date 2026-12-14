@@ -107,7 +107,7 @@ func shortest(w workshop, expansions uint) int64 {
 	// Room T is already recursive before the requested expansions.
 	var nxt [256]distances
 
-	nworker := runtime.GOMAXPROCS(0)
+	nworker := min(4, runtime.GOMAXPROCS(0))
 	batchsz := max(1, (len(w.names)+nworker-1)/nworker)
 
 	for range expansions {
