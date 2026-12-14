@@ -1,6 +1,6 @@
 # Summary
 
-This repository contains optimized solutions for Advent of Code 2026, implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and all puzzle parts.
+This repository contains optimized solutions for [Advent of Code 2026](https://adventofcode.com/2026), implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and all puzzle parts.
 
 
 <table align="center">
@@ -17,6 +17,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 ## Quick Navigation
 
 <p>
+  <a href="#timings-"><img src="./images/stopwatch.svg" alt="Timings" width="48"/></a>
   <a href="#-dusty-shed-"><img src="./images/day-1.svg" alt="December 1" width="48"/></a>
   <a href="#-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a>
   <a href="#-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a>
@@ -54,7 +55,9 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [How was it?](#how-was-it-)
 - [More Metrics](#more-metrics-)
 
-## Timings [↑](#summary)
+<a id="timings-"></a>
+
+## <img src="./images/stopwatch.svg" alt="Stopwatch" width="32" /> Timings [↑](#summary)
 
 <div align="center">
   <img src="./images/barchart.png" alt="The barchart of the table below" width="100%" />
