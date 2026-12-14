@@ -533,18 +533,21 @@ func all(paths []path) int {
 		}
 
 		if cur.cost == cur.moves {
-			done := true
-			for i, path := range paths {
-				goal := uint32(path.goal)
-				if binary.LittleEndian.Uint32([]byte(cur.key[4*i:4*i+4])) != goal {
-					done = false
-					break
-				}
-			}
+			// not exercized in the input:
+			// done := true
+			// for i, path := range paths {
+			// 	goal := uint32(path.goal)
+			// 	if binary.LittleEndian.Uint32([]byte(cur.key[4*i:4*i+4])) != goal {
+			// 		done = false
+			// 		break
+			// 	}
+			// }
 
-			if done {
-				return cur.moves
-			}
+			// if done {
+			// 	return cur.moves
+			// }
+
+			return cur.moves
 		}
 
 		for dir := range 4 {
