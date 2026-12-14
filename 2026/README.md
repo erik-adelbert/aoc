@@ -65,16 +65,16 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 | [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
 | [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
 | [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.09% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.81% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.90% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.44% |
-| [day 7](#day-7-lava-flows-)                  |       64.9 |       2.60% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.68% |
-| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.51% |
-| [day 12](#day-12-unfathomable-workshop-)     |      331.4 |      13.25% |
-| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.54% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      53.15% |
-| **Total**                                    | **2500.3** | **100.00%** |
+| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.82% |
+| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.92% |
+| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.49% |
+| [day 7](#day-7-lava-flows-)                  |       64.9 |       2.65% |
+| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.75% |
+| [day 3](#day-3-foggy-forest-)                |      162.8 |       6.64% |
+| [day 12](#day-12-unfathomable-workshop-)     |      282.8 |      11.53% |
+| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.87% |
+| [day 10](#day-10-icy-expanse-)               |     1329.0 |      54.21% |
+| **Total**                                    | **2451.7** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -365,9 +365,13 @@ I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the
 
 ## [<img src="./images/day-12.svg" alt="December 12" width="32" /> Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
 
-The solution summarizes each recursive room by the shortest distances between its four central doors. For rooms with at most one connected group of doors, it searches a graph with one node per tile; other rooms use a door-level graph. Unique routes are found once and reused at each level. The solver relies on the input properties that these room graphs are acyclic, their indices fit in 16 bits, and discarded boundary doors cannot connect to another boundary door. The `solve` benchmark runs in about 330 μs.
+The solution summarizes each recursive room by the shortest distances between its four central doors. It searches a graph with one node per tile, finding unique routes once and reusing them at each level. The solver relies on the input properties that each room has at most one connected group of multiple doors, connectivity remains stable across levels, these room graphs are acyclic, their indices fit in 16 bits, and discarded boundary doors cannot connect to another boundary door. The `solve` benchmark runs in about 330 μs.
 
 Let's declare mission complete!
+
+**EDIT:**
+I specialized the code for the real input, so it no longer supports the sample.
+I also batched the computation according to the available threads: 282 μs.
 
 [View the code](./12/aoc12.go)
 

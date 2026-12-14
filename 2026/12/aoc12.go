@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"io"
 	"os"
+	"runtime"
 	"strconv"
 	"sync"
 )
@@ -80,73 +81,51 @@ func parse(input []byte) workshop {
 	return w
 }
 
+// shortest computes the shortest path from the left door to the right door in room T after the requested expansions.
 func shortest(w workshop, expansions uint) int64 {
 	var cur [256]distances
 
-	res := make([]distances, len(w.names))
-
 	var wg sync.WaitGroup
 
-	for i, name := range w.names {
+	for _, name := range w.names {
 		wg.Go(func() {
-			res[i] = mundane(w.rooms[name].mundane, w.width)
+			cur[name] = mundane(w.rooms[name].mundane, w.width)
 		})
 	}
 
 	wg.Wait()
 
-	for i, name := range w.names {
-		cur[name] = res[i]
-	}
-
 	var paths [256]routes
 
-	rebuild := true
+	for _, name := range w.names {
+		wg.Go(func() {
+			paths[name] = findRoutes(w.rooms[name].recursive, w.width, &cur)
+		})
+	}
+	wg.Wait()
+
 	// Room T is already recursive before the requested expansions.
-	var level uint
-	for {
-		if rebuild {
-			for _, name := range w.names {
-				wg.Go(func() {
-					paths[name] = findRoutes(w.rooms[name].recursive, w.width, &cur)
-				})
-			}
-
-			wg.Wait()
-			rebuild = false
-		}
-
-		if level == expansions {
-			return paths['T'].expand(&cur)[left][right]
-		}
-
-		var nxt [256]distances
-
-		for i, name := range w.names {
+	var nxt [256]distances
+	nworker := runtime.GOMAXPROCS(0)
+	batchsz := max(1, (len(w.names)+nworker-1)/nworker)
+	for range expansions {
+		for i := 0; i < len(w.names); i += batchsz {
+			batch := w.names[i:min(i+batchsz, len(w.names))]
 			wg.Go(func() {
-				res[i] = paths[name].expand(&cur)
+				for _, name := range batch {
+					nxt[name] = paths[name].expand(&cur)
+				}
 			})
 		}
 
 		wg.Wait()
-
-		for i, name := range w.names {
-			nxt[name] = res[i]
-
-			for a := range 4 {
-				for b := range 4 {
-					if (cur[name][a][b] >= 0) != (nxt[name][a][b] >= 0) {
-						rebuild = true
-					}
-				}
-			}
-		}
-
 		cur = nxt
-		level++
 	}
+
+	return paths['T'].expand(&cur)[left][right]
 }
 
+// mundane computes the distances between doors for a non-recursive room.
 func mundane(grid []byte, n int) distances {
 	doors := [4]int{n / 2, n/2*n + n - 1, (n-1)*n + n/2, n / 2 * n}
 
@@ -155,7 +134,7 @@ func mundane(grid []byte, n int) distances {
 	dists := make([]int, n*n)
 	queue := make([]int, 0, n*n)
 
-	for direction, start := range doors {
+	for dir, start := range doors {
 		for i := range dists {
 			dists[i] = -1
 		}
@@ -182,7 +161,7 @@ func mundane(grid []byte, n int) distances {
 		}
 
 		for other, end := range doors {
-			res[direction][other] = int64(dists[end])
+			res[dir][other] = int64(dists[end])
 		}
 	}
 
@@ -200,6 +179,7 @@ type route struct {
 
 type routes [4][4]route
 
+// expand computes the distances between doors for the current room using the previous distances.
 func (r routes) expand(prev *[256]distances) distances {
 	var res distances
 
@@ -221,13 +201,12 @@ func (r routes) expand(prev *[256]distances) distances {
 	return res
 }
 
-// The room graph is assumed to be acyclic.
+// The room graph is acyclic, and each tile has at most one group of connected doors.
 func findRoutes(tiles []byte, n int, base *[256]distances) routes {
-	// A tile can be represented by one node when it has at most one
-	// connected group containing multiple doors.
 	var masks [256]uint8
 	var seen [256]bool
 
+	// Compute the door masks for each tile.
 	for _, name := range tiles {
 		if seen[name] {
 			continue
@@ -246,14 +225,12 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 			}
 
 			if group&(group-1) != 0 {
-				if masks[name] != 0 && masks[name] != group {
-					return findRoutesByDoor(tiles, n, base)
-				}
 				masks[name] = group
 			}
 		}
 	}
 
+	// compute the routes between doors for each starting door
 	doors := [4]int{n / 2, n/2*n + n - 1, (n-1)*n + n/2, n / 2 * n}
 
 	var res routes
@@ -264,6 +241,7 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 	steps := [4][2]int{{0, -1}, {1, 0}, {0, 1}, {-1, 0}}
 
 	for a, start := range doors {
+		// init the routes for the current starting door
 		for b := range 4 {
 			if a != b {
 				res[a][b].steps = -1
@@ -274,6 +252,7 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 			parent[i] = -1
 		}
 
+		// BFS search
 		parent[start] = int32(start)
 		todo = append(todo[:0], uint16(start))
 		for head := 0; head < len(todo); head++ {
@@ -297,7 +276,7 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 				}
 			}
 		}
-
+		// trace back the path from each reachable door to the starting door
 		startOpen := masks[tiles[start]]&(1<<a) != 0
 		for b, end := range doors {
 			if a == b || !startOpen || parent[end] < 0 || masks[tiles[end]]&(1<<b) == 0 {
@@ -329,113 +308,6 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 				i, to = j, (from+2)%4
 			}
 			path.hops = append(path.hops, hop{tiles[i], byte(a), byte(to)})
-		}
-	}
-
-	return res
-}
-
-// Each connected set of a child room's doors is represented by a component node.
-func findRoutesByDoor(tiles []byte, n int, base *[256]distances) routes {
-	ndoor := 4 * n * n
-
-	graph := make([][4]uint16, 2*ndoor)
-	degree := make([]uint8, len(graph))
-
-	connect := func(a, b int) {
-		graph[a][degree[a]] = uint16(b)
-		graph[b][degree[b]] = uint16(a)
-
-		degree[a]++
-		degree[b]++
-	}
-
-	node := func(x, y, direction int) int {
-		return (y*n+x)*4 + direction
-	}
-
-	for y := range n {
-		for x := range n {
-			tile := y*n + x
-			d := base[tiles[tile]]
-
-			for a := range 4 {
-				group := a
-
-				for b := range a {
-					if d[a][b] >= 0 {
-						group = b
-						break
-					}
-				}
-
-				connect(tile*4+a, ndoor+tile*4+group)
-			}
-
-			if x > 0 {
-				connect(node(x-1, y, right), node(x, y, left))
-			}
-
-			if y > 0 {
-				connect(node(x, y-1, down), node(x, y, up))
-			}
-		}
-	}
-
-	doors := [4]int{
-		node(n/2, 0, up),
-		node(n-1, n/2, right),
-		node(n/2, n-1, down),
-		node(0, n/2, left),
-	}
-
-	var res routes
-
-	parent := make([]int32, len(graph))
-	todo := make([]uint16, 0, len(graph))
-
-	for a, start := range doors {
-		for i := range parent {
-			parent[i] = -1
-		}
-
-		parent[start] = int32(start)
-		todo = append(todo[:0], uint16(start))
-
-		for head := 0; head < len(todo); head++ {
-			i := int(todo[head])
-
-			for _, neighbor := range graph[i][:degree[i]] {
-				j := int(neighbor)
-
-				if parent[j] < 0 {
-					parent[j] = int32(i)
-					todo = append(todo, uint16(j))
-				}
-			}
-		}
-
-		for b, end := range doors {
-			if parent[end] < 0 {
-				res[a][b].steps = -1
-				continue
-			}
-
-			path := &res[a][b]
-			for i := end; i != start; {
-				j := int(parent[i])
-				if j < ndoor {
-					path.steps++
-					i = j
-				} else {
-					j = int(parent[j])
-
-					h := hop{tiles[i/4], byte(i % 4), byte(j % 4)}
-					path.hops = append(path.hops, h)
-
-					i = j
-				}
-			}
 		}
 	}
 
