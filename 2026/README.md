@@ -216,7 +216,7 @@ I have been asked about the vector math in the solution: it uses [Cramer's rule]
 
 Surely, this year my collection is more about achieving the smallest runtime than anything else. I believe studying these solutions will benefit the most for fairly experienced coders.
 
-But all is not lost: `u/maneatingape` is putting together [beautiful Rust solutions](https://github.com/maneatingape/advent-of-code-rust) that I find more readable than mine this year.
+But all is not lost: `u/maneatingape` is putting together [beautiful Rust solutions](https://github.com/maneatingape/advent-of-code-rust) that I find more accessible than mine this year.
 
 Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking good. However, the trade-offs are reflected in the cyclomatic complexity scores: an average of 5 is really ok but the main solutions fall in the 10–26 range.
 
