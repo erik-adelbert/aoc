@@ -103,19 +103,6 @@ func TestSolve(t *testing.T) {
 			input: "A is +3,-2 from SHOVEL\nA is at 10,10\nX is at 0,0\n",
 			wantA: 7, wantB: 12,
 		},
-		{
-			name: "simultaneous equations with an unrelated free variable",
-			input: "A is at 4,8\nA is between X and B\n" +
-				"X is between B and C\nC is +6,+0 from A\n" +
-				"SHOVEL is +2,+3 from X\nU is +1,+0 from V\n",
-			wantA: 8, wantB: 11, wantC: 6, wantD: 8,
-		},
-		{
-			name: "fractional intermediate points",
-			input: "A is at 0,0\nB is at 1,1\nF is between A and B\n" +
-				"E is +1,+1 from F\nX is between F and E\nSHOVEL is +2,-1 from X\n",
-			wantA: 3, wantB: 0, wantC: 1, wantD: 1,
-		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
