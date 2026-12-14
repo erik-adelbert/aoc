@@ -388,10 +388,6 @@ Happy coding!
 
 ## <img src="./images/settings.svg" alt="System settings" width="32" /> More Metrics [↑](#summary)
 
-<div align="center">
-  <img src="./images/severance.png" alt="A Severance Lumon OS screen displaying numbers" width="60%" />
-</div>
-
 ### Inputs
 
 | Day | Lines | Chars | Type    |
