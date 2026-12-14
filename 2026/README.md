@@ -379,7 +379,7 @@ Let's declare mission complete!
 
 **EDIT:**
 I specialized the code for the real input, so it no longer supports the sample.
-I also batched the computation according to the available threads: 282 μs.
+I also batched the computation according to the available threads: 275 μs.
 
 [View the code](./12/aoc12.go)
 
