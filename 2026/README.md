@@ -173,6 +173,11 @@ Part 2 removes newlines in one pass into a separate buffer while part 1 reads
 the original input. The period search finds the first known color before
 checking the rest of each congruence class.
 
+</details>
+<div align="center">
+  <img src="./images/aoc4.png" alt="" width="40%" />
+</div>
+
 [View the code](./4/aoc4.go)
 
 <a id="how-is-it-going-"></a>
@@ -193,12 +198,6 @@ I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute
 There's an invisible Easter egg in Day 6: You have to print it, otherwise it'll remain buried in the computation. Just spot it near the surface on the way back.
 
 On day 7 we use the Gaussian elimination technique, and on day 8 the triangular number formula — which, although it doesn't bear the name, is also connected to Karl Gauss.
-
-</details>
-<div align="center">
-  <img src="./images/aoc4.png" alt="" width="40%" />
-</div>
-
 
 <a id="day-5-rhythmic-factory-"></a>
 
