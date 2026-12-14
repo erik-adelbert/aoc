@@ -69,17 +69,17 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
 | -------------------------------------------- | ---------: | ----------: |
 | [day 8](#-word-pass-)                        |        0.2 |       0.01% |
 | [day 2](#-fulminating-farmland-)             |        0.3 |       0.01% |
-| [day 1](#-dusty-shed-)                       |        2.3 |       0.09% |
-| [day 6](#-obscured-airfield-)                |       20.2 |       0.83% |
-| [day 11](#-sprawling-warehouse-)             |       22.6 |       0.93% |
-| [day 4](#-perilous-pier-)                    |       49.3 |       2.03% |
-| [day 7](#-lava-flows-)                       |       64.9 |       2.67% |
-| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.78% |
-| [day 3](#-foggy-forest-)                     |      162.0 |       6.66% |
-| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.31% |
-| [day 9](#-peaceful-parlor-)                  |      413.6 |      17.01% |
-| [day 10](#-icy-expanse-)                     |     1329.0 |      54.66% |
-| **Total**                                    | **2431.3** | **100.00%** |
+| [day 1](#-dusty-shed-)                       |        2.3 |       0.10% |
+| [day 6](#-obscured-airfield-)                |       20.2 |       0.84% |
+| [day 11](#-sprawling-warehouse-)             |       22.6 |       0.94% |
+| [day 4](#-perilous-pier-)                    |       49.3 |       2.06% |
+| [day 7](#-lava-flows-)                       |       64.9 |       2.71% |
+| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.84% |
+| [day 3](#-foggy-forest-)                     |      162.0 |       6.76% |
+| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.46% |
+| [day 9](#-peaceful-parlor-)                  |      413.6 |      17.25% |
+| [day 10](#-icy-expanse-)                     |     1295.6 |      54.03% |
+| **Total**                                    | **2397.9** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 

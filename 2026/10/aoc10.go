@@ -193,25 +193,33 @@ func (p path) route() route {
 	return r
 }
 
+// cell holds everything known about a pair of positions: the cached
+// supersequence bound and, during search, the best move count to reach it.
+// Keeping both side by side costs one cache miss per state instead of two.
+// Both are stored plus one so that zero marks an unknown value.
+type cell struct {
+	hint, best uint16
+}
+
 // scs represents the shortest common supersequence of two routes.
 type scs struct {
 	a, b  int
 	w     int
 	left  route
 	right route
-	dist  []uint16
+	dist  []cell
 }
 
 func newSCS(a, b int, routes []route) *scs {
 	left, right := routes[a], routes[b]
 	w := len(right.next)
 
-	return &scs{a, b, w, left, right, make([]uint16, len(left.next)*w)}
+	return &scs{a, b, w, left, right, make([]cell, len(left.next)*w)}
 }
 
 // Passing the cache index keeps the hit path small enough to inline.
 func (s *scs) cached(a, b, i int) int {
-	if d := s.dist[i]; d != 0 {
+	if d := s.dist[i].hint; d != 0 {
 		return int(d - 1)
 	}
 
@@ -221,8 +229,8 @@ func (s *scs) cached(a, b, i int) int {
 // Each tree's unique route to its shelter must occur in the shared moves.
 func (s *scs) remaining(a, b int) int {
 	i := a*s.w + b
-	if s.dist[i] != 0 {
-		return int(s.dist[i] - 1)
+	if d := s.dist[i].hint; d != 0 {
+		return int(d - 1)
 	}
 
 	var d int
@@ -240,7 +248,7 @@ func (s *scs) remaining(a, b int) int {
 		d = 1 + min(s.cached(x, b, x*s.w+b), s.cached(a, y, a*s.w+y))
 	}
 
-	s.dist[i] = uint16(d + 1)
+	s.dist[i].hint = uint16(d + 1)
 	return d
 }
 
@@ -389,59 +397,76 @@ func (q *queue[K]) pop() state[K] {
 	return s
 }
 
+// entry is a queued state; its cost is implied by its bucket.
+type entry struct {
+	key, moves int32
+}
+
 type buckets struct {
 	base, min, size int
-	items           [][]state[int]
+	items           [][]entry
+	spare           [][]entry // drained buckets, recycled for higher costs
 }
 
 func (q *buckets) push(s state[int]) {
 	i := s.cost - q.base
 
-	if i >= len(q.items) {
-		q.items = append(q.items, make([][]state[int], i+1-len(q.items))...)
+	for i >= len(q.items) {
+		var bucket []entry
+
+		if n := len(q.spare); n > 0 {
+			bucket, q.spare = q.spare[n-1], q.spare[:n-1]
+		}
+
+		q.items = append(q.items, bucket)
 	}
 
 	if q.size == 0 || i < q.min {
 		q.min = i
 	}
 
-	q.items[i] = append(q.items[i], s)
+	q.items[i] = append(q.items[i], entry{int32(s.key), int32(s.moves)})
 	q.size++
 }
 
 func (q *buckets) pop() state[int] {
 	for len(q.items[q.min]) == 0 {
+		if bucket := q.items[q.min]; cap(bucket) > 0 {
+			q.spare = append(q.spare, bucket)
+			q.items[q.min] = nil
+		}
+
 		q.min++
 	}
 
 	bucket := q.items[q.min]
-	s := bucket[len(bucket)-1]
+	e := bucket[len(bucket)-1]
 	q.items[q.min] = bucket[:len(bucket)-1]
 	q.size--
 
-	return s
+	return state[int]{key: int(e.key), moves: int(e.moves), cost: q.base + q.min}
 }
 
 func search(left, right path, hint *scs) int {
-	width := len(left.next)
+	width := hint.w
 
-	// Pair positions share a flat index; zero marks an unseen state.
-	best := make([]uint32, width*len(right.next))
-	best[0] = 1
+	// States share the hint's flat index and its cells.
+	cells := hint.dist
+	cells[0].best = 1
 
 	initial := hint.remaining(0, 0)
 
-	q := buckets{base: initial}
+	q := buckets{base: initial, items: make([][]entry, 0, 64)}
 	q.push(state[int]{cost: initial})
 
 	for {
 		cur := q.pop()
 
-		if int(best[cur.key]) != cur.moves+1 {
+		if int(cells[cur.key].best) != cur.moves+1 {
 			continue
 		}
 
-		a, b := cur.key%width, cur.key/width
+		a, b := cur.key/width, cur.key%width
 		if a == left.goal && b == right.goal {
 			return cur.moves
 		}
@@ -449,15 +474,15 @@ func search(left, right path, hint *scs) int {
 		for d := range 4 {
 			x, y := left.next[a][d], right.next[b][d]
 
-			id, moves := x+y*width, cur.moves+1
+			id, moves := x*width+y, cur.moves+1
 
-			if best[id] != 0 && int(best[id]) <= moves+1 {
+			if best := cells[id].best; best != 0 && int(best) <= moves+1 {
 				continue
 			}
 
-			best[id] = uint32(moves + 1)
+			cells[id].best = uint16(moves + 1)
 
-			q.push(state[int]{id, moves, moves + hint.cached(x, y, x*hint.w+y)})
+			q.push(state[int]{id, moves, moves + hint.cached(x, y, id)})
 		}
 	}
 }
