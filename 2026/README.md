@@ -394,7 +394,7 @@ I also batched the computation according to the available threads: 275 μs.
 
 This edition is over! It was fantastic.
 
-I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal after the 9 first days).
+I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. ~~Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal after the 9 first days)~~. **EDIT** All days except 10 run in **966.8 μs** now!
 
 I also had plenty of highs: I wrote many great pieces this year, and my favorite is Day 7. My Day 10 solution is a solid program with plenty of efficient enhancements. It's pretty rare to build a program that does something meaningful in about 250 ns, and Day 2 is proof I had fun that day.
 
