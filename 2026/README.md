@@ -384,14 +384,14 @@ The one thing really different from work (except that I write most of the actual
 Many thanks to the AoC team!
 Happy coding!
 
-<a id="more-metrics-"></a>
-
-## <img src="./images/settings.svg" alt="System settings" width="32" /> More Metrics [↑](#summary)
-
 <br>
 <div align="center">
   <a href="#summary"><img src="./images/calendar.png" alt="Calendar" width="60%" /></a>
 </div>
+
+<a id="more-metrics-"></a>
+
+## <img src="./images/settings.svg" alt="System settings" width="32" /> More Metrics [↑](#summary)
 
 ### Inputs
 
