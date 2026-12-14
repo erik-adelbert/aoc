@@ -18,40 +18,40 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 <table>
   <tr>
-    <td><a href="#day-1-dusty-shed-"><img src="./images/day-1.svg" alt="December 1" width="48"/></a></td>
-    <td><a href="#day-2-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a></td>
-    <td><a href="#day-3-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a></td>
-    <td><a href="#day-4-perilous-pier-"><img src="./images/day-4.svg" alt="December 4" width="48"/></a></td>
+    <td><a href="#-dusty-shed-"><img src="./images/day-1.svg" alt="December 1" width="48"/></a></td>
+    <td><a href="#-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a></td>
+    <td><a href="#-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a></td>
+    <td><a href="#-perilous-pier-"><img src="./images/day-4.svg" alt="December 4" width="48"/></a></td>
     <td><a href="#how-is-it-going-"><img src="./images/settings.svg" alt="How is it going?" width="48"/></a></td>
-    <td><a href="#day-5-rhythmic-factory-"><img src="./images/day-5.svg" alt="December 5" width="48"/></a></td>
-    <td><a href="#day-6-obscured-airfield-"><img src="./images/day-6.svg" alt="December 6" width="48"/></a></td>
+    <td><a href="#-rhythmic-factory-"><img src="./images/day-5.svg" alt="December 5" width="48"/></a></td>
+    <td><a href="#-obscured-airfield-"><img src="./images/day-6.svg" alt="December 6" width="48"/></a></td>
     <td><a href="#on-the-6th-day"><img src="./images/settings.svg" alt="On the 6th day" width="48"/></a></td>
-    <td><a href="#day-7-lava-flows-"><img src="./images/day-7.svg" alt="December 7" width="48"/></a></td>
-    <td><a href="#day-8-word-pass-"><img src="./images/day-8.svg" alt="December 8" width="48"/></a></td>
-    <td><a href="#day-9-peaceful-parlor-"><img src="./images/day-9.svg" alt="December 9" width="48"/></a></td>
-    <td><a href="#day-10-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a></td>
-    <td><a href="#day-11-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a></td>
-    <td><a href="#day-12-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a></td>
+    <td><a href="#-lava-flows-"><img src="./images/day-7.svg" alt="December 7" width="48"/></a></td>
+    <td><a href="#-word-pass-"><img src="./images/day-8.svg" alt="December 8" width="48"/></a></td>
+    <td><a href="#-peaceful-parlor-"><img src="./images/day-9.svg" alt="December 9" width="48"/></a></td>
+    <td><a href="#-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a></td>
+    <td><a href="#-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a></td>
+    <td><a href="#-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a></td>
     <td><a href="#how-was-it-"><img src="./images/finish.svg" alt="How was it?" width="48"/></a></td>
   </tr>
 </table>
 
 - [Timings](#timings-)
 - [Installation and Benchmark](#installation-and-benchmark-)
-- [Day 1:](#day-1-dusty-shed-) Dusty Shed
-- [Day 2:](#day-2-fulminating-farmland-) Fulminating Farmland
-- [Day 3:](#day-3-foggy-forest-) Foggy Forest
-- [Day 4:](#day-4-perilous-pier-) Perilous Pier
+- [Day 1:](#-dusty-shed-) Dusty Shed
+- [Day 2:](#-fulminating-farmland-) Fulminating Farmland
+- [Day 3:](#-foggy-forest-) Foggy Forest
+- [Day 4:](#-perilous-pier-) Perilous Pier
 - [How is it going?](#how-is-it-going-)
-- [Day 5:](#day-5-rhythmic-factory-) Rhythmic Factory
-- [Day 6:](#day-6-obscured-airfield-) Obscured Airfield
+- [Day 5:](#-rhythmic-factory-) Rhythmic Factory
+- [Day 6:](#-obscured-airfield-) Obscured Airfield
 - [On the 6th day](#on-the-6th-day)
-- [Day 7:](#day-7-lava-flows-) Lava Flows
-- [Day 8:](#day-8-word-pass-) Word Pass
-- [Day 9:](#day-9-peaceful-parlor-) Peaceful Parlor
-- [Day 10:](#day-10-icy-expanse-) Icy Expanse
-- [Day 11:](#day-11-sprawling-warehouse-) Sprawling Warehouse
-- [Day 12:](#day-12-unfathomable-workshop-) Unfathomable Workshop
+- [Day 7:](#-lava-flows-) Lava Flows
+- [Day 8:](#-word-pass-) Word Pass
+- [Day 9:](#-peaceful-parlor-) Peaceful Parlor
+- [Day 10:](#-icy-expanse-) Icy Expanse
+- [Day 11:](#-sprawling-warehouse-) Sprawling Warehouse
+- [Day 12:](#-unfathomable-workshop-) Unfathomable Workshop
 - [How was it?](#how-was-it-)
 
 ## Timings [↑](#summary)
@@ -62,18 +62,18 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 
 | Day                                          |  Time (μs) | % of Total  |
 | -------------------------------------------- | ---------: | ----------: |
-| [day 8](#day-8-word-pass-)                   |        0.2 |       0.01% |
-| [day 2](#day-2-fulminating-farmland-)        |        0.3 |       0.01% |
-| [day 1](#day-1-dusty-shed-)                  |        2.3 |       0.09% |
-| [day 6](#day-6-obscured-airfield-)           |       20.2 |       0.83% |
-| [day 11](#day-11-sprawling-warehouse-)       |       22.6 |       0.93% |
-| [day 4](#day-4-perilous-pier-)               |       61.0 |       2.50% |
-| [day 7](#day-7-lava-flows-)                  |       64.9 |       2.66% |
-| [day 5](#day-5-rhythmic-factory-)            |       92.0 |       3.77% |
-| [day 3](#day-3-foggy-forest-)                |      162.0 |       6.63% |
-| [day 12](#day-12-unfathomable-workshop-)     |      274.9 |      11.25% |
-| [day 9](#day-9-peaceful-parlor-)             |      413.6 |      16.93% |
-| [day 10](#day-10-icy-expanse-)               |     1329.0 |      54.40% |
+| [day 8](#-word-pass-)                         |        0.2 |       0.01% |
+| [day 2](#-fulminating-farmland-)               |        0.3 |       0.01% |
+| [day 1](#-dusty-shed-)                        |        2.3 |       0.09% |
+| [day 6](#-obscured-airfield-)                 |       20.2 |       0.83% |
+| [day 11](#-sprawling-warehouse-)             |       22.6 |       0.93% |
+| [day 4](#-perilous-pier-)                     |       61.0 |       2.50% |
+| [day 7](#-lava-flows-)                        |       64.9 |       2.66% |
+| [day 5](#-rhythmic-factory-)                  |       92.0 |       3.77% |
+| [day 3](#-foggy-forest-)                      |      162.0 |       6.63% |
+| [day 12](#-unfathomable-workshop-)            |      274.9 |      11.25% |
+| [day 9](#-peaceful-parlor-)                   |      413.6 |      16.93% |
+| [day 10](#-icy-expanse-)                      |     1329.0 |      54.40% |
 | **Total**                                    | **2443.0** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
@@ -92,8 +92,6 @@ Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.
 9. `$ make cyclo` to measure Go source complexity, excluding tests
 10. explore the other `Makefile` goals
 
-<a id="day-1-dusty-shed-"></a>
-
 ## [<img src="./images/day-1.svg" alt="December 1" width="32" /> Dusty Shed](https://adventofcode.com/2026/day/1) [↑](#summary)
 
 Hi everyone!
@@ -107,8 +105,6 @@ This year, I'll be using Go benchmarks to measure average runtimes. At an averag
 Happy coding!
 
 [View the code](./1/aoc1.go)
-
-<a id="day-2-fulminating-farmland-"></a>
 
 ## [<img src="./images/day-2.svg" alt="December 2" width="32" /> Fulminating Farmland](https://adventofcode.com/2026/day/2) [↑](#summary)
 
@@ -145,8 +141,6 @@ func solve(in []byte) (int, int) {
 
 [View the code](./2/aoc2.go)
 
-<a id="day-3-foggy-forest-"></a>
-
 ## [<img src="./images/day-3.svg" alt="December 3" width="32" /> Foggy Forest](https://adventofcode.com/2026/day/3) [↑](#summary)
 
 How about using a quadratic solution to solve a problem about squares? I don't see how to improve the program's runtime complexity today, so instead let's be mechanics!
@@ -156,8 +150,6 @@ The program checks candidate pairs of points in parallel. A reverse lookup table
 With row-index pruning, a local benchmark measured 162–165 μs.
 
 [View the code](./3/aoc3.go)
-
-<a id="day-4-perilous-pier-"></a>
 
 ## [<img src="./images/day-4.svg" alt="December 4" width="32" /> Perilous Pier](https://adventofcode.com/2026/day/4) [↑](#summary)
 
@@ -189,7 +181,7 @@ This year, not only are characters the stars of the show, but there's also a [fi
 
 I find this year's theme truly poetic. Kudos to u/topaz2078 — it's an absolute ton of fun!
 
-**EDIT:** The [day 8 solution](#day-8-word-pass-) even has us contemplate hundreds of trillions of characters — without ever materializing them in the machine!
+**EDIT:** The [day 8 solution](#-word-pass-) even has us contemplate hundreds of trillions of characters — without ever materializing them in the machine!
 
 <details>
 <summary>Spoiler</summary>
@@ -200,8 +192,6 @@ On day 7 we use the Gaussian elimination technique, and on day 8 the triangular 
 
 </details>
 
-<a id="day-5-rhythmic-factory-"></a>
-
 ## [<img src="./images/day-5.svg" alt="December 5" width="32" /> Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
 
 This solution is also brute-fortish. The microwave is a small state graph: each displayed value is a state, and each button is a transition. The transitions are precomputed, then a single BFS finds each reachable value at its minimum press count, summing values discovered within three presses for part1 and all values for part2.
@@ -209,8 +199,6 @@ This solution is also brute-fortish. The microwave is a small state graph: each 
 Precomputation and search take O(VB) time and O(VB) space, where B is the number of buttons and V is 10,000 the displayable values.
 
 [View the code](./5/aoc5.go)
-
-<a id="day-6-obscured-airfield-"></a>
 
 ## [<img src="./images/day-6.svg" alt="December 6" width="32" /> Obscured Airfield](https://adventofcode.com/2026/day/6) [↑](#summary)
 
@@ -253,8 +241,6 @@ Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking goo
 Average: 4.96
 ```
 
-<a id="day-7-lava-flows-"></a>
-
 ## [<img src="./images/day-7.svg" alt="December 7" width="32" /> Lava Flows](https://adventofcode.com/2026/day/7) [↑](#summary)
 
 As many coders have noticed, the problem describes a system of linear equations that we are tasked with [solving for two variables](https://youtu.be/4_J2EsfVAv0). Although intermediate coordinates can be fractional, I bet (and won) that a lightweight float64 implementation would do the job just as well as say a big.Rat one.
@@ -272,18 +258,14 @@ Byte-based parsing brings it to 66.8 μs.
 
 [View the code](./7/aoc7.go)
 
-<a id="day-8-word-pass-"></a>
-
 ## [<img src="./images/day-8.svg" alt="December 8" width="32" /> Word Pass](https://adventofcode.com/2026/day/8) [↑](#summary)
 
 What happened today in the [solution thread](https://www.reddit.com/r/adventofcode/comments/1yfoqla/2026_day_8_solutions/) is a shame. The only thing I know for sure is that every solution I see out there that has a `charAt()` function and a so-called fast integer `isqrt64()` is parroted: Claude obviously knew about today's problem. Well, I didn't already but I was figuring it out. Eventually, I would have found and built the solution but the thread has spoiled my game. I am disappointed.
 
 **EDIT:** The optimized solution now runs in about **0.2 μs** (Claude's one runs in under 0.8 μs).
-TL;DR the point is to first extend the seed to 64B and then to map both ends of the requested range through one reversal (fallback on block crossing). I believe this day to be mirrorring [day 3](#day-3-foggy-forest-) because it's unusual to encouter a strict O(n²) and then an opposite –and even rarer– O(n log log n) problem.
+TL;DR the point is to first extend the seed to 64B and then to map both ends of the requested range through one reversal (fallback on block crossing). I believe this day to be mirrorring [day 3](#-foggy-forest-) because it's unusual to encouter a strict O(n²) and then an opposite –and even rarer– O(n log log n) problem.
 
 [View the code](./8/aoc8.go)
-
-<a id="day-9-peaceful-parlor-"></a>
 
 ## [<img src="./images/day-9.svg" alt="December 9" width="32" /> Peaceful Parlor](https://adventofcode.com/2026/day/9) [↑](#summary)
 
@@ -303,8 +285,6 @@ The full solve takes about 414 μs on my input.
 </div>
 
 [View the code](./9/aoc9.go)
-
-<a id="day-10-icy-expanse-"></a>
 
 ## [<img src="./images/day-10.svg" alt="December 10" width="32" /> Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
 
@@ -338,8 +318,6 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
 [View the code](./10/aoc10.go)
 
-<a id="day-11-sprawling-warehouse-"></a>
-
 ## [<img src="./images/day-11.svg" alt="December 11" width="32" /> Sprawling Warehouse](https://adventofcode.com/2026/day/11) [↑](#summary)
 
 The best way to illustrate the idea solving part2 is to run it by hand with the first command of today's sample:
@@ -362,8 +340,6 @@ To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
 I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the first to have published this solution. And I can see `u/maneatingape` beat me to the speedup.
 
 [View the code](./11/aoc11.go)
-
-<a id="day-12-unfathomable-workshop-"></a>
 
 ## [<img src="./images/day-12.svg" alt="December 12" width="32" /> Unfathomable Workshop](https://adventofcode.com/2026/day/12) [↑](#summary)
 
