@@ -357,10 +357,6 @@ I also batched the computation according to the available threads: 282 μs.
 
 ## <img src="./images/stop.svg" alt="Stop" width="32" /> How was it? [↑](#summary)
 
-<div align="center">
-  <img src="./images/bullet.png" alt="" width="60%" />
-</div>
-
 This edition is over! It was fantastic.
 
 I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal after the 9 first days).
@@ -465,3 +461,8 @@ Solutions only, excluding tests.
 11 main solve 7/aoc7.go:29:1
 Average: 5.29
 ```
+
+<br>
+<div align="center">
+  <img src="./images/bullet.png" alt="" width="60%" />
+</div>
