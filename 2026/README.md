@@ -344,6 +344,9 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
 The best way to illustrate the idea solving part2 is to run it by hand with the first command of today's sample:
 
+- First of all, each operation either leaves an `x` unchanged or transforms it into `x + c` or `c - x`. In either case, the bound changes at most by `|c|`. Across all operations, that bound can therefore decrease by at most `Σ|c|`.
+To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
+
 - The sum of the sample's absolute constants (see below) is 22821, so the initial bound is 2026 + 22821 = 24847 and we can reach values from `[-24847..24847] x1` (exactly one time) before any command has run.
 
 - `f: +48 if < 460` the first command, breaks the interval in 3:
@@ -354,8 +357,7 @@ The best way to illustrate the idea solving part2 is to run it by hand with the 
 
 - We then apply each operation in the input to the current set of spans and then find the count for our target value. The code stores changes in counts at interval boundaries rather than the intervals themselves; summing the changes up to the target gives its count.
 
-About the sum 22821: First of all, each operation either leaves an `x` unchanged or transforms it into `x + c` or `c - x`. In either case, the bound changes at most by `|c|`. Across all operations, that bound can therefore decrease by at most `Σ|c|`.
-To finish at 2026, a starting value must satisfy: `|start| ≤ 2026 + Σ|c|`.
+
 
 I believe [`u/p88h`](https://www.reddit.com/r/adventofcode/s/QzxCpue4ZT) are the first to have published this solution. And I can see `u/maneatingape` beat me to the speedup.
 
@@ -385,11 +387,11 @@ I also batched the computation according to the available threads: 282 μs.
 
 This edition is over! It was fantastic.
 
-I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal).
+I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal after the 9 first days).
 
 I also had plenty of highs: I wrote many great pieces this year, and my favorite is Day 7. My Day 10 solution is a solid program with plenty of efficient enhancements. It's pretty rare to build a program that does something meaningful in about 250 ns, and Day 2 is proof I had fun that day.
 
-My point stands: At the scale of AoC (and even broadly) fast compiled languages perform similarly. It's no wonder my Go code is on par with—or even faster than—published fast Rust or C implementations. Just take the GC example: It's Go that depends on the GC for various (robust) design choices, not the hot-path of any program implemented with It.
+My point stands: For predictable, compute-bound, allocation-light workloads at modest scale, tuned Go is within noise of tuned Rust/C: if one wants deterministic raw computing power, one should not allocate in the hot path.
 
 Finally, regarding LLMs: I've been using agents to help with performance metacoding tasks this year. What's different is that I dig deeper into the specifics of our inputs when profiling and testing my solutions without wearing myself out. Here is what I found **in the context of AoC**:
 
