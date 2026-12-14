@@ -182,6 +182,7 @@ func (p *puzzle) propagate() {
 func (p *puzzle) solve() (delta int) {
 	n := len(p.masks)
 	offsets := [4]int{-p.w, 1, p.w, -1}
+
 	seen := make([]int32, n)
 	for i := range seen {
 		seen[i] = -1
