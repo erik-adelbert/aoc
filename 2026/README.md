@@ -70,16 +70,16 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
 | [day 8](#-word-pass-)                        |        0.2 |       0.01% |
 | [day 2](#-fulminating-farmland-)             |        0.3 |       0.01% |
 | [day 1](#-dusty-shed-)                       |        2.3 |       0.10% |
-| [day 6](#-obscured-airfield-)                |       20.2 |       0.87% |
-| [day 11](#-sprawling-warehouse-)             |       22.6 |       0.97% |
-| [day 4](#-perilous-pier-)                    |       49.3 |       2.13% |
-| [day 7](#-lava-flows-)                       |       64.9 |       2.80% |
-| [day 3](#-foggy-forest-)                     |       82.8 |       3.57% |
-| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.97% |
-| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.86% |
-| [day 9](#-peaceful-parlor-)                  |      413.6 |      17.84% |
-| [day 10](#-icy-expanse-)                     |     1295.6 |      55.88% |
-| **Total**                                    | **2318.7** | **100.00%** |
+| [day 6](#-obscured-airfield-)                |       20.2 |       0.89% |
+| [day 11](#-sprawling-warehouse-)             |       22.6 |       1.00% |
+| [day 4](#-perilous-pier-)                    |       49.3 |       2.18% |
+| [day 7](#-lava-flows-)                       |       64.9 |       2.87% |
+| [day 3](#-foggy-forest-)                     |       82.8 |       3.66% |
+| [day 5](#-rhythmic-factory-)                 |       92.0 |       4.07% |
+| [day 12](#-unfathomable-workshop-)           |      274.9 |      12.15% |
+| [day 9](#-peaceful-parlor-)                  |      357.3 |      15.79% |
+| [day 10](#-icy-expanse-)                     |     1295.6 |      57.27% |
+| **Total**                                    | **2262.4** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -306,6 +306,9 @@ The full solve takes about 414 μs on my input.
 
 **EDIT:** At first I tried a solution akin to [`u/p88h`](https://www.reddit.com/r/adventofcode/s/NRmxnSqtkQ)'s one. It was able to achieve 500 μs while becoming really heavy. I wasn't satisfied and tried something simpler and I can see others went the [same way](https://www.reddit.com/r/adventofcode/s/wk8j9aFYxQ).
 
+Score loops over rows and columns now and part 2 no longer scores the whole grid again 377 μs.
+seen and id are compact now, there's more preallocations and part2 queue is double-buffered now and doesnt reallocate anymore **357.3 μs**.
+
 <div align="center">
   <img src="./images/pipe.png" alt="" width="40%" />
 </div>
@@ -447,18 +450,18 @@ Go source lines, excluding comments, blank lines, and tests.
 | Day       | Go Lines |
 |:----------|---------:|
 | 2         |       62 |
-| 4         |       67 |
+| 4         |       73 |
 | 1         |       93 |
-| 3         |      105 |
+| 3         |      110 |
 | 8         |      111 |
 | 6         |      123 |
 | 11        |      129 |
 | 5         |      167 |
 | 12        |      235 |
 | 7         |      236 |
-| 9         |      273 |
-| 10        |      430 |
-| **Total** | **2031** |
+| 9         |      284 |
+| 10        |      445 |
+| **Total** | **2068** |
 
 ```text
 ❯ cloc 1 2 3 4 5 6 7 8 9 10 11 12 --not-match-f='_test\.go$'
@@ -466,10 +469,10 @@ Go source lines, excluding comments, blank lines, and tests.
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
 Text                            19            148              0          10420
-Go                              12            625            201           2031
+Go                              12            644            220           2068
 make                             1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                            32            773            201          12452
+SUM:                            32            792            220          12489
 -------------------------------------------------------------------------------
 ```
 
@@ -478,20 +481,20 @@ SUM:                            32            773            201          12452
 Solutions only, excluding tests.
 
 ```text
-32 main (*puzzle).solve 9/aoc9.go:182:1
+34 main (*puzzle).solve 9/aoc9.go:182:1
 30 main findRoutes 12/aoc12.go:208:1
 26 main solve 6/aoc6.go:33:1
 25 main solve 5/aoc5.go:27:1
-18 main all 10/aoc10.go:465:1
+18 main all 10/aoc10.go:490:1
 16 main solve 1/aoc1.go:30:1
 15 main count 11/aoc11.go:87:1
-15 main solve 3/aoc3.go:30:1
-14 main (*puzzle).propagate 9/aoc9.go:127:1
-13 main dist 10/aoc10.go:279:1
+14 main (*puzzle).propagate 9/aoc9.go:126:1
+13 main dist 10/aoc10.go:287:1
+13 main solve 3/aoc3.go:31:1
 12 main mundane 12/aoc12.go:132:1
 12 main (puzzle).paths 10/aoc10.go:106:1
 11 main solve 7/aoc7.go:29:1
-Average: 5.29
+Average: 5.2
 ```
 
 <br>

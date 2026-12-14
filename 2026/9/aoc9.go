@@ -30,10 +30,9 @@ func solve(input []byte) (int, int) {
 
 	p.propagate()
 	p1 := p.score()
+	p2 := p1 + p.solve()
 
-	p.solve()
-
-	return p1, p.score()
+	return p1, p2
 }
 
 var shapes = func() (table [256]uint8) {
@@ -125,7 +124,7 @@ func parse(input []byte) *puzzle {
 }
 
 func (p *puzzle) propagate() {
-	var todo []int
+	todo := make([]int, 0, (p.w-2)*(p.h-2)) // each tile is pushed at most once
 	offsets := [4]int{-p.w, 1, p.w, -1}
 
 	for y := 1; y < p.h-1; y++ {
@@ -179,15 +178,16 @@ func (p *puzzle) propagate() {
 	}
 }
 
-func (p *puzzle) solve() {
+// solve fixes the undecided tiles and returns their total value.
+func (p *puzzle) solve() (delta int) {
 	n := len(p.masks)
 	offsets := [4]int{-p.w, 1, p.w, -1}
-	seen := make([]int, n)
+	seen := make([]int32, n)
 	for i := range seen {
 		seen[i] = -1
 	}
 
-	trace := func(start, direction, id int) int {
+	trace := func(start, direction int, id int32) int {
 		i, k := start, direction
 		for {
 			seen[i] = id
@@ -216,7 +216,7 @@ func (p *puzzle) solve() {
 		e := commons[m]
 		k1 := bits.TrailingZeros8(e)
 		k2 := bits.TrailingZeros8(e & (e - 1))
-		id := len(pairs)
+		id := int32(len(pairs))
 
 		first := trace(i, k1, id)
 
@@ -227,121 +227,139 @@ func (p *puzzle) solve() {
 		pairs = append(pairs, [2]int{first, second})
 	}
 
-	var todo []int
+	cur := make([]int, 0, n)
 	for i, m := range p.masks {
 		if m&(m-1) != 0 {
-			todo = append(todo, i)
+			cur = append(cur, i)
 		}
 	}
 
+	// Undecided tiles are revisited in rounds, in the order they were queued.
+	nxt := make([]int, 0, len(cur))
+
 	ncomp := len(pairs)
-	for len(todo) > 0 {
-		i := todo[0]
-		todo = todo[1:]
+	for len(cur) > 0 {
+		for _, i := range cur {
+			mi := p.masks[i]
 
-		mi := p.masks[i]
-
-		if mi&(mi-1) == 0 { // fixed tile
-			for k, offset := range offsets {
-				j := i + offset
-
-				old := p.masks[j]
-				if old == 0 || old&(old-1) == 0 {
-					continue
+			if mi&(mi-1) == 0 { // fixed tile
+				if mi != 0 {
+					delta += p.value(i, mi)
 				}
 
-				p.masks[j] = old & legal[(k+2)%4][mi]
-			}
+				for k, offset := range offsets {
+					j := i + offset
 
-			seen[i] = len(pairs)
-			pairs = append(pairs, [2]int{i, i})
-			ncomp++
-			for e := commons[mi]; e != 0; e &= e - 1 {
-				k := bits.TrailingZeros8(e)
-
-				j := i + offsets[k]
-
-				if seen[j] < 0 {
-					continue
-				}
-
-				id := seen[i]
-
-				start := pairs[id][0]
-				if start == i {
-					start = pairs[id][1]
-				}
-
-				other := seen[j]
-				if other == id {
-					continue
-				}
-
-				end := 0
-				if pairs[other][0] != j {
-					end = 1
-				}
-
-				seen[start] = other
-				pairs[other][end] = start
-				ncomp--
-			}
-		} else { // undecided tile
-			for _, k := range [2]int{1, 2} {
-				j := i + offsets[k]
-
-				mj := p.masks[j]
-				if mj == 0 || mj&(mj-1) == 0 {
-					continue
-				}
-
-				matched := false
-
-			search:
-				for a, offset := range offsets {
-					first := i + offset
-					if a == k || seen[first] < 0 {
+					old := p.masks[j]
+					if old == 0 || old&(old-1) == 0 {
 						continue
 					}
 
-					if commons[p.masks[first]]&(1<<((a+2)%4)) == 0 {
+					p.masks[j] = old & legal[(k+2)%4][mi]
+				}
+
+				seen[i] = int32(len(pairs))
+				pairs = append(pairs, [2]int{i, i})
+
+				ncomp++
+				for e := commons[mi]; e != 0; e &= e - 1 {
+					k := bits.TrailingZeros8(e)
+
+					j := i + offsets[k]
+
+					if seen[j] < 0 {
 						continue
 					}
 
-					for b, offset := range offsets {
-						second := j + offset
-						if b == (k+2)%4 || seen[second] != seen[first] {
+					id := seen[i]
+
+					start := pairs[id][0]
+					if start == i {
+						start = pairs[id][1]
+					}
+
+					other := seen[j]
+					if other == id {
+						continue
+					}
+
+					end := 0
+					if pairs[other][0] != j {
+						end = 1
+					}
+
+					seen[start] = other
+					pairs[other][end] = start
+					ncomp--
+				}
+			} else { // undecided tile
+				for _, k := range [2]int{1, 2} {
+					j := i + offsets[k]
+
+					mj := p.masks[j]
+					if mj == 0 || mj&(mj-1) == 0 {
+						continue
+					}
+
+					matched := false
+
+				search:
+					for a, offset := range offsets {
+						first := i + offset
+						if a == k || seen[first] < 0 {
 							continue
 						}
 
-						if commons[p.masks[second]]&(1<<((b+2)%4)) != 0 {
-							matched = true
-							break search
+						if commons[p.masks[first]]&(1<<((a+2)%4)) == 0 {
+							continue
 						}
+
+						for b, offset := range offsets {
+							second := j + offset
+							if b == (k+2)%4 || seen[second] != seen[first] {
+								continue
+							}
+
+							if commons[p.masks[second]]&(1<<((b+2)%4)) != 0 {
+								matched = true
+								break search
+							}
+						}
+					}
+
+					if matched {
+						nmi := mi & legal[k][0]
+						nmj := mj & legal[(k+2)%4][0]
+
+						mi, p.masks[i], p.masks[j] = nmi, nmi, nmj
 					}
 				}
 
-				if matched {
-					nmi := mi & legal[k][0]
-					nmj := mj & legal[(k+2)%4][0]
-
-					mi, p.masks[i], p.masks[j] = nmi, nmi, nmj
-				}
+				nxt = append(nxt, i)
 			}
-
-			todo = append(todo, i)
 		}
+
+		cur, nxt = nxt, cur[:0]
 	}
+
+	return
 }
 
 func (p *puzzle) score() (n int) {
-	for i, m := range p.masks {
-		if m != 0 && m&(m-1) == 0 {
-			n += costs[bits.TrailingZeros8(m)] * (i/p.w + 1000*(i%p.w-1))
+	for y := range p.h {
+		for x, m := range p.masks[y*p.w : (y+1)*p.w] {
+			if m != 0 && m&(m-1) == 0 {
+				n += costs[bits.TrailingZeros8(m)] * (y + 1000*(x-1))
+			}
 		}
 	}
 
 	return
+}
+
+// value is the score of the fixed tile m at index i.
+func (p *puzzle) value(i int, m uint8) int {
+	return costs[bits.TrailingZeros8(m)] * (i/p.w + 1000*(i%p.w-1))
 }
 
 func print(a, b int) {

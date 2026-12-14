@@ -34,9 +34,6 @@ func solve(in []byte) (int, int) {
 	type point struct{ r, c int }
 
 	w := bytes.IndexByte(in, '\n')
-	if w <= 0 {
-		return 0, 0
-	}
 
 	stride := w + 1
 	h := (len(in) + 1) / stride

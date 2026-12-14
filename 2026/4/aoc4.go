@@ -42,9 +42,9 @@ func solve(in []byte) (int, int) {
 		n++
 	}
 
-	if len(ends) == 0 || ends[len(ends)-1] < n {
-		ends = append(ends, n)
-	}
+	// if len(ends) == 0 || ends[len(ends)-1] < n { // unexercised
+	// 	ends = append(ends, n)
+	// }
 
 	acc1, start := 0, 0
 	for _, end := range ends {

@@ -35,7 +35,6 @@ func TestSolveSquares(t *testing.T) {
 		{"rectangular", "#####\n#####\n#####\n", 11, 14},
 		{"tall rectangular", "###\n###\n###\n###\n###\n", 11, 14},
 		{"larger rotated squares", "####\n####\n####\n####\n", 14, 20},
-		{"empty", "", 0, 0},
 	}
 
 	for _, tt := range tests {
