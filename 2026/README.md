@@ -21,17 +21,18 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
   <a href="#-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a>
   <a href="#-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a>
   <a href="#-perilous-pier-"><img src="./images/day-4.svg" alt="December 4" width="48"/></a>
-  <a href="#how-is-it-going-"><img src="./images/settings.svg" alt="How is it going?" width="48"/></a>
+  <a href="#how-is-it-going-"><img src="./images/pause.svg" alt="How is it going?" width="48"/></a>
   <a href="#-rhythmic-factory-"><img src="./images/day-5.svg" alt="December 5" width="48"/></a>
   <a href="#-obscured-airfield-"><img src="./images/day-6.svg" alt="December 6" width="48"/></a>
-  <a href="#on-the-6th-day"><img src="./images/settings.svg" alt="On the 6th day" width="48"/></a>
+  <a href="#on-the-6th-day"><img src="./images/pause.svg" alt="On the 6th day" width="48"/></a>
   <a href="#-lava-flows-"><img src="./images/day-7.svg" alt="December 7" width="48"/></a>
   <a href="#-word-pass-"><img src="./images/day-8.svg" alt="December 8" width="48"/></a>
   <a href="#-peaceful-parlor-"><img src="./images/day-9.svg" alt="December 9" width="48"/></a>
   <a href="#-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a>
   <a href="#-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a>
   <a href="#-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a>
-  <a href="#how-was-it-"><img src="./images/finish.svg" alt="How was it?" width="48"/></a>
+  <a href="#how-was-it-"><img src="./images/stop.svg" alt="How was it?" width="48"/></a>
+  <a href="#more-metrics-"><img src="./images/settings.svg" alt="More Metrics" width="48"/></a>
 </p>
 
 - [Timings](#timings-)
@@ -51,6 +52,7 @@ This repository contains optimized solutions for Advent of Code 2026, implemente
 - [Day 11:](#-sprawling-warehouse-) Sprawling Warehouse
 - [Day 12:](#-unfathomable-workshop-) Unfathomable Workshop
 - [How was it?](#how-was-it-)
+- [More Metrics](#more-metrics-)
 
 ## Timings [↑](#summary)
 
@@ -171,7 +173,7 @@ checking the rest of each congruence class.
 
 <a id="how-is-it-going-"></a>
 
-## <img src="./images/settings.svg" alt="System settings" width="32" /> How is it going? [↑](#summary)
+## <img src="./images/pause.svg" alt="Pause" width="32" /> How is it going? [↑](#summary)
 
 Every year, as we work through the challenges, we discover a common technical thread running throughout the journey: a recurring data structure, a programming technique, or some clever trick that can make your day.
 
@@ -212,7 +214,7 @@ I have been asked about the vector math in the solution: it uses [Cramer's rule]
 
 <a id="on-the-6th-day"></a>
 
-## <img src="./images/settings.svg" alt="System settings" width="32" /> On the 6th day [↑](#summary)
+## <img src="./images/pause.svg" alt="Pause" width="32" /> On the 6th day [↑](#summary)
 
 Surely, this year my collection is more about achieving the smallest runtime than anything else. I believe studying these solutions will benefit the most for fairly experienced coders.
 
@@ -353,7 +355,7 @@ I also batched the computation according to the available threads: 282 μs.
 
 <a id="how-was-it-"></a>
 
-## <img src="./images/finish.svg" alt="Racing finish flag" width="32" /> How was it? [↑](#summary)
+## <img src="./images/stop.svg" alt="Stop" width="32" /> How was it? [↑](#summary)
 
 <div align="center">
   <img src="./images/bullet.png" alt="" width="60%" />
@@ -381,6 +383,87 @@ The one thing really different from work (except that I write most of the actual
 
 Many thanks to the AoC team!
 Happy coding!
+
+<a id="more-metrics-"></a>
+
+## <img src="./images/settings.svg" alt="System settings" width="32" /> More Metrics [↑](#summary)
+
+<div align="center">
+  <img src="./images/severance.png" alt="A Severance Lumon OS screen displaying numbers" width="60%" />
+</div>
+
+### Inputs
+
+| Day | Lines | Chars | Type    |
+|:----|------:|------:|---------|
+| 1   |    3K |   10K | numbers |
+| 2   |     1 |    1K | string  |
+| 3   |   150 |   25K | grid    |
+| 4   |    5K |   25K | strings |
+| 5   |     1 |    50 | tokens  |
+| 6   |    2K |   25K | graph   |
+| 7   |    1K |   25K | tokens  |
+| 8   |     3 |    60 | hybrid  |
+| 9   |   150 |   20K | grid    |
+| 10  |   100 |    7K | grids   |
+| 11  |   200 |    6K | tokens  |
+| 12  |    2K |   30K | hybrid  |
+
+Rounded-up upper bounds (K = 1,000).
+
+### LOC
+
+Go source lines, excluding comments, blank lines, and tests.
+
+| Day       | Go Lines |
+|:----------|---------:|
+| 2         |       62 |
+| 4         |       67 |
+| 1         |       93 |
+| 3         |      105 |
+| 8         |      111 |
+| 6         |      123 |
+| 11        |      129 |
+| 5         |      167 |
+| 12        |      235 |
+| 7         |      236 |
+| 9         |      273 |
+| 10        |      430 |
+| **Total** | **2031** |
+
+```text
+❯ cloc 1 2 3 4 5 6 7 8 9 10 11 12 --not-match-f='_test\.go$'
+-------------------------------------------------------------------------------
+Language                     files          blank        comment           code
+-------------------------------------------------------------------------------
+Text                            19            148              0          10420
+Go                              12            625            201           2031
+make                             1              0              0              1
+-------------------------------------------------------------------------------
+SUM:                            32            773            201          12452
+-------------------------------------------------------------------------------
+```
+
+### Cyclomatic complexity over 10
+
+Solutions only, excluding tests.
+
+```text
+32 main (*puzzle).solve 9/aoc9.go:182:1
+30 main findRoutes 12/aoc12.go:208:1
+26 main solve 6/aoc6.go:33:1
+25 main solve 5/aoc5.go:27:1
+18 main all 10/aoc10.go:465:1
+16 main solve 1/aoc1.go:30:1
+15 main count 11/aoc11.go:87:1
+15 main solve 3/aoc3.go:30:1
+14 main (*puzzle).propagate 9/aoc9.go:127:1
+13 main dist 10/aoc10.go:279:1
+12 main mundane 12/aoc12.go:132:1
+12 main (puzzle).paths 10/aoc10.go:106:1
+11 main solve 7/aoc7.go:29:1
+Average: 5.29
+```
 
 <br>
 <div align="center">
