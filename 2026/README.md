@@ -70,16 +70,16 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
 | [day 8](#-word-pass-)                        |        0.2 |       0.01% |
 | [day 2](#-fulminating-farmland-)             |        0.3 |       0.01% |
 | [day 1](#-dusty-shed-)                       |        2.3 |       0.10% |
-| [day 6](#-obscured-airfield-)                |       20.2 |       0.84% |
-| [day 11](#-sprawling-warehouse-)             |       22.6 |       0.94% |
-| [day 4](#-perilous-pier-)                    |       49.3 |       2.06% |
-| [day 7](#-lava-flows-)                       |       64.9 |       2.71% |
-| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.84% |
-| [day 3](#-foggy-forest-)                     |      162.0 |       6.76% |
-| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.46% |
-| [day 9](#-peaceful-parlor-)                  |      413.6 |      17.25% |
-| [day 10](#-icy-expanse-)                     |     1295.6 |      54.03% |
-| **Total**                                    | **2397.9** | **100.00%** |
+| [day 6](#-obscured-airfield-)                |       20.2 |       0.87% |
+| [day 11](#-sprawling-warehouse-)             |       22.6 |       0.97% |
+| [day 4](#-perilous-pier-)                    |       49.3 |       2.13% |
+| [day 7](#-lava-flows-)                       |       64.9 |       2.80% |
+| [day 3](#-foggy-forest-)                     |       82.8 |       3.57% |
+| [day 5](#-rhythmic-factory-)                 |       92.0 |       3.97% |
+| [day 12](#-unfathomable-workshop-)           |      274.9 |      11.86% |
+| [day 9](#-peaceful-parlor-)                  |      413.6 |      17.84% |
+| [day 10](#-icy-expanse-)                     |     1295.6 |      55.88% |
+| **Total**                                    | **2318.7** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -161,6 +161,8 @@ How about using a quadratic solution to solve a problem about squares? I don't s
 The program checks candidate pairs of points in parallel. A reverse lookup table narrows each row to points whose other square corners fit in the grid. The work partitioning, atomic chunk allocation, local accumulation, and final reduction are worth having a look.
 
 With row-index pruning, a local benchmark measured 162–165 μs.
+
+**EDIT** The grid is now stored 3 times as bitsets (rows, columns bottom-up, anti-diagonals) in one flat []uint64. squaner ANDs the three bitsets and counts the set bits, covering 64 values of δc per step. Part 1 is bit 0. word() is now split with line being inlined. The memory is divided by 3 and the new timing is 82.8 μs.
 
 [View the code](./3/aoc3.go)
 

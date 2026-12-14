@@ -13,6 +13,7 @@ package main
 import (
 	"bytes"
 	"io"
+	"math/bits"
 	"os"
 	"runtime"
 	"strconv"
@@ -32,60 +33,71 @@ func solve(in []byte) (int, int) {
 
 	type point struct{ r, c int }
 
-	points := make([]point, 0, pointsz)
-
 	w := bytes.IndexByte(in, '\n')
+	if w <= 0 {
+		return 0, 0
+	}
 
 	stride := w + 1
-	index := make([]int, 0, len(in)+1)
+	h := (len(in) + 1) / stride
 
-	r := 0 // row index
-	for o := 0; o < len(in); o += stride {
-		row := in[o : o+w]
+	// Each line of the grid is stored as a bitset three times, so that for a
+	// fixed first corner a and row offset δr, bit δc of each line tells
+	// whether one of the three other corners exists:
+	//
+	//	b = (a.r+δr, a.c+δc)          rows, read from a.c
+	//	d = (a.r-δc, a.c+δr)          columns bottom up, read from h-1-a.r
+	//	c = (a.r+δr-δc, a.c+δr+δc)    anti-diagonals, read from a.c+δr
+	//
+	// Out-of-grid corners are bits that are never set.
+	wpl := 2*max(w, h)>>6 + 2 // words per line: offsets and δc are below max(w, h)
 
-		for c, ch := range row { // column index and character
-			index = append(index, len(points))
+	lines := make([]uint64, (h+w+h+w-1)*wpl)
+
+	set := func(i, bit int) {
+		lines[i*wpl+bit>>6] |= 1 << (bit & 63)
+	}
+
+	rows, cols, anti := 0, h, h+w // line offsets
+
+	points := make([]point, 0, pointsz)
+
+	for r := range h {
+		for c, ch := range in[r*stride : r*stride+w] {
 			if ch == '#' {
 				points = append(points, point{r, c})
+
+				set(rows+r, c)
+				set(cols+c, h-1-r)
+				set(anti+r+c, c)
 			}
 		}
-
-		index = append(index, len(points))
-		r++
 	}
 
 	squaner := func(start, end int) (int, int) {
-		cell := func(p point) byte {
-			return in[p.r*stride+p.c]
-		}
-
 		nalign, nsquare := 0, 0 // part 1 and part 2 counts
-		for i := start; i < end; i++ {
-			a := points[i] // first corner of the square
-			δmax := w - 1 - a.c
-
+		for _, a := range points[start:end] {
 			// exactly one directed edge per square has δr > 0 and δc >= 0.
-			for br := a.r + 1; br < r && br-a.r <= δmax; br++ {
-				δr := br - a.r
-				from := index[br*stride+a.c]
-				// bound δc so the other corners stay above and to the right of a.
-				to := index[br*stride+min(w-δr, a.c+a.r+1)]
-
-				for _, b := range points[from:to] { // second corner
-					δc := b.c - a.c
-
-					c := point{r: b.r - δc, c: b.c + δr} // third corner
-					d := point{r: a.r - δc, c: a.c + δr} // fourth corner
-
-					if cell(c) != '#' || cell(d) != '#' {
-						continue
-					}
-
-					nsquare++
-					if δc == 0 {
-						nalign++
-					}
+			for δr := 1; δr < h-a.r; δr++ {
+				// b, c and d stay in the grid: δc <= a.r and a.c+δr+δc < w.
+				δcmax := min(a.r, w-1-a.c-δr)
+				if δcmax < 0 {
+					break
 				}
+
+				// line starts, in bits
+				B, D, C := (rows+a.r+δr)*wpl<<6, (cols+a.c+δr)*wpl<<6, (anti+a.r+a.c+2*δr)*wpl<<6
+				ob, od, oc := B+a.c, D+h-1-a.r, C+a.c+δr
+
+				m := word(lines, ob) & word(lines, od) & word(lines, oc)
+				nalign += int(m & 1) // δc == 0
+
+				for o := 64; o <= δcmax; o += 64 {
+					nsquare += bits.OnesCount64(m)
+					m = word(lines, ob+o) & word(lines, od+o) & word(lines, oc+o)
+				}
+
+				nsquare += bits.OnesCount64(m)
 			}
 		}
 
@@ -143,6 +155,12 @@ func solve(in []byte) (int, int) {
 	}
 
 	return nalign, nsquare
+}
+
+// word returns the 64 bits of set starting at bit off.
+func word(set []uint64, off int) uint64 {
+	i, s := off>>6, uint(off&63)
+	return set[i]>>s | set[i+1]<<(64-s) // a 64-bit shift yields 0
 }
 
 func print(a, b int) {
