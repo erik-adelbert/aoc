@@ -37,9 +37,9 @@ func solve(input []byte, target int) (int, int) {
 
 		n := 0
 		for field := range bytes.FieldsSeq(line) {
-			if n == len(fields) {
-				break
-			}
+			// if n == len(fields) { // not exercized in the input
+			// 	break
+			// }
 
 			fields[n] = field
 			n++
