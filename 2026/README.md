@@ -478,18 +478,18 @@ Go source lines, excluding comments, blank lines, and tests.
 | Day       | Go Lines |
 |:----------|---------:|
 | 2         |       62 |
-| 4         |       73 |
+| 4         |       70 |
 | 1         |       93 |
-| 3         |      110 |
-| 8         |      111 |
+| 8         |      105 |
+| 3         |      107 |
 | 6         |      123 |
 | 11        |      129 |
 | 5         |      167 |
-| 12        |      235 |
 | 7         |      236 |
+| 12        |      241 |
 | 9         |      284 |
 | 10        |      445 |
-| **Total** | **2068** |
+| **Total** | **2062** |
 
 ```text
 ❯ cloc 1 2 3 4 5 6 7 8 9 10 11 12 --not-match-f='_test\.go$'
@@ -497,10 +497,10 @@ Go source lines, excluding comments, blank lines, and tests.
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
 Text                            19            148              0          10420
-Go                              12            644            220           2068
+Go                              12            641            226           2062
 make                             1              0              0              1
 -------------------------------------------------------------------------------
-SUM:                            32            792            220          12489
+SUM:                            32            789            226          12483
 -------------------------------------------------------------------------------
 ```
 
@@ -556,4 +556,6 @@ Average: 5.2
   <a href="https://en.wikipedia.org/wiki/Project_V150"><img src="./images/bullet.jpeg" alt="TGV world speed record train" width="60%" /></a>
   <br>
   <sup><a href="https://commons.wikimedia.org/wiki/File:TGV_World_Speed_Record_574_km_per_hour.jpg">Alain Stoll</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, via Wikimedia Commons</sup>
+  <br>
+  <a href="https://youtu.be/fNrg11GHIik">Discover the french TGV on Youtube</a>
 </div>
