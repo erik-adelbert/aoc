@@ -3,7 +3,7 @@ GO = go build
 TARGETS := bench binrun build check clean header run test
 
 SUBDIRS := $(wildcard */.)
-SUBDIRS := $(filter-out download/. header/. runtime/. images/. 13/., $(SUBDIRS))
+SUBDIRS := $(filter-out download/. header/. runtime/. images/. scripts/. 13/., $(SUBDIRS))
 
 # Default recursive targets
 $(TARGETS): $(SUBDIRS)

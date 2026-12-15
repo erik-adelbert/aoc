@@ -424,6 +424,12 @@ Happy coding!
 
 ## <img src="./images/settings.svg" alt="System settings" width="32" /> More Metrics [↑](#summary)
 
+<div align="center">
+  <img src="./images/metrics.png" alt="Grouped bar chart of each day's share of the 2026 totals for input size, timing and lines of code, days 1 to 12" width="100%" />
+</div>
+
+Each bar is the day's share of its own 12-day total, so input size, timing and LOC compare on one scale. Values are in the tables below and in [Timings](#timings-).
+
 ### Inputs
 
 | Day | Lines | Chars | Type    |
