@@ -241,8 +241,6 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 	parent := make([]int32, len(tiles))
 	todo := make([]uint16, 0, len(tiles))
 
-	steps := [4][2]int{{0, -1}, {1, 0}, {0, 1}, {-1, 0}}
-
 	for a, start := range doors {
 		// init the routes for the current starting door
 		for b := range 4 {
@@ -260,25 +258,26 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 		todo = append(todo[:0], uint16(start))
 		for head := 0; head < len(todo); head++ {
 			i := int(todo[head])
-			x, y := i%n, i/n
+			m := masks[tiles[i]]
+			y := i / n
+			x := i - y*n
 
-			for dir, step := range steps {
-				if masks[tiles[i]]&(1<<dir) == 0 {
-					continue
-				}
-
-				nx, ny := x+step[0], y+step[1]
-				if nx < 0 || nx >= n || ny < 0 || ny >= n {
-					continue
-				}
-
-				j := ny*n + nx
-				if masks[tiles[j]]&(1<<((dir+2)%4)) != 0 && parent[j] < 0 {
-					parent[j] = int32(i)
-					todo = append(todo, uint16(j))
-				}
+			// Directions are written out: one mask load and one division per
+			// tile, and a small contiguous body.
+			if m&(1<<up) != 0 && y > 0 {
+				todo = link(tiles, &masks, parent, todo, i, i-n, 1<<down)
+			}
+			if m&(1<<right) != 0 && x < n-1 {
+				todo = link(tiles, &masks, parent, todo, i, i+1, 1<<left)
+			}
+			if m&(1<<down) != 0 && y < n-1 {
+				todo = link(tiles, &masks, parent, todo, i, i+n, 1<<up)
+			}
+			if m&(1<<left) != 0 && x > 0 {
+				todo = link(tiles, &masks, parent, todo, i, i-1, 1<<right)
 			}
 		}
+
 		// trace back the path from each reachable door to the starting door
 		startOpen := masks[tiles[start]]&(1<<a) != 0
 		for b, end := range doors {
@@ -315,6 +314,15 @@ func findRoutes(tiles []byte, n int, base *[256]distances) routes {
 	}
 
 	return res
+}
+
+// link queues tile j from tile i if j opens back towards i and is unseen.
+func link(tiles []byte, masks *[256]uint8, parent []int32, todo []uint16, i, j int, back uint8) []uint16 {
+	if masks[tiles[j]]&back != 0 && parent[j] < 0 {
+		parent[j] = int32(i)
+		todo = append(todo, uint16(j))
+	}
+	return todo
 }
 
 func print(a int64) {

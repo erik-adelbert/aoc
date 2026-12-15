@@ -26,7 +26,7 @@ times = {
     9: 357.3,
     10: 1295.6,
     11: 22.6,
-    12: 274.9,
+    12: 251.8,
 }
 
 # Input chars, rounded-up upper bounds (More Metrics > Inputs)

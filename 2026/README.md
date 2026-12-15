@@ -68,16 +68,16 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
 | [day 8](#-word-pass-)                        |        0.2 |       0.01% |
 | [day 2](#-fulminating-farmland-)             |        0.3 |       0.01% |
 | [day 1](#-dusty-shed-)                       |        2.3 |       0.10% |
-| [day 6](#-obscured-airfield-)                |       20.2 |       0.89% |
-| [day 11](#-sprawling-warehouse-)             |       22.6 |       1.00% |
-| [day 4](#-perilous-pier-)                    |       49.3 |       2.18% |
-| [day 7](#-lava-flows-)                       |       64.9 |       2.87% |
-| [day 3](#-foggy-forest-)                     |       82.8 |       3.66% |
-| [day 5](#-rhythmic-factory-)                 |       92.0 |       4.07% |
-| [day 12](#-unfathomable-workshop-)           |      274.9 |      12.15% |
-| [day 9](#-peaceful-parlor-)                  |      357.3 |      15.79% |
-| [day 10](#-icy-expanse-)                     |     1295.6 |      57.27% |
-| **Total**                                    | **2262.4** | **100.00%** |
+| [day 6](#-obscured-airfield-)                |       20.2 |       0.90% |
+| [day 11](#-sprawling-warehouse-)             |       22.6 |       1.01% |
+| [day 4](#-perilous-pier-)                    |       49.3 |       2.20% |
+| [day 7](#-lava-flows-)                       |       64.9 |       2.90% |
+| [day 3](#-foggy-forest-)                     |       82.8 |       3.70% |
+| [day 5](#-rhythmic-factory-)                 |       92.0 |       4.11% |
+| [day 12](#-unfathomable-workshop-)           |      251.8 |      11.24% |
+| [day 9](#-peaceful-parlor-)                  |      357.3 |      15.96% |
+| [day 10](#-icy-expanse-)                     |     1295.6 |      57.86% |
+| **Total**                                    | **2239.3** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -405,7 +405,8 @@ Let's declare mission complete!
 
 **EDIT:**
 I specialized the code for the real input, so it no longer supports the sample.
-I also batched the computation according to the available threads: 275 μs.
+I also batched the computation according to the available threads 275 μs.
+The hot loop in findRoute is now lighter 252 μs.
 
 [View the code](./12/aoc12.go)
 
