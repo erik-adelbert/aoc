@@ -24,18 +24,18 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
   <a href="#-fulminating-farmland-"><img src="./images/day-2.svg" alt="December 2" width="48"/></a>
   <a href="#-foggy-forest-"><img src="./images/day-3.svg" alt="December 3" width="48"/></a>
   <a href="#-perilous-pier-"><img src="./images/day-4.svg" alt="December 4" width="48"/></a>
-  <a href="#how-is-it-going-"><img src="./images/pause.svg" alt="How is it going?" width="48"/></a>
+  <a href="#how-is-it-going-"><img src="./images/coffee.svg" alt="How is it going?" width="48"/></a>
   <a href="#-rhythmic-factory-"><img src="./images/day-5.svg" alt="December 5" width="48"/></a>
   <a href="#-obscured-airfield-"><img src="./images/day-6.svg" alt="December 6" width="48"/></a>
-  <a href="#on-the-6th-day"><img src="./images/pause.svg" alt="On the 6th day" width="48"/></a>
+  <a href="#on-the-6th-day"><img src="./images/hourglass.svg" alt="On the 6th day" width="48"/></a>
   <a href="#-lava-flows-"><img src="./images/day-7.svg" alt="December 7" width="48"/></a>
   <a href="#-word-pass-"><img src="./images/day-8.svg" alt="December 8" width="48"/></a>
   <a href="#-peaceful-parlor-"><img src="./images/day-9.svg" alt="December 9" width="48"/></a>
   <a href="#-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a>
   <a href="#-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a>
   <a href="#-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a>
-  <a href="#how-was-it-"><img src="./images/stop.svg" alt="How was it?" width="48"/></a>
-  <a href="#more-metrics-"><img src="./images/settings.svg" alt="More Metrics" width="48"/></a>
+  <a href="#how-was-it-"><img src="./images/flag.svg" alt="How was it?" width="48"/></a>
+  <a href="#more-metrics-"><img src="./images/bars.svg" alt="More Metrics" width="48"/></a>
 </p>
 
 - [Timings](#timings-)
@@ -189,7 +189,7 @@ Both parts run sequentially. This technique has been published by [`u/p88h`](htt
 
 <a id="how-is-it-going-"></a>
 
-## <img src="./images/pause.svg" alt="Pause" width="32" /> How is it going? [↑](#summary)
+## <img src="./images/coffee.svg" alt="Coffee break" width="32" /> How is it going? [↑](#summary)
 
 Every year, as we work through the challenges, we discover a common technical thread running throughout the journey: a recurring data structure, a programming technique, or some clever trick that can make your day.
 
@@ -234,7 +234,7 @@ I have been asked about the vector math in the solution: it uses [Cramer's rule]
 
 <a id="on-the-6th-day"></a>
 
-## <img src="./images/pause.svg" alt="Pause" width="32" /> On the 6th day [↑](#summary)
+## <img src="./images/hourglass.svg" alt="Hourglass" width="32" /> On the 6th day [↑](#summary)
 
 Surely, this year my collection is more about achieving the smallest runtime than anything else. I believe studying these solutions will benefit the most for fairly experienced coders.
 
@@ -397,7 +397,7 @@ I also batched the computation according to the available threads: 275 μs.
 
 <a id="how-was-it-"></a>
 
-## <img src="./images/stop.svg" alt="Stop" width="32" /> How was it? [↑](#summary)
+## <img src="./images/flag.svg" alt="Finish" width="32" /> How was it? [↑](#summary)
 
 This edition is over! It was fantastic.
 
@@ -429,7 +429,7 @@ Happy coding!
 
 <a id="more-metrics-"></a>
 
-## <img src="./images/settings.svg" alt="System settings" width="32" /> More Metrics [↑](#summary)
+## <img src="./images/bars.svg" alt="Metrics" width="32" /> More Metrics [↑](#summary)
 
 <div align="center">
   <img src="./images/metrics.png" alt="Grouped bar chart of each day's share of the 2026 totals for input size, timing and lines of code, days 1 to 12" width="100%" />
