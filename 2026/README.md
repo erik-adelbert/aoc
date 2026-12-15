@@ -411,7 +411,7 @@ I also batched the computation according to the available threads: 275 μs.
 
 <a id="how-was-it-"></a>
 
-## <img src="./images/flag.svg" alt="Train" width="32" /> How was it? [↑](#summary)
+## <img src="./images/station.svg" alt="Train" width="32" /> How was it? [↑](#summary)
 
 This edition is over! It was fantastic.
 
