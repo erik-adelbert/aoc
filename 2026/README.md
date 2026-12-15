@@ -342,7 +342,7 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 <div align="center">
   <img src="./images/mouse.png" alt="Green Giant micromouse robot" width="40%" />
   <br>
-  <small><a href="https://commons.wikimedia.org/wiki/File:Micromouse_Green_Giant_V1.3.jpg">Green Giant V1.3</a> by <a href="http://greenye.net/">Luzhou Ye</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+  <sup><a href="https://commons.wikimedia.org/wiki/File:Micromouse_Green_Giant_V1.3.jpg">Green Giant V1.3</a> by <a href="http://greenye.net/">Luzhou Ye</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></sup>
   <br>
   <a href="https://youtu.be/ZMQbHMgK2rw">Discover Micromouse racing</a>
 </div>
