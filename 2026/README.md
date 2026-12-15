@@ -331,7 +331,7 @@ Today, I am a little bit disappointed. Neither I nor the sub can see any other w
 
 And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 
-- Stronger heuristic: pairwise distances or compact cached route supersequences estimate the remaining shared commands.
+- Stronger heuristic: pairwise distances or compact cached route–supersequences estimate the remaining shared commands.
 - Faster state handling: the two-robot search uses compact flat arrays and priority buckets instead of a hash map and heap.
 - Precomputed transitions: robot moves and reverse moves for pairwise distances are looked up rather than recalculated.
 - Queue reuse: pairwise breadth-first searches share a scratch queue.
