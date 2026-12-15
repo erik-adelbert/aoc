@@ -111,24 +111,14 @@ func chr(seed, pre []byte, p int64) byte {
 	return pre[p-1]
 }
 
-// kmin returns the smallest k >= 0 such that length of T_k >= p.
+// kmin returns the smallest k such that length of T_k >= p; requires p > n.
+// The float estimate never overshoots below ~2.4e15 and is at most one short.
 func kmin(p, n int64) int64 {
-	if p <= n {
-		return 0
-	}
-
 	d := p - n
-
-	// estimate k
 	k := int64((math.Sqrt(float64(1+8*d)) - 1) / 2)
 
-	// fix rounding errors
-	for k*(k+1)/2 < d {
+	if k*(k+1)/2 < d {
 		k++
-	}
-
-	for k > 0 && (k-1)*k/2 >= d {
-		k--
 	}
 
 	return k

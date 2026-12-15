@@ -504,6 +504,32 @@ SUM:                            32            792            220          12489
 -------------------------------------------------------------------------------
 ```
 
+### Real-input coverage
+
+Go statements executed by one run of each solution on its own input, excluding tests.
+
+| Day       | Statements | Run | Coverage |
+|:----------|-----------:|----:|---------:|
+| 1         |         54 |  40 |    74.1% |
+| 2         |         28 |  28 |   100.0% |
+| 3         |         73 |  73 |   100.0% |
+| 4         |         42 |  42 |   100.0% |
+| 5         |         97 |  97 |   100.0% |
+| 6         |         81 |  81 |   100.0% |
+| 7         |        142 | 142 |   100.0% |
+| 8         |         69 |  69 |   100.0% |
+| 9         |        184 | 184 |   100.0% |
+| 10        |        268 | 268 |   100.0% |
+| 11        |         77 |  77 |   100.0% |
+| 12        |        141 | 141 |   100.0% |
+| **Total** | **1256** | **1242** | **98.9%** |
+
+Day 1 has four parsing paths, one per input size, and my input only takes the 16-byte one.
+
+```text
+❯ bash scripts/coverage.sh
+```
+
 ### Cyclomatic complexity over 10
 
 Solutions only, excluding tests.

@@ -72,7 +72,7 @@ func period(masks []byte, n int) int {
 	const maxUint64 uint64 = math.MaxUint64
 
 search:
-	for k := 1; k <= n; k++ {
+	for k := 1; k < n; k++ {
 		for j := 0; j < k; j += 8 {
 
 			fits := maxUint64
@@ -96,7 +96,8 @@ search:
 		return k
 	}
 
-	return 0
+	// Period n always fits: each residue class holds a single position.
+	return n
 }
 
 func print(a, b int) {
