@@ -4,7 +4,6 @@
 
 This repository contains optimized solutions for [Advent of Code 2026](https://adventofcode.com/2026), implemented in [Go](https://en.wikipedia.org/wiki/Go_(programming_language)) with a focus on performance and educational value. Each day's solution is implemented in a single [Go](https://go.dev) source file, without external dependencies. All timings are measured on an Apple MacBook Air M4 (24GB), using Go 1.27.0 on Darwin/arm64. They cover input parsing and all puzzle parts.
 
-
 <table align="center">
   <tr>
     <td align="center"><i>
@@ -14,7 +13,6 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
     </i></td>
   </tr>
 </table>
-
 
 ## Quick Navigation
 
@@ -113,6 +111,10 @@ This year, I'll be using Go benchmarks to measure average runtimes. At an averag
 
 Happy coding!
 
+<div align="center">
+  <a href="https://en.wikipedia.org/wiki/Karskaya_railway_station"><img src="./images/karskaya.jpeg" alt="northernmost train station" width="60%" /></a>
+</div>
+
 [View the code](./1/aoc1.go)
 
 <a id="-fulminating-farmland-"></a>
@@ -208,6 +210,12 @@ On day 7 we use the Gaussian elimination technique, and on day 8 the triangular 
 
 </details>
 
+<div align="center">
+  <a href="https://fr.wikipedia.org/wiki/Train_fantôme"><img src="./images/ghost.jpeg" alt="Ghost train attraction" width="60%" /></a>
+  <br>
+  <sup><a href="https://commons.wikimedia.org/wiki/File:WienGeisterbahnRoterAdler.jpg">Extrawurst assumed.</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</sup>
+</div>
+
 <a id="-rhythmic-factory-"></a>
 
 ## [<img src="./images/day-5.svg" alt="December 5" width="32" /> Rhythmic Factory](https://adventofcode.com/2026/day/5) [↑](#summary)
@@ -260,6 +268,12 @@ Anyway, with a total runtime of 338.6 μs across 895 LoC, things are looking goo
 10 main period 4/aoc4.go:57:1
 Average: 4.96
 ```
+
+<div align="center">
+  <a href="https://en.wikipedia.org/wiki/Orient_Express"><img src="./images/orientexpress.jpeg" alt="Orient Express" width="60%" /></a>
+  <br>
+  <sup><a href="https://commons.wikimedia.org/wiki/File:Orient_Express_Buchs.jpg">Murdockcrc</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons</sup>
+</div>
 
 <a id="-lava-flows-"></a>
 
@@ -397,7 +411,7 @@ I also batched the computation according to the available threads: 275 μs.
 
 <a id="how-was-it-"></a>
 
-## <img src="./images/flag.svg" alt="Finish" width="32" /> How was it? [↑](#summary)
+## <img src="./images/flag.svg" alt="Train" width="32" /> How was it? [↑](#summary)
 
 This edition is over! It was fantastic.
 
@@ -512,5 +526,7 @@ Average: 5.2
 
 <br>
 <div align="center">
-  <img src="./images/bullet.png" alt="" width="60%" />
+  <a href="https://en.wikipedia.org/wiki/Project_V150"><img src="./images/bullet.jpeg" alt="TGV world speed record train" width="60%" /></a>
+  <br>
+  <sup><a href="https://commons.wikimedia.org/wiki/File:TGV_World_Speed_Record_574_km_per_hour.jpg">Alain Stoll</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, via Wikimedia Commons</sup>
 </div>
