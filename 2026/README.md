@@ -337,8 +337,14 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 - Queue reuse: pairwise breadth-first searches share a scratch queue.
 - Parallel execution.
 
+<details>
+<summary>Visualize the search</summary>
+
 [Visualize the search](https://github.com/user-attachments/assets/4e3b3c01-cb75-4c07-8724-b4e16394e9bd)
 
+</details>
+
+<br>
 <div align="center">
   <img src="./images/mouse.png" alt="Green Giant micromouse robot" width="40%" />
   <br>
@@ -346,6 +352,7 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
   <br>
   <a href="https://youtu.be/ZMQbHMgK2rw">Discover Micromouse racing</a>
 </div>
+<br>
 
 [View the code](./10/aoc10.go)
 
