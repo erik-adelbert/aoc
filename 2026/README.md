@@ -32,7 +32,7 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
   <a href="#-icy-expanse-"><img src="./images/day-10.svg" alt="December 10" width="48"/></a>
   <a href="#-sprawling-warehouse-"><img src="./images/day-11.svg" alt="December 11" width="48"/></a>
   <a href="#-unfathomable-workshop-"><img src="./images/day-12.svg" alt="December 12" width="48"/></a>
-  <a href="#how-was-it-"><img src="./images/flag.svg" alt="How was it?" width="48"/></a>
+  <a href="#how-was-it-"><img src="./images/station.svg" alt="How was it?" width="48"/></a>
   <a href="#more-metrics-"><img src="./images/bars.svg" alt="More Metrics" width="48"/></a>
 </p>
 
