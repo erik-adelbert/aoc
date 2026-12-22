@@ -15,7 +15,6 @@ import (
 	"io"
 	"math"
 	"os"
-	"slices"
 	"strconv"
 )
 
@@ -49,10 +48,6 @@ func solve(input []byte) (point, point) {
 			points = append(points, i)
 		}
 	}
-
-	slices.SortFunc(points, func(a, b int) int {
-		return int(pts[a].id - pts[b].id)
-	})
 
 	points = append(points, sid, xid)
 
