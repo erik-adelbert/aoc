@@ -351,6 +351,11 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 - Queue reuse: pairwise breadth-first searches share a scratch queue.
 - Parallel execution.
 
+**EDIT:**
+
+- Now uses a compact map key instead of string, **GCOFF=1** 1176.4 μs
+
+
 <details>
 <summary>Visualize the search</summary>
 

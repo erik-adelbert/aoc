@@ -12,8 +12,8 @@ package main
 
 import (
 	"bytes"
-	"encoding/binary"
 	"io"
+	"math/bits"
 	"os"
 	"strconv"
 	"sync"
@@ -524,32 +524,35 @@ func all(paths []path) int {
 		}
 	}
 
-	heuristic := func(state []byte) int {
+	// Each robot's position is a fixed-width field of one 64-bit key.
+	width := 0
+	for i := range paths {
+		width = max(width, bits.Len(uint(len(paths[i].next)-1)))
+	}
+
+	mask := uint64(1)<<width - 1
+
+	heuristic := func(state uint64) int {
 		best := 0
 		// Each pair's exact remaining distance is a lower bound for all robots.
-		for _, pair := range pairs {
-			a := binary.LittleEndian.Uint32(state[4*pair.a : 4*pair.a+4])
-			b := binary.LittleEndian.Uint32(state[4*pair.b : 4*pair.b+4])
-			d := pair.dist[int(a)*pair.w+int(b)]
-			best = max(best, int(d))
+		for i := range pairs {
+			pair := &pairs[i]
+			a := state >> (pair.a * width) & mask
+			b := state >> (pair.b * width) & mask
+			best = max(best, int(pair.dist[int(a)*pair.w+int(b)]))
 		}
 
-		for i := range bounds {
-			bound := bounds[i]
-			a := binary.LittleEndian.Uint32(state[4*bound.a : 4*bound.a+4])
-			b := binary.LittleEndian.Uint32(state[4*bound.b : 4*bound.b+4])
+		for _, bound := range bounds {
+			a := state >> (bound.a * width) & mask
+			b := state >> (bound.b * width) & mask
 			best = max(best, bound.remaining(int(a), int(b)))
 		}
 
 		return best
 	}
 
-	next := make([]byte, 4*len(paths))
-	start := string(next)
-	h := heuristic(next)
-
-	open := queue[string]{{key: start, cost: h}}
-	best := map[string]int{start: 0}
+	open := queue[uint64]{{cost: heuristic(0)}}
+	best := map[uint64]int{0: 0}
 
 	for {
 		cur := open.pop()
@@ -560,9 +563,8 @@ func all(paths []path) int {
 		if cur.cost == cur.moves {
 			// not exercized in the input:
 			// done := true
-			// for i, path := range paths {
-			// 	goal := uint32(path.goal)
-			// 	if binary.LittleEndian.Uint32([]byte(cur.key[4*i:4*i+4])) != goal {
+			// for i := range paths {
+			// 	if int(cur.key>>(i*width)&mask) != paths[i].goal {
 			// 		done = false
 			// 		break
 			// 	}
@@ -575,24 +577,23 @@ func all(paths []path) int {
 			return cur.moves
 		}
 
-		for dir := range 4 {
-			copy(next, cur.key)
+		moves := cur.moves + 1
 
-			for i, path := range paths {
-				pos := binary.LittleEndian.Uint32(next[4*i : 4*i+4])
-				binary.LittleEndian.PutUint32(next[4*i:4*i+4], uint32(path.next[pos][dir]))
+		for dir := range 4 {
+			var next uint64
+
+			for i := range paths {
+				shift := i * width
+				pos := cur.key >> shift & mask
+				next |= uint64(paths[i].next[pos][dir]) << shift
 			}
 
-			moves := cur.moves + 1
-
-			if old, ok := best[string(next)]; ok && old <= moves {
+			if old, ok := best[next]; ok && old <= moves {
 				continue
 			}
 
-			h := heuristic(next)
-			key := string(next)
-			best[key] = moves
-			open.push(state[string]{key: key, moves: moves, cost: moves + h})
+			best[next] = moves
+			open.push(state[uint64]{key: next, moves: moves, cost: moves + heuristic(next)})
 		}
 	}
 }
