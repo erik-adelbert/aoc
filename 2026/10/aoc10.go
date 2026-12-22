@@ -551,12 +551,22 @@ func all(paths []path) int {
 		return best
 	}
 
-	open := queue[uint64]{{cost: heuristic(0)}}
-	best := map[uint64]int{0: 0}
+	open := make(queue[uint64], 1, 1024)
+	open[0] = state[uint64]{cost: heuristic(0)}
+
+	// Sixteen slots per robot cell, rounded up to a power of two.
+	cells := 0
+	for i := range paths {
+		cells += len(paths[i].next)
+	}
+
+	best := newTable(uint(bits.Len(uint(16*cells - 1))))
+	best.slot(0).set(0, 0)
+	best.n++
 
 	for {
 		cur := open.pop()
-		if best[cur.key] != cur.moves {
+		if int(best.slot(cur.key).moves) != cur.moves {
 			continue
 		}
 
@@ -588,12 +598,63 @@ func all(paths []path) int {
 				next |= uint64(paths[i].next[pos][dir]) << shift
 			}
 
-			if old, ok := best[next]; ok && old <= moves {
-				continue
+			s := best.slot(next)
+			if s.key != 0 {
+				if int(s.moves) <= moves {
+					continue
+				}
+			} else if best.n++; 2*best.n > len(best.slots) {
+				best.grow()
+				s = best.slot(next)
 			}
 
-			best[next] = moves
+			s.set(next, moves)
 			open.push(state[uint64]{key: next, moves: moves, cost: moves + heuristic(next)})
+		}
+	}
+}
+
+// slot keys are stored plus one so that zero marks an empty slot.
+type slot struct {
+	key   uint64
+	moves int32
+}
+
+func (s *slot) set(key uint64, moves int) {
+	s.key, s.moves = key+1, int32(moves)
+}
+
+// table is an open-addressing map from packed states to their best move count.
+type table struct {
+	slots []slot
+	shift uint
+	n     int
+}
+
+func newTable(lg uint) *table {
+	return &table{slots: make([]slot, 1<<lg), shift: 64 - lg}
+}
+
+// slot returns the slot holding key, or the empty slot where it belongs.
+func (t *table) slot(key uint64) *slot {
+	m := len(t.slots) - 1
+
+	for i := int((key * 0x9e3779b97f4a7c15) >> t.shift); ; i = (i + 1) & m {
+		if s := &t.slots[i]; s.key == key+1 || s.key == 0 {
+			return s
+		}
+	}
+}
+
+func (t *table) grow() {
+	old := t.slots
+
+	t.shift--
+	t.slots = make([]slot, 2*len(old))
+
+	for _, s := range old {
+		if s.key != 0 {
+			*t.slot(s.key - 1) = s
 		}
 	}
 }

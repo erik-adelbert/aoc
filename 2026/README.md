@@ -351,10 +351,11 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 - Queue reuse: pairwise breadth-first searches share a scratch queue.
 - Parallel execution.
 
-**EDIT:**
+**EDIT**
+**GCOFF=1**
 
-- Now uses a compact map key instead of string, **GCOFF=1** 1176.4 μs
-
+- Uses a compact map key instead of string, maze 1-4: 936 μs 5: 1035 μs
+- Uses a state table instead of a map       maze 1-4: 679 μs 5: 1035 μs
 
 <details>
 <summary>Visualize the search</summary>
