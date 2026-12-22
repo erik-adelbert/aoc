@@ -66,18 +66,18 @@ This repository contains optimized solutions for [Advent of Code 2026](https://a
 | Day                                          |  Time (μs) | % of Total  |
 | -------------------------------------------- | ---------: | ----------: |
 | [day 8](#-word-pass-)                        |        0.2 |       0.01% |
-| [day 2](#-fulminating-farmland-)             |        0.3 |       0.01% |
-| [day 1](#-dusty-shed-)                       |        2.3 |       0.10% |
-| [day 6](#-obscured-airfield-)                |       20.2 |       0.90% |
-| [day 11](#-sprawling-warehouse-)             |       22.6 |       1.01% |
-| [day 4](#-perilous-pier-)                    |       49.3 |       2.20% |
-| [day 7](#-lava-flows-)                       |       64.9 |       2.90% |
-| [day 3](#-foggy-forest-)                     |       82.8 |       3.70% |
-| [day 5](#-rhythmic-factory-)                 |       92.0 |       4.11% |
-| [day 12](#-unfathomable-workshop-)           |      251.8 |      11.24% |
-| [day 9](#-peaceful-parlor-)                  |      357.3 |      15.96% |
-| [day 10](#-icy-expanse-)                     |     1295.6 |      57.86% |
-| **Total**                                    | **2239.3** | **100.00%** |
+| [day 2](#-fulminating-farmland-)             |        0.3 |       0.02% |
+| [day 1](#-dusty-shed-)                       |        2.3 |       0.13% |
+| [day 6](#-obscured-airfield-)                |       20.2 |       1.12% |
+| [day 11](#-sprawling-warehouse-)             |       22.6 |       1.25% |
+| [day 4](#-perilous-pier-)                    |       49.3 |       2.73% |
+| [day 7](#-lava-flows-)                       |       64.9 |       3.60% |
+| [day 3](#-foggy-forest-)                     |       82.8 |       4.59% |
+| [day 5](#-rhythmic-factory-)                 |       92.0 |       5.10% |
+| [day 12](#-unfathomable-workshop-)           |      251.8 |      13.96% |
+| [day 9](#-peaceful-parlor-)                  |      357.3 |      19.81% |
+| [day 10](#-icy-expanse-)                     |      860.0 |      47.68% |
+| **Total**                                    | **1803.7** | **100.00%** |
 
 Go benchmark for input parsing and solutions in μs - mbair M4/24GB - darwin 24.6.0 - go1.27.0 darwin/arm64 - 2026-12
 
@@ -333,7 +333,7 @@ seen and id are compact now, there's more preallocations and part2 queue is doub
 
 ## [<img src="./images/day-10.svg" alt="December 10" width="32" /> Icy Expanse](https://adventofcode.com/2026/day/10) [↑](#summary)
 
-Today, I am a little bit disappointed. Neither I nor the sub can see any other way than BFS (part 1) and A* (part 2). I have given a lot to this solution, and a runtime of 1.4 ms should feel fantastic, but I was secretly hoping to have all my programs running in under a millisecond this year. It is what it is, and here's what I have:
+Today, I am a little bit disappointed. Neither I nor the sub can see any other way than BFS (part 1) and A* (part 2). I have given a lot to this solution, and a runtime of 0.86 ms is now under my secret goal of running all my programs in under a millisecond this year. Here's what I have:
 
 | Maze |    Size | Robots |   Part 2 |
 |------|--------:|-------:|---------:|
@@ -355,7 +355,8 @@ And the tip of the iceberg: the list of enhancements (x10) over a "regular" A*:
 **GCOFF=1**
 
 - Uses a compact map key instead of string, maze 1-4: 936 μs 5: 1035 μs
-- Uses a state table instead of a map       maze 1-4: 679 μs 5: 1035 μs
+- Uses a state table instead of a map,      maze 1-4: 679 μs 5: 1035 μs
+- Uses a compact search for 2 robots,       maze 1-4: 679 μs 5:  860 μs
 
 <details>
 <summary>Visualize the search</summary>
@@ -422,7 +423,8 @@ The hot loop in findRoute is now lighter 252 μs.
 
 This edition is over! It was fantastic.
 
-I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. ~~Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal after the 9 first days)~~. **EDIT** All days except 10 run in **966.8 μs** now!
+I found the last few days of this year's edition pretty rough, and I was disappointed with Day 10 because even now I can see it doesn't belong. ~~Anyway, even without Day 10, I still wouldn't be able to run all my programs in about 1 ms (that was my secret goal after the 9 first days)~~. **EDIT** All days except 10 run in **966.8 μs** now! Day 10 runs in
+**860 μs** with GC disabled.
 
 I also had plenty of highs: I wrote many great pieces this year, and my favorite is Day 7. My Day 10 solution is a solid program with plenty of efficient enhancements. It's pretty rare to build a program that does something meaningful in about 250 ns, and Day 2 is proof I had fun that day.
 

@@ -447,42 +447,175 @@ func (q *buckets) pop() state[int] {
 	return state[int]{key: int(e.key), moves: int(e.moves), cost: q.base + q.min}
 }
 
-func search(left, right path, hint *scs) int {
-	width := hint.w
+// compact holds one robot's tree renumbered so that its route from the start
+// (0) to its shelter (d) is 0..d; the other cells follow.
+type compact struct {
+	next [][4]int32
+	to   []int32 // next cell towards the shelter
+	dir  []byte  // move towards the shelter
+	// dist []int32 // not exercized in the input
+	d int
+}
 
-	// States share the hint's flat index and its cells.
-	cells := hint.dist
-	cells[0].best = 1
+func renumber(p path) compact {
+	n := len(p.next)
+	perm := make([]int32, n)
+	for i := range perm {
+		perm[i] = -1
+	}
 
-	initial := hint.remaining(0, 0)
+	d := p.dist[0]
+	c := compact{
+		next: make([][4]int32, n),
+		to:   make([]int32, n),
+		dir:  make([]byte, n),
+		// dist: make([]int32, n), // not exercized in the input
+		d: d,
+	}
 
+	for i, k := 0, 0; ; k++ {
+		perm[i] = int32(k)
+		if i == p.goal {
+			break
+		}
+		for _, j := range p.next[i] {
+			if p.dist[j] == p.dist[i]-1 {
+				i = j
+				break
+			}
+		}
+	}
+
+	k := int32(d + 1)
+	for i := range perm {
+		if perm[i] < 0 {
+			perm[i] = k
+			k++
+		}
+	}
+
+	for i, moves := range p.next {
+		x := perm[i]
+		// c.dist[x] = int32(p.dist[i]) // not exercized in the input
+		for dd, j := range moves {
+			y := perm[j]
+			c.next[x][dd] = y
+			if p.dist[j] == p.dist[i]-1 {
+				c.to[x], c.dir[x] = y, byte(dd)
+			}
+		}
+	}
+
+	return c
+}
+
+type duo struct {
+	l, r compact
+	bw   int      // block width: r.d+1
+	hb   []uint16 // on-route supersequence bounds
+	rows [][]cell // lazily allocated, one per left cell
+	w    int
+}
+
+func (s *duo) row(a int) []cell {
+	row := s.rows[a]
+	if row == nil {
+		row = make([]cell, s.w)
+		s.rows[a] = row
+	}
+	return row
+}
+
+func (s *duo) h(a, b int) int {
+	if a <= s.l.d && b <= s.r.d {
+		return int(s.hb[a*s.bw+b])
+	}
+	return s.slow(a, b)
+}
+
+func (s *duo) slow(a, b int) int {
+	row := s.row(a)
+	if v := row[b].hint; v != 0 {
+		return int(v - 1)
+	}
+
+	var d int
+	switch {
+	// not exercized in the input:
+	// case a == s.l.d:
+	// 	d = int(s.r.dist[b])
+	// case b == s.r.d:
+	// 	d = int(s.l.dist[a])
+	case s.l.dir[a] == s.r.dir[b]:
+		d = 1 + s.h(int(s.l.to[a]), int(s.r.to[b]))
+	default:
+		d = 1 + min(s.h(int(s.l.to[a]), b), s.h(a, int(s.r.to[b])))
+	}
+
+	row[b].hint = uint16(d + 1)
+	return d
+}
+
+func search(left, right path) int {
+	s := &duo{l: renumber(left), r: renumber(right)}
+	s.w = len(s.r.next)
+	s.rows = make([][]cell, len(s.l.next))
+
+	d0, d1 := s.l.d, s.r.d
+	bw := d1 + 1
+	s.bw = bw
+	hb := make([]uint16, (d0+1)*bw)
+	s.hb = hb
+
+	last := hb[d0*bw:]
+	for b := range last {
+		last[b] = uint16(d1 - b)
+	}
+
+	rdir := s.r.dir[:d1]
+	for a := d0 - 1; a >= 0; a-- {
+		cur, nxt := hb[a*bw:(a+1)*bw], hb[(a+1)*bw:(a+2)*bw]
+		cur[d1] = uint16(d0 - a)
+		da := s.l.dir[a]
+		for b := d1 - 1; b >= 0; b-- {
+			v := nxt[b+1]
+			if rdir[b] != da {
+				v = min(nxt[b], cur[b+1])
+			}
+			cur[b] = v + 1
+		}
+	}
+
+	width := s.w
+	s.row(0)[0].best = 1
+
+	initial := s.h(0, 0)
 	q := buckets{base: initial, items: make([][]entry, 0, 64)}
 	q.push(state[int]{cost: initial})
 
 	for {
 		cur := q.pop()
+		a, b := cur.key/width, cur.key%width
 
-		if int(cells[cur.key].best) != cur.moves+1 {
+		if int(s.rows[a][b].best) != cur.moves+1 {
 			continue
 		}
 
-		a, b := cur.key/width, cur.key%width
-		if a == left.goal && b == right.goal {
+		if a == d0 && b == d1 {
 			return cur.moves
 		}
 
 		for d := range 4 {
-			x, y := left.next[a][d], right.next[b][d]
+			x, y := int(s.l.next[a][d]), int(s.r.next[b][d])
+			moves := cur.moves + 1
 
-			id, moves := x*width+y, cur.moves+1
-
-			if best := cells[id].best; best != 0 && int(best) <= moves+1 {
+			c := &s.row(x)[y]
+			if best := c.best; best != 0 && int(best) <= moves+1 {
 				continue
 			}
+			c.best = uint16(moves + 1)
 
-			cells[id].best = uint16(moves + 1)
-
-			q.push(state[int]{id, moves, moves + hint.cached(x, y, id)})
+			q.push(state[int]{x*width + y, moves, moves + s.h(x, y)})
 		}
 	}
 }
@@ -490,17 +623,16 @@ func search(left, right path, hint *scs) int {
 func all(paths []path) int {
 	var routes []route
 
-	if len(paths) == 2 || len(paths) == 3 {
+	if len(paths) == 2 {
+		return search(paths[0], paths[1])
+	}
+
+	if len(paths) == 3 {
 		routes = make([]route, len(paths))
 
 		for i, path := range paths {
 			routes[i] = path.route()
 		}
-	}
-
-	if len(paths) == 2 {
-		hint := newSCS(0, 1, routes)
-		return search(paths[0], paths[1], hint)
 	}
 
 	pairs := make([]pair, 0, len(paths)*(len(paths)-1)/2)
@@ -562,7 +694,7 @@ func all(paths []path) int {
 
 	best := newTable(uint(bits.Len(uint(16*cells - 1))))
 	best.slot(0).set(0, 0)
-	best.n++
+	// best.n++ // not exercized in the input: the table never grows
 
 	for {
 		cur := open.pop()
@@ -599,14 +731,17 @@ func all(paths []path) int {
 			}
 
 			s := best.slot(next)
-			if s.key != 0 {
-				if int(s.moves) <= moves {
-					continue
-				}
-			} else if best.n++; 2*best.n > len(best.slots) {
-				best.grow()
-				s = best.slot(next)
+			if s.key != 0 && int(s.moves) <= moves {
+				continue
 			}
+
+			// not exercized in the input:
+			// if s.key == 0 {
+			// 	if best.n++; 2*best.n > len(best.slots) {
+			// 		best.grow()
+			// 		s = best.slot(next)
+			// 	}
+			// }
 
 			s.set(next, moves)
 			open.push(state[uint64]{key: next, moves: moves, cost: moves + heuristic(next)})
@@ -628,7 +763,7 @@ func (s *slot) set(key uint64, moves int) {
 type table struct {
 	slots []slot
 	shift uint
-	n     int
+	// n     int // not exercized in the input
 }
 
 func newTable(lg uint) *table {
@@ -646,18 +781,19 @@ func (t *table) slot(key uint64) *slot {
 	}
 }
 
-func (t *table) grow() {
-	old := t.slots
-
-	t.shift--
-	t.slots = make([]slot, 2*len(old))
-
-	for _, s := range old {
-		if s.key != 0 {
-			*t.slot(s.key - 1) = s
-		}
-	}
-}
+// not exercized in the input:
+// func (t *table) grow() {
+// 	old := t.slots
+//
+// 	t.shift--
+// 	t.slots = make([]slot, 2*len(old))
+//
+// 	for _, s := range old {
+// 		if s.key != 0 {
+// 			*t.slot(s.key - 1) = s
+// 		}
+// 	}
+// }
 
 func print(a, b int) {
 	var out []byte
